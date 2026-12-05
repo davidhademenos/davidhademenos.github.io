@@ -1,0 +1,39 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - files/
+
+website:
+  title: "David A. Hademenos, M.Ed., M.S."
+  description: "Mathematics Faculty Teaching Portfolio — Undergraduate & Corequisite Mathematics Instruction"
+  navbar:
+    background: primary
+    pinned: true
+    search: false
+    left:
+      - href: index.qmd
+        text: About Me & Teaching
+      - href: scholarship.qmd
+        text: Scholarship & Visuals
+    right:
+      - icon: file-earmark-pdf
+        text: Teaching Dossier
+        href: files/David_Hademenos_Teaching_Dossier.pdf
+      - icon: linkedin
+        href: https://www.linkedin.com/in/davidhademenos/
+        aria-label: LinkedIn
+      - icon: envelope
+        href: mailto:dhademenos@yahoo.com
+        aria-label: Email
+
+format:
+  html:
+    theme:
+      - cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 2
+    link-external-newwindow: true
+    smooth-scroll: true
+    lightbox: true

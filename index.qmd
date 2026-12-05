@@ -1,0 +1,70 @@
+---
+title: "David A. Hademenos, M.Ed., M.S."
+subtitle: "Mathematics & Mathematics Education Faculty | Greater Houston, Texas"
+about:
+  template: trestles
+  image: files/headshot.jpg
+  image-shape: rounded
+  image-width: 14em
+  links:
+    - icon: file-earmark-pdf
+      text: Complete CV & Teaching Dossier (PDF)
+      href: files/David_Hademenos_Teaching_Dossier.pdf
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/davidhademenos/
+    - icon: envelope
+      text: dhademenos@yahoo.com
+      href: mailto:dhademenos@yahoo.com
+---
+
+## About Me
+
+I am a post-secondary mathematics educator in Greater Houston holding an M.S. in Mathematics (3.90 GPA), an M.Ed. in Curriculum and Instruction – Mathematics (4.00 GPA), and 24 doctoral credit hours in Educational Leadership (4.00 GPA). I teach undergraduate, dual-enrollment, developmental, and correctional education mathematics across Alvin College and San Jacinto College South, specializing in gateway, transfer, and corequisite mathematics pathways.
+
+My instructional approach pairs rigorous mathematical foundations with structured scaffolding, multiple representations (symbolic, graphical, numerical, and applied), and curated zero-cost digital resources (including OpenStax, MyOpenMath, Desmos, and Khan Academy) so first-generation, transfer, and working students build lasting quantitative confidence.
+
+---
+
+## At a Glance
+
+* **Credentials:** M.S. in Mathematics (Texas Woman's University); M.Ed. in Curriculum and Instruction – Mathematics (UT Arlington); Texas Educator Certification (Mathematics 4–12); PMP®.
+* **Student Evaluation Average:** 4.50 / 5.00 overall instructional effectiveness across six evaluated face-to-face, hybrid, and asynchronous online sections (75%–100% response rates), including 4.66 / 5.00 for encouraging engagement and 4.55 / 5.00 student recommendation rate.
+* **Administrative Observation:** 39 / 41 (*Exceeds Expectations*), evaluated by Dr. Haley Lovell, Ed.D. (Dean of General Education and Academic Support, Alvin College), earning 9/9 in Organization and Preparation, Student Learning and Support, and Classroom Management and Professionalism.
+* **Modalities & Settings:** Face-to-Face, Hybrid, Asynchronous Online (Canvas & Blackboard), Dual Enrollment (Alvin ISD), and TDCJ Correctional Education (Ramsey I & Jester III Units).
+
+---
+
+## Instructional Approach
+
+In gateway and corequisite mathematics courses, students enter with widely varying algebraic preparation and confidence levels. Rather than treating remediation as a barrier, I build structured bridges into college-level reasoning:
+
+1. **Multiple Representations:** Every major concept is introduced symbolically, visually (via Desmos, graphing calculators, and comparison tables), verbally, and through applied career or financial contexts.
+2. **Structured Support & Productive Error Analysis:** Low-stakes warm-ups, partner recommendations, and embedded Learning Lab tutoring and academic coaching habits train students to diagnose reasoning gaps early rather than memorizing isolated steps.
+3. **Curated Zero-Cost Scaffolding (OER) & Restorative Integrity:** I pair zero-cost platforms (MyOpenMath, OpenStax, Khan Academy, and Desmos) with clear AI-use boundaries and restorative, revision-focused feedback that builds authentic quantitative reasoning.
+
+---
+
+## Courses Taught & Scheduled
+
+| Course Number | Course Title | Institutions & Formats |
+| :--- | :--- | :--- |
+| MATH 1314 / 0314 | College Algebra & Corequisite Support | Alvin College, San Jacinto College South (F2F, Dual Enrollment) |
+| MATH 1324 | Mathematics for Business & Social Sciences | San Jacinto College South (F2F) |
+| MATH 1332 / 0332 | Quantitative Reasoning & Corequisite Support | Alvin College (F2F, Hybrid, Dual Enrollment) |
+| MATH 1342 / 0342 | Elementary Statistical Methods & Corequisite | Alvin College (F2F, Hybrid, Asynchronous Online) |
+| MATH 2412 | Precalculus | Alvin College (Dual Enrollment) |
+| MATH 0310 | Beginning / Developmental Algebra | Alvin College (F2F, TDCJ Correctional Facility) |
+
+---
+
+## Complete CV & Teaching Dossier
+
+[Download Complete CV & Teaching Dossier (PDF)](files/David_Hademenos_Teaching_Dossier.pdf)
+
+The unified PDF includes my complete academic packet:
+
+* **Curriculum Vitae & Graduate Coursework:** Full education, certifications, teaching record across Alvin College and San Jacinto College South, tutoring experience, and graduate transcripts in Mathematics, Mathematics Education, and Educational Leadership.
+* **Teaching Philosophy & Student Success Statement:** Detailed pedagogical framework for open-access, corequisite, and gateway mathematics instruction.
+* **Sample Teaching Materials:** Includes a MATH 0310 Beginning Algebra syllabus and 8-week schedule, a 75-minute MATH 1314 active-learning lesson plan (*Car Wash Fundraiser* quadratic revenue modeling), contextualized career and interest activities, and a restorative academic integrity feedback example.
+* **Teaching Observation & Student Evaluation Summaries:** Full score breakdowns and qualitative student feedback themes.

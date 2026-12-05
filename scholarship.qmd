@@ -1,0 +1,42 @@
+---
+title: "Scholarship, Presentations & Mathematical Visuals"
+---
+
+## Publications
+
+* Hademenos, D. A. (2026). *Employment odds and sectoral stratification among adults with intellectual and developmental disability proxies: A 5-year pooled CPS panel analysis (2021–2025).* Manuscript under peer review, Intellectual and Developmental Disabilities.
+  * *Summary:* Applies design-adjusted quasibinomial logistic regression and Rao-Scott tests in R to a 5-year pooled U.S. Current Population Survey panel (2021–2025), demonstrating that working-age adults with cognitive or independent living difficulties face 85% lower employment odds ($OR = 0.15$) and significant concentration in entry-level retail and service sectors.
+* Hademenos, D. A. (2024). *Exploring employment perspectives of, for, and by individuals diagnosed with intellectual or developmental disabilities.* The Texas Forum of Teacher Education, 16, 47–53. [Journal Issue (PDF)](files/TheForum_V16_2024.pdf)
+  * *Summary:* Synthesizes individual, family, and employer literature on integrated employment for people with intellectual or developmental disabilities (IDD), showing that low-cost awareness training and structured workplace supports overcome perceived hiring barriers while delivering measurable organizational benefits.
+
+---
+
+## Conference Presentations
+
+* Hademenos, D. A. (2026, April). *Non-Euclidean geometry: Past, present, and future applications.* Texas Woman’s University Student Creative Arts & Research Symposium. [TWU Archive](https://twu-ir.tdl.org/items/7c07f8b9-7c2c-43d1-ad72-3a19301d9d7c)
+* Hademenos, D. A. (2025, April). *Secondary and higher education workforce skill development for persons with IDD.* Texas Woman’s University Student Creative Arts & Research Symposium. [TWU Archive](https://twu-ir.tdl.org/items/ddb9b4e1-d1cb-4121-a69c-3810b8e2b4fb)
+* Hademenos, D. A. (2024, April). *Employment perspectives of, for, and by individuals diagnosed with intellectual or developmental disabilities.* Texas Woman’s University Student Creative Arts & Research Symposium. [TWU Archive](https://twu-ir.tdl.org/items/d2025a56-cdf2-48a5-9b11-376f89442d8f)
+
+---
+
+## Computational & Geometric Visuals in R
+
+### Dynamical Systems & Chaos (Double Pendulum)
+Using numerical ODE integration (deSolve) of coupled Euler–Lagrange equations in R, I model nonlinear dynamical systems to visualize exponential trajectory divergence, phase-space Poincaré cross-sections, and sensitive initial-condition boundaries:
+
+::: {layout-ncol=3}
+![**Sensitive Dependence (Butterfly Effect):** Perturbing initial release angles by $10^{-4}$ radians ($\approx 0.0057^\circ$) produces exponential trajectory separation on a semi-log scale before saturating at the $\pi$-radian physical boundary.](files/chaos_fig1_sensitivity.png)
+
+![**Phase-Space Poincaré Section:** Sampling zero-crossings ($\theta_1 = 0, \omega_1 > 0$) over $t = 2,000\text{ s}$ reveals continuous chaotic mixing interspersed with quasi-periodic resonance islands.](files/chaos_fig2_poincare.png)
+
+![**Flip-Time Fractal Basin Map:** Grid sweep of initial release angles $(\theta_1, \theta_2)$ colored by time to execute a $360^\circ$ loop, exposing self-similar fractal boundaries near energy thresholds.](files/chaos_fig3_fractal.png)
+:::
+
+![**Real-Time Sensitivity Simulation (gganimate):** Two coupled double pendulums released $0.0001\text{ rad}$ ($0.0057^\circ$) apart swing in near-identical lockstep for ~10 seconds before diverging into completely uncorrelated chaotic trajectories.](files/chaos_pendulum.gif){width=60%}
+
+### Survey-Weighted Statistical Modeling
+From my 5-year pooled U.S. Current Population Survey (CPS) panel analysis (2021–2025), visualizing population-weighted employment rates across educational attainment levels:
+
+![**Survey-Weighted Employment Gradient by Education (2021–2025 CPS Panel):** Compares working-age adults (ages 18–61) with and without cognitive or independent-living difficulty proxies across Census educational attainment tiers (from less than 1st grade through graduate/professional degrees).](files/idd_fig2_education.png){width=90%}
+
+*Methodological Note:* Although displayed as a grouped comparison, these estimates are derived from a **survey-weighted quasibinomial logistic regression** (survey package in R) fitted to five years of pooled U.S. Census microdata. Standard logistic regression assumes simple random sampling and fixed binomial variance; because national Census surveys use complex multistage stratified sampling with non-integer person weights—introducing extra-binomial variance (overdispersion)—a quasibinomial framework with design-adjusted standard errors is required to produce unbiased national population odds ratios and valid confidence intervals.

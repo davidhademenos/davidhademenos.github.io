@@ -1,0 +1,26 @@
+/* Make top navigation tabs crisp, distinct, and easy to spot */
+.navbar .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem !important;
+  margin: 0 0.2rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navbar .navbar-nav .nav-link:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.navbar .navbar-nav .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.22);
+  border-bottom: 2px solid #ffffff;
+}
+
+/* Keep headshot static while allowing R figures to zoom */
+.about-image {
+  pointer-events: none;
+}
