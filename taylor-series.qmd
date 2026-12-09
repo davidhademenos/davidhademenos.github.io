@@ -1,0 +1,166 @@
+---
+title: "Maclaurin Series Convergence: Visualizing sin(x)"
+subtitle: "Interactive Calculus II Exploration & Classroom Guided Notes"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show R Simulation Code"
+---
+
+::: {.callout-tip appearance="simple"}
+**Vertical Curriculum Thread — Local Linearity & Approximation (4 of 4):** This series explores how mathematics approximates curved functions using polynomial building blocks. Here in **Calculus II**, we generalize the 1st-degree tangent line from **Calculus I** into higher-degree **Maclaurin polynomials** $T_N(x)$ that wrap around the **Trigonometry** sine wave across $[-4\pi, 4\pi]$.
+
+**In Plain English:** Your calculator cannot directly draw a sine wave—it only knows how to add, subtract, multiply, and divide. By bending a straight tangent line with a few extra $x^3$, $x^5$, and $x^7$ terms, a simple polynomial mimics a wave with pinpoint accuracy.
+:::
+
+## Overview & Pedagogical Purpose
+
+Students in Calculus II often memorize the Maclaurin series for $\sin(x)$ $$\sin(x) = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k+1)!} x^{2k+1} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots$$ without seeing how adding higher-degree odd terms systematically extends the region of accurate approximation outward from $x = 0$.
+
+Use the interactive explorer below to watch 18 nonzero Maclaurin polynomials ($T_1(x)$ through $T_{35}(x)$) progressively wrap around four full periods $[-4\pi, 4\pi]$ of $\sin(x)$.
+
+------------------------------------------------------------------------
+
+## Interactive $\sin(x)$ Maclaurin Polynomial Explorer
+
+*Click **▶ Play** to watch* $T_N(x)$ unroll across $[-4\pi, 4\pi]$ at a classroom-paced tempo (1.6 seconds per term, shifting through a high-contrast rainbow progression), or drag the slider to inspect any degree.
+
+```{r}
+#| label: sin-taylor-explorer
+#| warning: false
+#| message: false
+
+library(dplyr)
+library(plotly)
+
+# Doubled domain: [-4*pi, 4*pi] (four full periods) with slight visual margin
+x_grid <- seq(-13.0, 13.0, length.out = 1000)
+f_true <- sin(x_grid)
+
+# 18 nonzero terms -> odd degrees N = 1, 3, 5, ..., 35
+steps <- 1:18
+
+# Dramatic cycling ROYGBIV rainbow palette across all 18 steps
+base_roygbiv <- c(
+  "#FF0000", # Pure Red
+  "#FF6D00", # Vivid Orange
+  "#FFD600", # Bright Gold-Yellow
+  "#00C853", # Vibrant Emerald Green
+  "#00B8D4", # Bright Cyan
+  "#0052FF", # Electric Royal Blue
+  "#6200EA", # Deep Indigo-Violet
+  "#D500F9", # Electric Magenta
+  "#FF1744"  # Hot Crimson-Pink
+)
+step_colors <- rep(base_roygbiv, length.out = length(steps))
+
+# Zero-padded labels guarantee strict 01..18 ordering in Plotly's native frame engine
+step_labels <- sprintf("Step %02d (N = %d)", steps, 2 * steps - 1)
+top_titles <- sprintf(
+  "Maclaurin Approximation of sin(x) — Step %02d of %02d: Degree N = %d (%d %s)",
+  steps, length(steps), 2 * steps - 1, steps, ifelse(steps == 1, "Term", "Terms")
+)
+
+# Compute T_N(x) using lgamma to prevent factorial overflow up to 35!
+df_anim <- bind_rows(lapply(steps, function(s) {
+  k <- 0:(s - 1)
+  log_denom <- lgamma(2 * k + 2)
+  signs <- (-1)^k
+  powers <- 2 * k + 1
+  T_approx <- sapply(x_grid, function(xi) {
+    if (xi == 0) return(0)
+    sum(signs * exp(powers * log(abs(xi)) - log_denom) * sign(xi))
+  })
+  tibble(
+    step = step_labels[s],
+    x = x_grid,
+    T_N = T_approx
+  )
+}))
+df_anim$step <- factor(df_anim$step, levels = step_labels)
+
+# Build using Plotly's native frame = ~step so Play & slider register properly
+p <- plot_ly(height = 560) %>%
+  add_lines(
+    x = x_grid, y = f_true,
+    name = "Exact: f(x) = sin(x)",
+    line = list(color = "#111827", width = 4.5)
+  ) %>%
+  add_lines(
+    data = df_anim,
+    x = ~x, y = ~T_N,
+    frame = ~step,
+    name = "Maclaurin Polynomial T_N(x)",
+    line = list(color = step_colors[1], width = 4.2, dash = "dash")
+  ) %>%
+  layout(
+    title = list(
+      text = top_titles[1],
+      x = 0.02,
+      xanchor = "left",
+      y = 0.97,
+      font = list(size = 15, color = "#111827")
+    ),
+    margin = list(t = 95, b = 130, l = 55, r = 25),
+    xaxis = list(
+      title = "x (radians)",
+      range = c(-13.0, 13.0),
+      tickvals = c(-4 * pi, -3 * pi, -2 * pi, -pi, 0, pi, 2 * pi, 3 * pi, 4 * pi),
+      ticktext = c("-4π", "-3π", "-2π", "-π", "0", "π", "2π", "3π", "4π"),
+      zeroline = TRUE
+    ),
+    yaxis = list(
+      title = "y",
+      range = c(-2.0, 2.0),
+      zeroline = TRUE
+    ),
+    legend = list(
+      orientation = "h",
+      x = 0.0,
+      y = 1.02,
+      yanchor = "bottom"
+    )
+  ) %>%
+  animation_opts(frame = 1600, transition = 450, redraw = TRUE) %>%
+  animation_button(
+    label = "▶ Play",
+    x = 0.0, xanchor = "left",
+    y = -0.22, yanchor = "top"
+  ) %>%
+  animation_slider(
+    x = 0.16, len = 0.84,
+    y = -0.19, yanchor = "top",
+    currentvalue = list(
+      prefix = "Active Approximation: ",
+      font = list(size = 13, color = "#111827")
+    )
+  )
+
+# Build native frames, then inject per-step ROYGBIV color & top banner title
+b <- plotly_build(p)
+for (s in seq_along(steps)) {
+  b$x$frames[[s]]$data[[1]]$line$color <- step_colors[s]
+  b$x$frames[[s]]$data[[1]]$line$width <- 4.2
+  b$x$frames[[s]]$layout <- list(title = list(text = top_titles[s]))
+}
+b
+```
+
+------------------------------------------------------------------------
+
+## Student Guided-Notes Activity (Calculus II)
+
+::: {.callout-note appearance="simple"}
+### Classroom Worksheet: Local vs. Global Approximation of $\sin(x)$
+
+**Learning Objectives:** (1) Explain why even-degree Maclaurin terms vanish for $\sin(x)$; (2) identify the interval of visual agreement across $[-4\pi, 4\pi]$ as degree $N$ increases; (3) bound approximation error using the Alternating Series Estimation Theorem.
+
+1.  **Symmetry & Missing Degrees:**
+    - Notice the slider steps through odd degrees $N = 1, 3, 5, \dots, 35$. Using the derivative formula $a_n = \frac{f^{(n)}(0)}{n!}$, prove why $a_n = 0$ for every even integer $n$.
+2.  **Tracking the Interval of Agreement Across** $[-4\pi, 4\pi]$:
+    - Click **▶ Play** and watch the top banner as $N$ advances from $1$ to $35$. At what minimum degree $N$ does $T_N(x)$ visibly hug $\sin(x)$ out to $x = \pm \pi$? Out to $x = \pm 2\pi$? Out to $x = \pm 4\pi$?
+3.  **Why Does** $T_N(x)$ Always Peel Away Eventually?
+    - Even though the Maclaurin series for $\sin(x)$ converges for *all* real numbers ($R = \infty$), every finite partial sum $T_N(x)$ eventually diverges to $+\infty$ or $-\infty$ as $x \to \infty$. Explain why in terms of polynomial end behavior.
+4.  **Alternating Series Error Bound:**
+    - To approximate $\sin(1)$ using $T_5(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!}$, use the Alternating Series Estimation Theorem to bound the maximum possible error $|T_5(1) - \sin(1)|$.
+:::

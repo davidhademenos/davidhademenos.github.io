@@ -16,6 +16,18 @@ website:
         text: About Me & Teaching
       - href: scholarship.qmd
         text: Scholarship & Visuals
+      - text: Teaching Demos
+        menu:
+          - text: "Unifying Thread: Local Linearity & Approximation"
+          - text: "---"
+          - text: "College Algebra: Growth Families & Rates of Change"
+            href: growth-families.qmd
+          - text: "Trig & Precalc: Unit Circle to sin(θ)"
+            href: unit-circle-sine.qmd
+          - text: "Calc I: Secant-to-Tangent Convergence"
+            href: secant-to-tangent.qmd
+          - text: "Calc II: Maclaurin Series Convergence"
+            href: taylor-series.qmd
     right:
       - icon: file-earmark-pdf
         text: Teaching Dossier

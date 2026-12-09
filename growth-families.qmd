@@ -1,0 +1,223 @@
+---
+title: "College Algebra: Growth Families & Average Rate of Change"
+subtitle: "Interactive College Algebra Exploration & Classroom Guided Notes"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show R Simulation Code"
+---
+
+::: {.callout-tip appearance="simple"}
+**Vertical Curriculum Thread — Local Linearity & Approximation (1 of 4):** This series explores how mathematics compares complex curved behavior against simple linear benchmarks. Here in **College Algebra**, we contrast constant linear change against accelerating polynomial and exponential growth—laying the foundation for **Trigonometry**, **Calculus I** (tangent lines), and **Calculus II** (Taylor polynomials).
+
+**In Plain English:** A straight line adds the exact same amount every step, like an hourly wage. Curves accelerate—and exponential growth ($2^x$) doubles at every step, which means even if it starts out small, it will eventually overtake any straight line or polynomial.
+:::
+
+## Overview & Pedagogical Purpose
+
+Students in College Algebra and corequisite support courses often compute the **Average Rate of Change** $$\text{AROC}_{[a, b]} = \frac{f(b) - f(a)}{b - a}$$ mechanically without seeing why linear functions grow at a constant pace, polynomial functions accelerate predictably, and exponential functions eventually overtake every polynomial.
+
+Use the interactive explorer below to sweep across $x \in [1, 12]$ and compare **Linear** ($f(x) = 4x$), **Quadratic** ($g(x) = x^2$), **Cubic** ($h(x) = 0.25x^3$), and **Exponential** ($E(x) = 2^x$) growth side-by-side.
+
+------------------------------------------------------------------------
+
+## Interactive Growth Families & Rate-of-Change Explorer
+
+*Click **▶ Play** to sweep the evaluation marker* $x$ from $1$ to $12$ at a classroom-paced tempo (1.6 seconds per step, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual crossover points.
+
+```{r}
+#| label: growth-families-explorer
+#| warning: false
+#| message: false
+
+library(dplyr)
+library(plotly)
+
+# Evaluation steps across [1, 12]
+x_steps <- 1:12
+steps <- seq_along(x_steps)
+
+# Dramatic cycling ROYGBIV rainbow palette
+base_roygbiv <- c(
+  "#FF0000", # Pure Red
+  "#FF6D00", # Vivid Orange
+  "#FFD600", # Bright Gold-Yellow
+  "#00C853", # Vibrant Emerald Green
+  "#00B8D4", # Bright Cyan
+  "#0052FF", # Electric Royal Blue
+  "#6200EA", # Deep Indigo-Violet
+  "#D500F9", # Electric Magenta
+  "#FF1744"  # Hot Crimson-Pink
+)
+step_colors <- rep(base_roygbiv, length.out = length(steps))
+
+# Function definitions
+f_lin <- function(x) 4 * x
+f_quad <- function(x) x^2
+f_cub <- function(x) 0.25 * x^3
+f_exp <- function(x) 2^x
+
+# Live values and Average Rate of Change on [0, x]
+v_lin <- f_lin(x_steps)
+v_quad <- f_quad(x_steps)
+v_cub <- f_cub(x_steps)
+v_exp <- f_exp(x_steps)
+
+aroc_lin <- (v_lin - f_lin(0)) / x_steps
+aroc_quad <- (v_quad - f_quad(0)) / x_steps
+aroc_cub <- (v_cub - f_cub(0)) / x_steps
+aroc_exp <- (v_exp - f_exp(0)) / x_steps
+
+step_labels <- sprintf("Step %02d (x = %d)", steps, x_steps)
+top_titles <- sprintf(
+  "Step %02d/12 (x = %d) | Values: Lin=%g, Quad=%g, Cub=%g, Exp=%g | AROC [0,%d]: Lin=%.1f, Quad=%.1f, Exp=%.1f",
+  steps, x_steps, v_lin, v_quad, v_cub, v_exp, x_steps, aroc_lin, aroc_quad, aroc_exp
+)
+
+# Full domain curves
+x_grid <- seq(0, 12.2, length.out = 500)
+df_curves <- tibble(
+  x = x_grid,
+  y_lin = f_lin(x_grid),
+  y_quad = f_quad(x_grid),
+  y_cub = f_cub(x_grid),
+  y_exp = f_exp(x_grid)
+)
+
+# Dynamic axis ranges so early crossover (x <= 6) is magnified before zooming out for x > 6
+x_max_axis <- ifelse(x_steps <= 6, 6.5, ifelse(x_steps <= 9, 9.5, 12.5))
+y_max_axis <- ifelse(x_steps <= 6, 70, ifelse(x_steps <= 9, 550, 4300))
+
+# Per-step vertical scanline and 4 family markers
+df_scan <- bind_rows(lapply(steps, function(s) {
+  xv <- x_steps[s]
+  ym <- y_max_axis[s]
+  tibble(step = step_labels[s], x = c(xv, xv), y = c(0, ym))
+})) %>% mutate(step = factor(step, levels = step_labels))
+
+df_pts <- bind_rows(lapply(steps, function(s) {
+  xv <- x_steps[s]
+  tibble(
+    step = step_labels[s],
+    x = rep(xv, 4),
+    y = c(f_lin(xv), f_quad(xv), f_cub(xv), f_exp(xv)),
+    family = c("Linear: 4x", "Quadratic: x²", "Cubic: 0.25x³", "Exponential: 2ˣ")
+  )
+})) %>% mutate(step = factor(step, levels = step_labels))
+
+p <- plot_ly(height = 560) %>%
+  # Trace 0: Linear f(x) = 4x
+  add_lines(
+    data = df_curves, x = ~x, y = ~y_lin,
+    name = "Linear: f(x) = 4x",
+    line = list(color = "#111827", width = 4.2)
+  ) %>%
+  # Trace 1: Quadratic g(x) = x^2
+  add_lines(
+    data = df_curves, x = ~x, y = ~y_quad,
+    name = "Quadratic: g(x) = x²",
+    line = list(color = "#2563EB", width = 4.2, dash = "dash")
+  ) %>%
+  # Trace 2: Cubic h(x) = 0.25x^3
+  add_lines(
+    data = df_curves, x = ~x, y = ~y_cub,
+    name = "Cubic: h(x) = 0.25x³",
+    line = list(color = "#059669", width = 4.2, dash = "dot")
+  ) %>%
+  # Trace 3: Exponential E(x) = 2^x
+  add_lines(
+    data = df_curves, x = ~x, y = ~y_exp,
+    name = "Exponential: E(x) = 2ˣ",
+    line = list(color = "#DC2626", width = 4.5)
+  ) %>%
+  # Trace 4: ROYGBIV Vertical Scanline at x = x_step
+  add_paths(
+    data = df_scan, x = ~x, y = ~y, frame = ~step,
+    name = "Evaluation Slice x",
+    line = list(color = step_colors[1], width = 3.5, dash = "dashdot"),
+    hoverinfo = "none"
+  ) %>%
+  # Trace 5: ROYGBIV Markers on all 4 curves at x = x_step
+  add_markers(
+    data = df_pts, x = ~x, y = ~y, frame = ~step,
+    text = ~paste0(family, "<br>x = ", x, "<br>y = ", y),
+    hoverinfo = "text",
+    name = "Current Values",
+    marker = list(size = 13, color = step_colors[1], line = list(color = "#111827", width = 1.8))
+  ) %>%
+  layout(
+    title = list(
+      text = top_titles[1],
+      x = 0.02,
+      xanchor = "left",
+      y = 0.97,
+      font = list(size = 13.5, color = "#111827")
+    ),
+    margin = list(t = 95, b = 130, l = 60, r = 25),
+    xaxis = list(
+      title = "x",
+      range = c(0, x_max_axis[1]),
+      zeroline = TRUE
+    ),
+    yaxis = list(
+      title = "y",
+      range = c(0, y_max_axis[1]),
+      zeroline = TRUE
+    ),
+    legend = list(
+      orientation = "h",
+      x = 0.0,
+      y = 1.02,
+      yanchor = "bottom",
+      font = list(size = 11.5)
+    )
+  ) %>%
+  animation_opts(frame = 1600, transition = 0, redraw = TRUE) %>%
+  animation_button(
+    label = "▶ Play",
+    x = 0.0, xanchor = "left",
+    y = -0.22, yanchor = "top"
+  ) %>%
+  animation_slider(
+    x = 0.16, len = 0.84,
+    y = -0.19, yanchor = "top",
+    currentvalue = list(
+      prefix = "Active Input: ",
+      font = list(size = 13, color = "#111827")
+    )
+  )
+
+# Inject per-step ROYGBIV scanline/marker color, live top banner, and dynamic axis scaling
+b <- plotly_build(p)
+for (s in seq_along(steps)) {
+  col <- step_colors[s]
+  b$x$frames[[s]]$data[[1]]$line$color <- col
+  b$x$frames[[s]]$data[[2]]$marker$color <- col
+  b$x$frames[[s]]$layout <- list(
+    title = list(text = top_titles[s]),
+    xaxis = list(range = c(0, x_max_axis[s])),
+    yaxis = list(range = c(0, y_max_axis[s]))
+  )
+}
+b
+```
+
+------------------------------------------------------------------------
+
+## Student Guided-Notes Activity (College Algebra)
+
+::: {.callout-note appearance="simple"}
+### Classroom Worksheet: Comparing Growth Rates & Average Rate of Change
+
+**Learning Objectives:** (1) Compute and interpret the Average Rate of Change $\frac{f(b)-f(a)}{b-a}$ across function families; (2) identify the exact crossover points where polynomial and exponential functions overtake linear growth; (3) contrast additive vs. multiplicative change.
+
+1.  **Constant vs. Changing Average Rate of Change:**
+    - Click **▶ Play** and track `AROC [0, x]` in the top banner for `Lin` ($4x$), `Quad` ($x^2$), and `Exp` ($2^x$) from $x = 1$ to $x = 6$.
+    - Why does `Lin` stay locked at $4.0$ on every single interval $[0, x]$, whereas `Quad` increases by exactly $+1$ per step?
+2.  **The Triple Intersection at** $x = 4$:
+    - Pause at `Step 04 (x = 4)`. Verify algebraically that $f(4) = g(4) = E(4) = 16$. Which function is in the lead at $x = 2$? Which function is in the lead at $x = 5$?
+3.  **Why Does** $2^x$ Eventually Dominate Every Polynomial?
+    - Compare what happens to $g(x) = x^2$ versus $E(x) = 2^x$ each time $x$ increases by $+1$ (for example, moving from $x = 9$ to $x = 10$, then $x = 10$ to $x = 11$). Describe the difference between **polynomial growth** and **doubling (exponential) growth** in one sentence.
+4.  **Preview of Calculus (Instantaneous Rate of Change):**
+    - Look at the Average Rate of Change of $g(x) = x^2$ on $[0, x]$: at $x = 2$ it is $2$, at $x = 4$ it is $4$, and at $x = 10$ it is $10$. What do you predict the average rate of change of $g(x) = x^2$ is on the tiny interval $[3.99, 4.00]$ right next to $x = 4$?
+:::

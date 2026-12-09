@@ -7,5 +7,26 @@
   },
   "teaching.qmd": {
     "teaching.html": "7f48a296"
+  },
+  "taylor-series.qmd": {
+    "taylor-series.html": "d45cfcb8"
+  },
+  "secant-to-tangent.qmd": {
+    "secant-to-tangent.html": "67615fd7"
+  },
+  "unit-circle-sine.qmd": {
+    "unit-circle-sine.html": "da3f5853"
+  },
+  "growth-families.qmd": {
+    "growth-families.html": "4fc05940"
+  },
+  "tangent-plane-3d.qmd": {
+    "tangent-plane-3d.html": "c071ba85"
+  },
+  "euler-slope-field.qmd": {
+    "euler-slope-field.html": "d416f773"
+  },
+  "matrix-eigenvectors.qmd": {
+    "matrix-eigenvectors.html": "a636ca2f"
   }
 }

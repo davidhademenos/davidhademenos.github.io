@@ -28,10 +28,10 @@ My instructional approach pairs rigorous mathematical foundations with structure
 
 ## At a Glance
 
-* **Credentials:** M.S. in Mathematics (Texas Woman's University); M.Ed. in Curriculum and Instruction – Mathematics (UT Arlington); Texas Educator Certification (Mathematics 4–12); PMP®.
-* **Student Evaluation Average:** 4.50 / 5.00 overall instructional effectiveness across six evaluated face-to-face, hybrid, and asynchronous online sections (75%–100% response rates), including 4.66 / 5.00 for encouraging engagement and 4.55 / 5.00 student recommendation rate.
-* **Administrative Observation:** 39 / 41 (*Exceeds Expectations*), evaluated by Dr. Haley Lovell, Ed.D. (Dean of General Education and Academic Support, Alvin College), earning 9/9 in Organization and Preparation, Student Learning and Support, and Classroom Management and Professionalism.
-* **Modalities & Settings:** Face-to-Face, Hybrid, Asynchronous Online (Canvas & Blackboard), Dual Enrollment (Alvin ISD), and TDCJ Correctional Education (Ramsey I & Jester III Units).
+- **Credentials:** M.S. in Mathematics (Texas Woman's University); M.Ed. in Curriculum and Instruction – Mathematics (UT Arlington); Texas Educator Certification (Mathematics 4–12); PMP®.
+- **Student Evaluation Average:** 4.50 / 5.00 overall instructional effectiveness across six evaluated face-to-face, hybrid, and asynchronous online sections (75%–100% response rates), including 4.66 / 5.00 for encouraging engagement and 4.55 / 5.00 student recommendation rate.
+- **Administrative Observation:** 39 / 41 (*Exceeds Expectations*), evaluated by Dr. Haley Lovell, Ed.D. (Dean of General Education and Academic Support, Alvin College), earning 9/9 in Organization and Preparation, Student Learning and Support, and Classroom Management and Professionalism.
+- **Modalities & Settings:** Face-to-Face, Hybrid, Asynchronous Online (Canvas & Blackboard), Dual Enrollment (Alvin ISD), and TDCJ Correctional Education (Ramsey I & Jester III Units).
 
 ---
 
@@ -39,9 +39,27 @@ My instructional approach pairs rigorous mathematical foundations with structure
 
 In gateway and corequisite mathematics courses, students enter with widely varying algebraic preparation and confidence levels. Rather than treating remediation as a barrier, I build structured bridges into college-level reasoning:
 
-1. **Multiple Representations:** Every major concept is introduced symbolically, visually (via Desmos, graphing calculators, and comparison tables), verbally, and through applied career or financial contexts.
+1. **Multiple Representations:** Every major concept is introduced symbolically, visually (via Desmos, custom R/Plotly simulations, graphing calculators, and comparison tables), verbally, and through applied career or financial contexts.
 2. **Structured Support & Productive Error Analysis:** Low-stakes warm-ups, partner recommendations, and embedded Learning Lab tutoring and academic coaching habits train students to diagnose reasoning gaps early rather than memorizing isolated steps.
 3. **Curated Zero-Cost Scaffolding (OER) & Restorative Integrity:** I pair zero-cost platforms (MyOpenMath, OpenStax, Khan Academy, and Desmos) with clear AI-use boundaries and restorative, revision-focused feedback that builds authentic quantitative reasoning.
+
+---
+
+## Interactive Teaching Demos: Local Linearity Across the Curriculum
+
+Rather than treating each undergraduate mathematics course as an isolated collection of formulas, my custom R and Plotly classroom visualizations are built around a single unifying theme: **Local Linearity & Approximation**—the idea that curved, nonlinear behavior becomes understandable when compared against simple straight-line and polynomial building blocks.
+
+::: {.callout-tip appearance="simple"}
+**Why This Idea Matters (In Plain English):**
+In the real world, exact formulas for curving trajectories or changing growth rates can be difficult to analyze all at once. Instead, mathematicians and engineers compare a complicated curve against a simple straight line over a short interval, make an accurate local prediction, and refine it. When students see that **College Algebra** average rates of change, **Trigonometry** small-angle behavior, **Calculus I** tangent lines, and **Calculus II** Taylor polynomials are all variations of that exact same idea, the gateway-to-calculus sequence clicks together.
+:::
+
+| Course | Interactive Module | The Big Idea (In Plain English) |
+| :--- | :--- | :--- |
+| **1. College Algebra** | [Growth Families & Rates of Change](growth-families.qmd) | Straight lines grow at a steady pace, while curves accelerate—showing why doubling ($2^x$) always beats polynomials in the long run. |
+| **2. Trigonometry** | [Unit Circle to $\sin(\theta)$](unit-circle-sine.qmd) | Circular motion unrolls into a smooth wave, and near zero a tiny angle's arc length and height are nearly identical ($\sin\theta \approx \theta$). |
+| **3. Calculus I** | [Secant-to-Tangent Convergence](secant-to-tangent.qmd) | Zooming in on any smooth curve makes it look like a straight line, turning an average rate of change into an instantaneous speed. |
+| **4. Calculus II** | [Maclaurin Series Convergence](taylor-series.qmd) | Adding a few curved polynomial terms lets a simple formula hug a wavy function across a wide stretch of the graph. |
 
 ---
 
@@ -64,7 +82,8 @@ In gateway and corequisite mathematics courses, students enter with widely varyi
 
 The unified PDF includes my complete academic packet:
 
-* **Curriculum Vitae & Graduate Coursework:** Full education, certifications, teaching record across Alvin College and San Jacinto College South, tutoring experience, and graduate transcripts in Mathematics, Mathematics Education, and Educational Leadership.
-* **Teaching Philosophy & Student Success Statement:** Detailed pedagogical framework for open-access, corequisite, and gateway mathematics instruction.
-* **Sample Teaching Materials:** Includes a MATH 0310 Beginning Algebra syllabus and 8-week schedule, a 75-minute MATH 1314 active-learning lesson plan (*Car Wash Fundraiser* quadratic revenue modeling), contextualized career and interest activities, and a restorative academic integrity feedback example.
-* **Teaching Observation & Student Evaluation Summaries:** Full score breakdowns and qualitative student feedback themes.
+- **Curriculum Vitae & Graduate Coursework:** Full education, certifications, teaching record across Alvin College and San Jacinto College South, tutoring experience, and graduate transcripts in Mathematics, Mathematics Education, and Educational Leadership.
+- **Teaching Philosophy & Student Success Statement:** Detailed pedagogical framework for open-access, corequisite, and gateway mathematics instruction.
+- **Sample Teaching Materials:** Includes a MATH 0310 Beginning Algebra syllabus and 8-week schedule, a 75-minute MATH 1314 active-learning lesson plan (*Car Wash Fundraiser* quadratic revenue modeling), contextualized career and interest activities, and a restorative academic integrity feedback example.
+- **Teaching Observation & Student Evaluation Summaries:** Full score breakdowns and qualitative student feedback themes.
+- **Interactive Classroom Modules:** A 4-course sequence of interactive R/Plotly explorations and student guided-notes worksheets spanning [College Algebra](growth-families.qmd) through [Calculus II](taylor-series.qmd).

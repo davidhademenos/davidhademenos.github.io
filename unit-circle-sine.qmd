@@ -1,0 +1,316 @@
+---
+title: "Trigonometry: Unrolling the Unit Circle to sin(θ)"
+subtitle: "Interactive Precalculus / Trigonometry Exploration & Classroom Guided Notes"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show R Simulation Code"
+---
+
+::: {.callout-tip appearance="simple"}
+**Vertical Curriculum Thread — Local Linearity & Approximation (2 of 4):** This series explores how mathematics breaks curved behavior down into linear and orthogonal components. Here in **Trigonometry**, we decompose circular motion into horizontal and vertical projections $(\cos\theta, \sin\theta)$ and observe how $\sin(\theta) \approx \theta$ near the origin—bridging **College Algebra** rate comparisons to **Calculus I** tangent lines and **Calculus II** Maclaurin series.
+
+**In Plain English:** Imagine tracking the height of a single seat on a Ferris wheel as it turns: unrolling that height over time creates a sine wave. Even better, for tiny angles near the start, the curved arc and the straight vertical height are practically identical—a shortcut engineers use every day.
+:::
+
+## Overview & Pedagogical Purpose
+
+Students in Trigonometry and Precalculus frequently memorize special-angle coordinates on the unit circle $(x, y) = (\cos\theta, \sin\theta)$ as isolated facts, disconnected from the periodic wave graph $y = \sin(\theta)$.
+
+Use the synchronized explorer below to watch the **vertical height** $\sin(\theta)$ on the unit circle (left) unroll directly against **arc length** $\theta \in [0, 2\pi]$ (right) across all 17 standard special angles.
+
+------------------------------------------------------------------------
+
+## Interactive Unit Circle to $\sin(\theta)$ Unrolling Explorer
+
+*Click **▶ Play** to sweep* $\theta$ from $0$ to $2\pi$ at a classroom-paced tempo (1.6 seconds per special angle, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual angles.
+
+```{r}
+#| label: unit-circle-sine-explorer
+#| warning: false
+#| message: false
+
+library(dplyr)
+library(plotly)
+
+# All 17 standard special angles on [0, 2*pi]
+thetas <- c(
+  0,
+  pi / 6, pi / 4, pi / 3, pi / 2,
+  2 * pi / 3, 3 * pi / 4, 5 * pi / 6, pi,
+  7 * pi / 6, 5 * pi / 4, 4 * pi / 3, 3 * pi / 2,
+  5 * pi / 3, 7 * pi / 4, 11 * pi / 6, 2 * pi
+)
+
+rad_labels <- c(
+  "0",
+  "π/6", "π/4", "π/3", "π/2",
+  "2π/3", "3π/4", "5π/6", "π",
+  "7π/6", "5π/4", "4π/3", "3π/2",
+  "5π/3", "7π/4", "11π/6", "2π"
+)
+
+deg_labels <- c(
+  "0°",
+  "30°", "45°", "60°", "90°",
+  "120°", "135°", "150°", "180°",
+  "210°", "225°", "240°", "270°",
+  "300°", "315°", "330°", "360°"
+)
+
+exact_sin_labels <- c(
+  "0",
+  "1/2", "√2/2", "√3/2", "1",
+  "√3/2", "√2/2", "1/2", "0",
+  "-1/2", "-√2/2", "-√3/2", "-1",
+  "-√3/2", "-√2/2", "-1/2", "0"
+)
+
+steps <- seq_along(thetas)
+
+# Dramatic cycling ROYGBIV rainbow palette
+base_roygbiv <- c(
+  "#FF0000", # Pure Red
+  "#FF6D00", # Vivid Orange
+  "#FFD600", # Bright Gold-Yellow
+  "#00C853", # Vibrant Emerald Green
+  "#00B8D4", # Bright Cyan
+  "#0052FF", # Electric Royal Blue
+  "#6200EA", # Deep Indigo-Violet
+  "#D500F9", # Electric Magenta
+  "#FF1744"  # Hot Crimson-Pink
+)
+step_colors <- rep(base_roygbiv, length.out = length(steps))
+
+# Zero-padded labels guarantee strict 01..17 ordering in Plotly's native frame engine
+step_labels <- sprintf("Step %02d (θ = %s)", steps, rad_labels)
+top_titles <- sprintf(
+  "Unit Circle to sin(θ) — Step %02d of %02d: θ = %s (%s) | sin(θ) = %s (≈ %.3f)",
+  steps, length(steps), rad_labels, deg_labels, exact_sin_labels, sin(thetas)
+)
+
+# Static reference geometries
+circle_t <- seq(0, 2 * pi, length.out = 300)
+circle_df <- tibble(x = cos(circle_t), y = sin(circle_t))
+
+wave_t <- seq(0, 2 * pi, length.out = 400)
+wave_df <- tibble(x = wave_t, y = sin(wave_t))
+
+# Per-step animated geometries
+n_arc <- 150
+n_trace <- 250
+
+arc_list <- lapply(steps, function(s) {
+  th <- thetas[s]
+  t_seq <- seq(0, th, length.out = n_arc)
+  tibble(step = step_labels[s], x = cos(t_seq), y = sin(t_seq))
+})
+
+arm_list <- lapply(steps, function(s) {
+  th <- thetas[s]
+  tibble(step = step_labels[s], x = c(0, cos(th)), y = c(0, sin(th)))
+})
+
+sin_leg_list <- lapply(steps, function(s) {
+  th <- thetas[s]
+  tibble(step = step_labels[s], x = c(cos(th), cos(th)), y = c(0, sin(th)))
+})
+
+cos_leg_list <- lapply(steps, function(s) {
+  th <- thetas[s]
+  tibble(step = step_labels[s], x = c(0, cos(th)), y = c(0, 0))
+})
+
+circle_pt_df <- tibble(
+  step = factor(step_labels, levels = step_labels),
+  x = cos(thetas),
+  y = sin(thetas)
+)
+
+unrolled_list <- lapply(steps, function(s) {
+  th <- thetas[s]
+  t_seq <- seq(0, th, length.out = n_trace)
+  tibble(step = step_labels[s], x = t_seq, y = sin(t_seq))
+})
+
+wave_pt_df <- tibble(
+  step = factor(step_labels, levels = step_labels),
+  x = thetas,
+  y = sin(thetas)
+)
+
+df_arc <- bind_rows(arc_list) %>% mutate(step = factor(step, levels = step_labels))
+df_arm <- bind_rows(arm_list) %>% mutate(step = factor(step, levels = step_labels))
+df_sin_leg <- bind_rows(sin_leg_list) %>% mutate(step = factor(step, levels = step_labels))
+df_cos_leg <- bind_rows(cos_leg_list) %>% mutate(step = factor(step, levels = step_labels))
+df_unrolled <- bind_rows(unrolled_list) %>% mutate(step = factor(step, levels = step_labels))
+
+# LEFT PANEL: Unit Circle (x^2 + y^2 = 1)
+# IMPORTANT: Use add_paths() (not add_lines()) for circular curves so Plotly preserves
+# parametric t-order instead of sorting by x and zig-zagging across the circle past pi!
+p_left <- plot_ly() %>%
+  add_paths(
+    data = circle_df, x = ~x, y = ~y,
+    name = "Unit Circle (r = 1)",
+    line = list(color = "#9CA3AF", width = 2.5),
+    hoverinfo = "none"
+  ) %>%
+  add_paths(
+    data = df_arc, x = ~x, y = ~y, frame = ~step,
+    name = "Arc Length θ",
+    line = list(color = step_colors[1], width = 4.5),
+    hoverinfo = "none"
+  ) %>%
+  add_paths(
+    data = df_arm, x = ~x, y = ~y, frame = ~step,
+    name = "Terminal Radius",
+    line = list(color = "#111827", width = 3.2),
+    hoverinfo = "none"
+  ) %>%
+  add_paths(
+    data = df_cos_leg, x = ~x, y = ~y, frame = ~step,
+    name = "cos(θ) (Horizontal Base)",
+    line = list(color = "#6B7280", width = 2.5, dash = "dot"),
+    hoverinfo = "none"
+  ) %>%
+  add_paths(
+    data = df_sin_leg, x = ~x, y = ~y, frame = ~step,
+    name = "sin(θ) (Vertical Height)",
+    line = list(color = step_colors[1], width = 4.8),
+    hoverinfo = "none"
+  ) %>%
+  add_markers(
+    data = circle_pt_df, x = ~x, y = ~y, frame = ~step,
+    name = "(cos θ, sin θ)",
+    marker = list(size = 13, color = step_colors[1], line = list(color = "#111827", width = 1.8))
+  ) %>%
+  layout(
+    xaxis = list(
+      title = "x = cos(θ)",
+      range = c(-1.35, 1.35),
+      zeroline = TRUE,
+      scaleanchor = "y",
+      scaleratio = 1
+    ),
+    yaxis = list(
+      title = "y = sin(θ)",
+      range = c(-1.35, 1.35),
+      zeroline = TRUE
+    )
+  )
+
+# RIGHT PANEL: Unrolled Sine Wave y = sin(θ)
+p_right <- plot_ly() %>%
+  add_lines(
+    data = wave_df, x = ~x, y = ~y,
+    name = "Full Wave: y = sin(θ)",
+    line = list(color = "#D1D5DB", width = 3.0, dash = "dash"),
+    hoverinfo = "none"
+  ) %>%
+  add_lines(
+    data = df_unrolled, x = ~x, y = ~y, frame = ~step,
+    name = "Traced sin(θ) [0, θ]",
+    line = list(color = step_colors[1], width = 4.5),
+    hoverinfo = "none"
+  ) %>%
+  add_markers(
+    data = wave_pt_df, x = ~x, y = ~y, frame = ~step,
+    name = "(θ, sin θ)",
+    marker = list(size = 13, color = step_colors[1], line = list(color = "#111827", width = 1.8))
+  ) %>%
+  layout(
+    xaxis = list(
+      title = "Angle / Arc Length θ (radians)",
+      range = c(-0.25, 2 * pi + 0.35),
+      tickvals = c(0, pi / 2, pi, 3 * pi / 2, 2 * pi),
+      ticktext = c("0", "π/2", "π", "3π/2", "2π"),
+      zeroline = TRUE
+    ),
+    yaxis = list(
+      title = "sin(θ)",
+      range = c(-1.35, 1.35),
+      zeroline = TRUE
+    )
+  )
+
+# Combine into synchronized subplot with shared native frames
+p <- subplot(
+  p_left, p_right,
+  nrows = 1,
+  widths = c(0.38, 0.62),
+  margin = 0.06,
+  titleX = TRUE,
+  titleY = TRUE
+) %>%
+  layout(
+    height = 540,
+    title = list(
+      text = top_titles[1],
+      x = 0.02,
+      xanchor = "left",
+      y = 0.97,
+      font = list(size = 14.5, color = "#111827")
+    ),
+    margin = list(t = 95, b = 130, l = 50, r = 25),
+    legend = list(
+      orientation = "h",
+      x = 0.0,
+      y = 1.02,
+      yanchor = "bottom",
+      font = list(size = 11.5)
+    )
+  ) %>%
+  animation_opts(frame = 1600, transition = 0, redraw = TRUE) %>%
+  animation_button(
+    label = "▶ Play",
+    x = 0.0, xanchor = "left",
+    y = -0.22, yanchor = "top"
+  ) %>%
+  animation_slider(
+    x = 0.16, len = 0.84,
+    y = -0.19, yanchor = "top",
+    currentvalue = list(
+      prefix = "Active Angle: ",
+      font = list(size = 13, color = "#111827")
+    )
+  )
+
+# Build native frames, enforce exact ROYGBIV colors & live top banner per step
+b <- plotly_build(p)
+for (s in seq_along(steps)) {
+  col <- step_colors[s]
+  for (tr in seq_along(b$x$frames[[s]]$data)) {
+    if (!is.null(b$x$frames[[s]]$data[[tr]]$line)) {
+      cur_col <- b$x$frames[[s]]$data[[tr]]$line$color
+      if (is.null(cur_col) || !(cur_col %in% c("#111827", "#6B7280"))) {
+        b$x$frames[[s]]$data[[tr]]$line$color <- col
+      }
+    }
+    if (!is.null(b$x$frames[[s]]$data[[tr]]$marker)) {
+      b$x$frames[[s]]$data[[tr]]$marker$color <- col
+    }
+  }
+  b$x$frames[[s]]$layout <- list(title = list(text = top_titles[s]))
+}
+b
+```
+
+------------------------------------------------------------------------
+
+## Student Guided-Notes Activity (Trigonometry / Precalculus)
+
+::: {.callout-note appearance="simple"}
+### Classroom Worksheet: Connecting Circle Geometry to Periodic Waves
+
+**Learning Objectives:** (1) Relate radian measure $\theta$ to arc length on a circle of radius $r = 1$; (2) explain the signs and symmetry of $\sin(\theta)$ across Quadrants I–IV; (3) contrast vertical height $\sin(\theta)$ with horizontal projection $\cos(\theta)$.
+
+1.  **Radian Measure as Arc Length:**
+    - On a unit circle ($r = 1$), the arc length formula $s = r\theta$ simplifies to $s = \theta$. Click **▶ Play** and watch the colored arc on the left circle unroll onto the horizontal axis on the right. Explain why one complete revolution corresponds to a wave period of $2\pi$.
+2.  **Quadrant Signs & Reference Angles:**
+    - Compare `Step 02` ($\theta = \frac{\pi}{6}$), `Step 08` ($\theta = \frac{5\pi}{6}$), `Step 10` ($\theta = \frac{7\pi}{6}$), and `Step 16` ($\theta = \frac{11\pi}{6}$).
+    - Why do $\frac{\pi}{6}$ and $\frac{5\pi}{6}$ produce the exact same vertical height $\sin(\theta) = \frac{1}{2}$, whereas $\frac{7\pi}{6}$ and $\frac{11\pi}{6}$ drop below the horizontal axis to $-\frac{1}{2}$?
+3.  **Extension to** $\cos(\theta)$ (Horizontal Leg):
+    - Watch the dotted gray horizontal leg $\cos(\theta)$ along the $x$-axis of the unit circle as $\theta$ moves from $0$ to $2\pi$. At which angles is $\cos(\theta) = 0$, and on which intervals is $\cos(\theta)$ negative?
+4.  **Preview of Calculus (Small-Angle Approximation):**
+    - Inspect `Step 01` ($\theta = 0$) through `Step 03` ($\theta = \frac{\pi}{4} \approx 0.785$). Compare the radian value $\theta$ to $\sin(\theta)$: at $\theta = \frac{\pi}{6} \approx 0.524$, $\sin\left(\frac{\pi}{6}\right) = 0.500$. Why does $y = \sin(\theta)$ look nearly identical to the straight line $y = \theta$ close to the origin?
+:::

@@ -1,0 +1,197 @@
+---
+title: "The Derivative as a Limit: Secant-to-Tangent Convergence"
+subtitle: "Interactive Calculus I Exploration & Classroom Guided Notes"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show R Simulation Code"
+---
+
+::: {.callout-tip appearance="simple"}
+**Vertical Curriculum Thread — Local Linearity & Approximation (3 of 4):** This series explores how mathematics approximates curved functions using linear building blocks. Here in **Calculus I**, we zoom in on a differentiable curve until average secant slopes collapse into the instantaneous **tangent line** $L(x) = f(a) + f'(a)(x - a)$—extending **College Algebra** rates of change and setting up **Calculus II** Taylor polynomials.
+
+**In Plain English:** Think of the difference between your average speed over a two-hour road trip (a secant line) and the exact number on your speedometer at one split second (the tangent line). Zoom in close enough on any smooth curve, and it looks indistinguishable from a straight line.
+:::
+
+## Overview & Pedagogical Purpose
+
+In Calculus I, students compute the derivative at $x = a$ via the difference quotient limit $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$ often treating the algebra as mechanical cancellation rather than a geometric process.
+
+Use the interactive explorer below to watch the **secant line** through $(a, f(a))$ and $(a+h, f(a+h))$ rotate smoothly into the **tangent line** on $f(x) = x^3 - 3x + 2$ at $a = 1.5$ as $h \to 0^+$.
+
+------------------------------------------------------------------------
+
+## Interactive Secant-to-Tangent Explorer
+
+*Click **▶ Play** to watch* $h$ shrink from $2.0$ to $0.001$ at a classroom-paced tempo (1.6 seconds per step, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual secant slopes.
+
+```{r}
+#| label: secant-tangent-explorer
+#| warning: false
+#| message: false
+
+library(dplyr)
+library(plotly)
+
+# Target function and exact derivative
+f <- function(x) x^3 - 3 * x + 2
+f_prime <- function(x) 3 * x^2 - 3
+
+a <- 1.5
+fa <- f(a)
+m_tan <- f_prime(a) # Exact slope at a = 1.5 is 3.75
+
+# Domain and curves
+x_grid <- seq(-1.5, 3.8, length.out = 600)
+y_curve <- f(x_grid)
+y_tan <- fa + m_tan * (x_grid - a)
+
+# 12 shrinking values of h approaching 0 from the right
+h_vals <- c(2.0, 1.75, 1.5, 1.25, 1.0, 0.75, 0.5, 0.3, 0.15, 0.05, 0.01, 0.001)
+steps <- seq_along(h_vals)
+
+# Dramatic cycling ROYGBIV rainbow palette
+base_roygbiv <- c(
+  "#FF0000", # Pure Red
+  "#FF6D00", # Vivid Orange
+  "#FFD600", # Bright Gold-Yellow
+  "#00C853", # Vibrant Emerald Green
+  "#00B8D4", # Bright Cyan
+  "#0052FF", # Electric Royal Blue
+  "#6200EA", # Deep Indigo-Violet
+  "#D500F9", # Electric Magenta
+  "#FF1744"  # Hot Crimson-Pink
+)
+step_colors <- rep(base_roygbiv, length.out = length(steps))
+
+# Compute secant slopes and endpoints for each step
+m_secs <- (f(a + h_vals) - fa) / h_vals
+step_labels <- sprintf("Step %02d (h = %g)", steps, h_vals)
+top_titles <- sprintf(
+  "Secant-to-Tangent Convergence at a = 1.5 — Step %02d of %02d: h = %g | m_sec = %.4f (Target f'(1.5) = %.2f)",
+  steps, length(steps), h_vals, m_secs, m_tan
+)
+
+df_lines <- bind_rows(lapply(steps, function(s) {
+  h <- h_vals[s]
+  m_s <- m_secs[s]
+  tibble(
+    step = step_labels[s],
+    x = x_grid,
+    y_sec = fa + m_s * (x_grid - a)
+  )
+}))
+df_lines$step <- factor(df_lines$step, levels = step_labels)
+
+df_pts <- tibble(
+  step = factor(step_labels, levels = step_labels),
+  x_pt = a + h_vals,
+  y_pt = f(a + h_vals)
+)
+
+# Build plot with native frame = ~step so Play & slider register properly
+p <- plot_ly(height = 560) %>%
+  # Trace 0: Exact Curve f(x)
+  add_lines(
+    x = x_grid, y = y_curve,
+    name = "Curve: f(x) = x³ - 3x + 2",
+    line = list(color = "#111827", width = 4.5)
+  ) %>%
+  # Trace 1: Target Tangent Line (subtle reference)
+  add_lines(
+    x = x_grid, y = y_tan,
+    name = "Tangent Line (m = 3.75)",
+    line = list(color = "#6B7280", width = 2.5, dash = "dot")
+  ) %>%
+  # Trace 2: Animated Secant Line
+  add_lines(
+    data = df_lines,
+    x = ~x, y = ~y_sec,
+    frame = ~step,
+    name = "Secant Line (m_sec)",
+    line = list(color = step_colors[1], width = 4.2, dash = "dash")
+  ) %>%
+  # Trace 3: Animated Sliding Point (a + h, f(a + h))
+  add_markers(
+    data = df_pts,
+    x = ~x_pt, y = ~y_pt,
+    frame = ~step,
+    name = "Sliding Point (a + h, f(a + h))",
+    marker = list(size = 12, color = step_colors[1], line = list(color = "#111827", width = 1.5))
+  ) %>%
+  # Trace 4: Fixed Anchor Point (a, f(a))
+  add_markers(
+    x = a, y = fa,
+    name = "Anchor Point (1.5, 0.875)",
+    marker = list(size = 13, color = "#111827", symbol = "diamond")
+  ) %>%
+  layout(
+    title = list(
+      text = top_titles[1],
+      x = 0.02,
+      xanchor = "left",
+      y = 0.97,
+      font = list(size = 14.5, color = "#111827")
+    ),
+    margin = list(t = 95, b = 130, l = 55, r = 25),
+    xaxis = list(
+      title = "x",
+      range = c(-1.5, 3.8),
+      zeroline = TRUE
+    ),
+    yaxis = list(
+      title = "y",
+      range = c(-3.0, 12.0),
+      zeroline = TRUE
+    ),
+    legend = list(
+      orientation = "h",
+      x = 0.0,
+      y = 1.02,
+      yanchor = "bottom"
+    )
+  ) %>%
+  animation_opts(frame = 1600, transition = 450, redraw = TRUE) %>%
+  animation_button(
+    label = "▶ Play",
+    x = 0.0, xanchor = "left",
+    y = -0.22, yanchor = "top"
+  ) %>%
+  animation_slider(
+    x = 0.16, len = 0.84,
+    y = -0.19, yanchor = "top",
+    currentvalue = list(
+      prefix = "Active Step Size: ",
+      font = list(size = 13, color = "#111827")
+    )
+  )
+
+# Inject per-step ROYGBIV color onto Secant Line (trace 2) & Sliding Point (trace 3) + top title
+b <- plotly_build(p)
+for (s in seq_along(steps)) {
+  b$x$frames[[s]]$data[[1]]$line$color <- step_colors[s]
+  b$x$frames[[s]]$data[[1]]$line$width <- 4.2
+  b$x$frames[[s]]$data[[2]]$marker$color <- step_colors[s]
+  b$x$frames[[s]]$layout <- list(title = list(text = top_titles[s]))
+}
+b
+```
+
+------------------------------------------------------------------------
+
+## Student Guided-Notes Activity (Calculus I)
+
+::: {.callout-note appearance="simple"}
+### Classroom Worksheet: From Average Rate of Change to Instantaneous Rate of Change
+
+**Learning Objectives:** (1) Interpret the difference quotient geometrically as the slope of a secant line; (2) observe convergence of $m_{\text{sec}}$ to $f'(a)$ as $h \to 0$; (3) connect the tangent line $L(x) = f(a) + f'(a)(x - a)$ to local linear approximation.
+
+1.  **Analytical Setup:**
+    - Given $f(x) = x^3 - 3x + 2$ and $a = 1.5$, expand and simplify the difference quotient $$m_{\text{sec}}(h) = \frac{f(1.5 + h) - f(1.5)}{h}$$ for $h \neq 0$. Show algebraically why $\lim_{h \to 0} m_{\text{sec}}(h) = 3.75$.
+2.  **Visual Convergence & Concavity:**
+    - Click **▶ Play** and watch the top banner as $h$ shrinks from $2.0$ down to $0.001$. Notice that for every positive $h > 0$, $m_{\text{sec}} > 3.75$ (the secant line sits steeper than the dotted tangent line). What geometric property of $f(x)$ on $[1.5, 3.5]$ explains why $m_{\text{sec}}$ approaches $3.75$ strictly from above?
+3.  **Two-Sided Limit Check (**$h < 0$):
+    - Suppose we instead chose negative step sizes $h = -0.5, -0.1, -0.01$ (sliding the second point in from the *left* of $a = 1.5$). Would $m_{\text{sec}}$ approach $3.75$ from above or from below? Justify your answer using the graph.
+4.  **Bridge to Local Linearity:**
+    - Write the equation of the dotted tangent line $L(x)$ at $a = 1.5$ and use it to estimate $f(1.52)$. Compare your linear estimate to the true value $f(1.52) = (1.52)^3 - 3(1.52) + 2$.
+:::
