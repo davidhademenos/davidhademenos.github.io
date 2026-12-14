@@ -70,35 +70,6 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -121,37 +92,44 @@ window.Quarto = {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">About Me &amp; Teaching</span></a>
+<span class="menu-text">About Me</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-teaching--curriculum" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Teaching &amp; Curriculum</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-teaching--curriculum">    
+        <li>
+    <a class="dropdown-item" href="./teaching.html">
+ <span class="dropdown-text">Instructional Philosophy, Courses &amp; Dossier</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./pathways.html">
+ <span class="dropdown-text">Student Guide: Math Pathways &amp; Uses</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./growth-families.html">
+ <span class="dropdown-text">Demo 1 (Algebra): Growth Families</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./unit-circle-sine.html">
+ <span class="dropdown-text">Demo 2 (Trig): Unit Circle to sin(θ)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./secant-to-tangent.html">
+ <span class="dropdown-text">Demo 3 (Calc I): Secant-to-Tangent</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./taylor-series.html">
+ <span class="dropdown-text">Demo 4 (Calc II): Maclaurin Series</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./scholarship.html"> 
 <span class="menu-text">Scholarship &amp; Visuals</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-teaching-demos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Teaching Demos</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-teaching-demos">    
-        <li class="dropdown-header">Unifying Thread: Local Linearity &amp; Approximation</li>
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="./growth-families.html">
- <span class="dropdown-text">College Algebra: Growth Families &amp; Rates of Change</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./unit-circle-sine.html">
- <span class="dropdown-text">Trig &amp; Precalc: Unit Circle to sin(θ)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./secant-to-tangent.html">
- <span class="dropdown-text">Calc I: Secant-to-Tangent Convergence</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./taylor-series.html">
- <span class="dropdown-text">Calc II: Maclaurin Series Convergence</span></a>
-  </li>  
-    </ul>
-  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
@@ -159,16 +137,23 @@ window.Quarto = {
 </i> 
 <span class="menu-text">Teaching Dossier</span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://www.linkedin.com/in/davidhademenos/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-connect" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Connect</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-connect">    
+        <li>
+    <a class="dropdown-item" href="https://www.linkedin.com/in/davidhademenos/"><i class="bi bi-linkedin" role="img">
 </i> 
-<span class="menu-text"></span></a>
+ <span class="dropdown-text">LinkedIn Profile</span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="mailto:dhademenos@yahoo.com"> <i class="bi bi-envelope" role="img" aria-label="Email">
+        <li>
+    <a class="dropdown-item" href="mailto:dhademenos@yahoo.com"><i class="bi bi-envelope" role="img">
 </i> 
-<span class="menu-text"></span></a>
+ <span class="dropdown-text">Email (dhademenos@yahoo.com)</span></a>
   </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -186,10 +171,8 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#about-me" id="toc-about-me" class="nav-link active" data-scroll-target="#about-me">About Me</a></li>
   <li><a href="#at-a-glance" id="toc-at-a-glance" class="nav-link" data-scroll-target="#at-a-glance">At a Glance</a></li>
-  <li><a href="#instructional-approach" id="toc-instructional-approach" class="nav-link" data-scroll-target="#instructional-approach">Instructional Approach</a></li>
-  <li><a href="#interactive-teaching-demos-local-linearity-across-the-curriculum" id="toc-interactive-teaching-demos-local-linearity-across-the-curriculum" class="nav-link" data-scroll-target="#interactive-teaching-demos-local-linearity-across-the-curriculum">Interactive Teaching Demos: Local Linearity Across the Curriculum</a></li>
-  <li><a href="#courses-taught-scheduled" id="toc-courses-taught-scheduled" class="nav-link" data-scroll-target="#courses-taught-scheduled">Courses Taught &amp; Scheduled</a></li>
-  <li><a href="#complete-cv-teaching-dossier" id="toc-complete-cv-teaching-dossier" class="nav-link" data-scroll-target="#complete-cv-teaching-dossier">Complete CV &amp; Teaching Dossier</a></li>
+  <li><a href="#explore-the-portfolio" id="toc-explore-the-portfolio" class="nav-link" data-scroll-target="#explore-the-portfolio">Explore the Portfolio</a></li>
+  <li><a href="#version-history" id="toc-version-history" class="nav-link" data-scroll-target="#version-history">Portfolio Version History</a></li>
   </ul>
 </nav>
     </div>
@@ -239,123 +222,75 @@ window.Quarto = {
 </ul>
 <hr>
 </section>
-<section id="instructional-approach" class="level2">
-<h2 data-anchor-id="instructional-approach">Instructional Approach</h2>
-<p>In gateway and corequisite mathematics courses, students enter with widely varying algebraic preparation and confidence levels. Rather than treating remediation as a barrier, I build structured bridges into college-level reasoning:</p>
-<ol type="1">
-<li><strong>Multiple Representations:</strong> Every major concept is introduced symbolically, visually (via Desmos, custom R/Plotly simulations, graphing calculators, and comparison tables), verbally, and through applied career or financial contexts.</li>
-<li><strong>Structured Support &amp; Productive Error Analysis:</strong> Low-stakes warm-ups, partner recommendations, and embedded Learning Lab tutoring and academic coaching habits train students to diagnose reasoning gaps early rather than memorizing isolated steps.</li>
-<li><strong>Curated Zero-Cost Scaffolding (OER) &amp; Restorative Integrity:</strong> I pair zero-cost platforms (MyOpenMath, OpenStax, Khan Academy, and Desmos) with clear AI-use boundaries and restorative, revision-focused feedback that builds authentic quantitative reasoning.</li>
-</ol>
-<hr>
-</section>
-<section id="interactive-teaching-demos-local-linearity-across-the-curriculum" class="level2">
-<h2 data-anchor-id="interactive-teaching-demos-local-linearity-across-the-curriculum">Interactive Teaching Demos: Local Linearity Across the Curriculum</h2>
-<p>Rather than treating each undergraduate mathematics course as an isolated collection of formulas, my custom R and Plotly classroom visualizations are built around a single unifying theme: <strong>Local Linearity &amp; Approximation</strong>—the idea that curved, nonlinear behavior becomes understandable when compared against simple straight-line and polynomial building blocks.</p>
-<div class="callout callout-style-simple callout-tip">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Why This Idea Matters (In Plain English):</strong> In the real world, exact formulas for curving trajectories or changing growth rates can be difficult to analyze all at once. Instead, mathematicians and engineers compare a complicated curve against a simple straight line over a short interval, make an accurate local prediction, and refine it. When students see that <strong>College Algebra</strong> average rates of change, <strong>Trigonometry</strong> small-angle behavior, <strong>Calculus I</strong> tangent lines, and <strong>Calculus II</strong> Taylor polynomials are all variations of that exact same idea, the gateway-to-calculus sequence clicks together.</p>
-</div>
-</div>
-</div>
+<section id="explore-the-portfolio" class="level2">
+<h2 data-anchor-id="explore-the-portfolio">Explore the Portfolio</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Course</th>
-<th style="text-align: left;">Interactive Module</th>
-<th style="text-align: left;">The Big Idea (In Plain English)</th>
+<th style="text-align: left;">Portfolio Section</th>
+<th style="text-align: left;">What You Will Find</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>1. College Algebra</strong></td>
-<td style="text-align: left;"><a href="./growth-families.html">Growth Families &amp; Rates of Change</a></td>
-<td style="text-align: left;">Straight lines grow at a steady pace, while curves accelerate—showing why doubling (<span class="math inline">\(2^x\)</span>) always beats polynomials in the long run.</td>
+<td style="text-align: left;"><strong><a href="./teaching.html">Teaching, Courses &amp; Dossier</a></strong></td>
+<td style="text-align: left;">Corequisite &amp; gateway instructional philosophy, full course roster across Alvin College &amp; San Jacinto College South, and downloadable CV &amp; Teaching Dossier packet.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>2. Trigonometry</strong></td>
-<td style="text-align: left;"><a href="./unit-circle-sine.html">Unit Circle to <span class="math inline">\(\sin(\theta)\)</span></a></td>
-<td style="text-align: left;">Circular motion unrolls into a smooth wave, and near zero a tiny angle’s arc length and height are nearly identical (<span class="math inline">\(\sin\theta \approx \theta\)</span>).</td>
+<td style="text-align: left;"><strong><a href="./growth-families.html">Interactive Teaching Demos</a></strong></td>
+<td style="text-align: left;">A 4-course vertical curriculum sequence (<em>Local Linearity &amp; Approximation</em>) in R and Plotly spanning <a href="./growth-families.html">College Algebra</a>, <a href="./unit-circle-sine.html">Trigonometry</a>, <a href="./secant-to-tangent.html">Calculus I</a>, and <a href="./taylor-series.html">Calculus II</a>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>3. Calculus I</strong></td>
-<td style="text-align: left;"><a href="./secant-to-tangent.html">Secant-to-Tangent Convergence</a></td>
-<td style="text-align: left;">Zooming in on any smooth curve makes it look like a straight line, turning an average rate of change into an instantaneous speed.</td>
+<td style="text-align: left;"><strong><a href="./pathways.html">Student Math Pathways</a></strong></td>
+<td style="text-align: left;">Advising guide mapping Texas Common Course Numbering (TCCN) pathways, real-world uses, and Business Calculus (<code>1325</code>) vs.&nbsp;STEM Calculus I (<code>2413</code>).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>4. Calculus II</strong></td>
-<td style="text-align: left;"><a href="./taylor-series.html">Maclaurin Series Convergence</a></td>
-<td style="text-align: left;">Adding a few curved polynomial terms lets a simple formula hug a wavy function across a wide stretch of the graph.</td>
+<td style="text-align: left;"><strong><a href="./scholarship.html">Scholarship &amp; Visuals</a></strong></td>
+<td style="text-align: left;">Graduate research, curriculum design artifacts, and classroom visual representations.</td>
 </tr>
 </tbody>
 </table>
 <hr>
 </section>
-<section id="courses-taught-scheduled" class="level2">
-<h2 data-anchor-id="courses-taught-scheduled">Courses Taught &amp; Scheduled</h2>
+<section id="version-history" class="level2">
+<h2 data-anchor-id="version-history">Portfolio Version History</h2>
+<p>This teaching portfolio is maintained as a living repository of interactive classroom tools, student advising guides, and curriculum resources.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Course Number</th>
-<th style="text-align: left;">Course Title</th>
-<th style="text-align: left;">Institutions &amp; Formats</th>
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">Summary of Updates</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">MATH 1314 / 0314</td>
-<td style="text-align: left;">College Algebra &amp; Corequisite Support</td>
-<td style="text-align: left;">Alvin College, San Jacinto College South (F2F, Dual Enrollment)</td>
+<td style="text-align: left;"><strong>v1.4</strong></td>
+<td style="text-align: left;">December 2026</td>
+<td style="text-align: left;">Reorganized site architecture into a streamlined landing page, a dedicated <a href="./teaching.html">Teaching &amp; Curriculum</a> hub, and grouped navigation menus.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">MATH 1324</td>
-<td style="text-align: left;">Mathematics for Business &amp; Social Sciences</td>
-<td style="text-align: left;">San Jacinto College South (F2F)</td>
+<td style="text-align: left;"><strong>v1.3</strong></td>
+<td style="text-align: left;">December 2026</td>
+<td style="text-align: left;">Added the student-facing <a href="./pathways.html">Math Pathways &amp; Real-World Uses</a> guide comparing Texas Common Course Numbering pathways and Business vs.&nbsp;STEM Calculus.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">MATH 1332 / 0332</td>
-<td style="text-align: left;">Quantitative Reasoning &amp; Corequisite Support</td>
-<td style="text-align: left;">Alvin College (F2F, Hybrid, Dual Enrollment)</td>
+<td style="text-align: left;"><strong>v1.2</strong></td>
+<td style="text-align: left;">December 2026</td>
+<td style="text-align: left;">Completed the 4-course <a href="./growth-families.html">Local Linearity &amp; Approximation</a> interactive sequence spanning College Algebra, Trigonometry, Calculus I, and Calculus II with guided-notes worksheets.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">MATH 1342 / 0342</td>
-<td style="text-align: left;">Elementary Statistical Methods &amp; Corequisite</td>
-<td style="text-align: left;">Alvin College (F2F, Hybrid, Asynchronous Online)</td>
+<td style="text-align: left;"><strong>v1.1</strong></td>
+<td style="text-align: left;">December 2026</td>
+<td style="text-align: left;">Expanded the <a href="./scholarship.html">Scholarship &amp; Visuals</a> showcase with custom R/Plotly classroom animations and standardized accessible styling across modules.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">MATH 2412</td>
-<td style="text-align: left;">Precalculus</td>
-<td style="text-align: left;">Alvin College (Dual Enrollment)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">MATH 0310</td>
-<td style="text-align: left;">Beginning / Developmental Algebra</td>
-<td style="text-align: left;">Alvin College (F2F, TDCJ Correctional Facility)</td>
+<td style="text-align: left;"><strong>v1.0</strong></td>
+<td style="text-align: left;">November 2026</td>
+<td style="text-align: left;">Launched initial Quarto teaching portfolio featuring faculty profile, evaluation summaries, instructional philosophy, and unified CV &amp; Teaching Dossier PDF.</td>
 </tr>
 </tbody>
 </table>
-<hr>
-</section>
-<section id="complete-cv-teaching-dossier" class="level2">
-<h2 data-anchor-id="complete-cv-teaching-dossier">Complete CV &amp; Teaching Dossier</h2>
-<p><a href="files/David_Hademenos_Teaching_Dossier.pdf">Download Complete CV &amp; Teaching Dossier (PDF)</a></p>
-<p>The unified PDF includes my complete academic packet:</p>
-<ul>
-<li><strong>Curriculum Vitae &amp; Graduate Coursework:</strong> Full education, certifications, teaching record across Alvin College and San Jacinto College South, tutoring experience, and graduate transcripts in Mathematics, Mathematics Education, and Educational Leadership.</li>
-<li><strong>Teaching Philosophy &amp; Student Success Statement:</strong> Detailed pedagogical framework for open-access, corequisite, and gateway mathematics instruction.</li>
-<li><strong>Sample Teaching Materials:</strong> Includes a MATH 0310 Beginning Algebra syllabus and 8-week schedule, a 75-minute MATH 1314 active-learning lesson plan (<em>Car Wash Fundraiser</em> quadratic revenue modeling), contextualized career and interest activities, and a restorative academic integrity feedback example.</li>
-<li><strong>Teaching Observation &amp; Student Evaluation Summaries:</strong> Full score breakdowns and qualitative student feedback themes.</li>
-<li><strong>Interactive Classroom Modules:</strong> A 4-course sequence of interactive R/Plotly explorations and student guided-notes worksheets spanning <a href="./growth-families.html">College Algebra</a> through <a href="./taylor-series.html">Calculus II</a>.</li>
-</ul>
 
 
 </section>
@@ -761,6 +696,25 @@ window.Quarto = {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 David A. Hademenos, M.Ed., M.S.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./index.html#version-history">
+<p>Portfolio Version History (v1.4 — Dec 2026)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

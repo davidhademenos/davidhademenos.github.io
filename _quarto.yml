@@ -13,31 +13,41 @@ website:
     search: false
     left:
       - href: index.qmd
-        text: About Me & Teaching
+        text: About Me
+      - text: Teaching & Curriculum
+        menu:
+          - text: "Instructional Philosophy, Courses & Dossier"
+            href: teaching.qmd
+          - text: "Student Guide: Math Pathways & Uses"
+            href: pathways.qmd
+          - text: "---"
+          - text: "Demo 1 (Algebra): Growth Families"
+            href: growth-families.qmd
+          - text: "Demo 2 (Trig): Unit Circle to sin(θ)"
+            href: unit-circle-sine.qmd
+          - text: "Demo 3 (Calc I): Secant-to-Tangent"
+            href: secant-to-tangent.qmd
+          - text: "Demo 4 (Calc II): Maclaurin Series"
+            href: taylor-series.qmd
       - href: scholarship.qmd
         text: Scholarship & Visuals
-      - text: Teaching Demos
-        menu:
-          - text: "Unifying Thread: Local Linearity & Approximation"
-          - text: "---"
-          - text: "College Algebra: Growth Families & Rates of Change"
-            href: growth-families.qmd
-          - text: "Trig & Precalc: Unit Circle to sin(θ)"
-            href: unit-circle-sine.qmd
-          - text: "Calc I: Secant-to-Tangent Convergence"
-            href: secant-to-tangent.qmd
-          - text: "Calc II: Maclaurin Series Convergence"
-            href: taylor-series.qmd
     right:
       - icon: file-earmark-pdf
         text: Teaching Dossier
         href: files/David_Hademenos_Teaching_Dossier.pdf
-      - icon: linkedin
-        href: https://www.linkedin.com/in/davidhademenos/
-        aria-label: LinkedIn
-      - icon: envelope
-        href: mailto:dhademenos@yahoo.com
-        aria-label: Email
+      - text: Connect
+        menu:
+          - icon: linkedin
+            text: LinkedIn Profile
+            href: https://www.linkedin.com/in/davidhademenos/
+          - icon: envelope
+            text: Email (dhademenos@yahoo.com)
+            href: mailto:dhademenos@yahoo.com
+  page-footer:
+    left: "© 2026 David A. Hademenos, M.Ed., M.S."
+    right:
+      - text: "Portfolio Version History (v1.4 — Dec 2026)"
+        href: index.qmd#version-history
 
 format:
   html:
