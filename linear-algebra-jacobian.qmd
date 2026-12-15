@@ -79,19 +79,19 @@ for (i in seq_along(radii)) {
   g_ln <- build_grid_coords(r, map_fn = T_lin)
   is_vis <- (i == 1)
 
-  fig <- fig %>%
-    add_lines(
-      x = g_nl$u, y = g_nl$v,
+  fig <- fig |>
+    add_trace(
+      x = g_nl$u, y = g_nl$v, type = "scatter", mode = "lines",
       line = list(color = "#2563eb", width = 2.8),
       name = "Nonlinear Map T(x, y)", visible = is_vis
-    ) %>%
-    add_lines(
-      x = g_ln$u, y = g_ln$v,
+    ) |>
+    add_trace(
+      x = g_ln$u, y = g_ln$v, type = "scatter", mode = "lines",
       line = list(color = "#d97706", width = 2.5, dash = "dash"),
       name = "Jacobian Linear Map T(1,1) + J Δx", visible = is_vis
-    ) %>%
-    add_markers(
-      x = 0, y = 2,
+    ) |>
+    add_trace(
+      x = list(0), y = list(2), type = "scatter", mode = "markers",
       marker = list(size = 9, color = "#dc2626"),
       name = "Base Image T(1, 1) = (0, 2)", visible = is_vis
     )
@@ -114,25 +114,16 @@ buttons <- lapply(seq_along(radii), function(i) {
   )
 })
 
-p <- fig %>%
+p <- fig |>
   layout(
+    autosize = TRUE,
     title = list(
       text = "Nonlinear Grid vs. Jacobian Matrix Approximation Near (1, 1)",
       x = 0.02, xanchor = "left", y = 0.97
     ),
-    margin = list(t = 95, b = 75, l = 60, r = 25),
-    xaxis = list(
-      title = "u = x² - y",
-      range = u_ranges[[1]],
-      domain = c(0, 1),
-      zeroline = TRUE
-    ),
-    yaxis = list(
-      title = "v = x + y²",
-      range = v_ranges[[1]],
-      domain = c(0, 1),
-      zeroline = TRUE
-    ),
+    margin = list(t = 95, b = 75, l = 55, r = 25),
+    xaxis = list(title = "u = x² - y", range = u_ranges[[1]], zeroline = TRUE),
+    yaxis = list(title = "v = x + y²", range = v_ranges[[1]], zeroline = TRUE),
     legend = list(orientation = "h", x = 0.0, y = -0.18),
     updatemenus = list(list(
       type = "buttons", direction = "right",
@@ -140,11 +131,7 @@ p <- fig %>%
     ))
   )
 
-b <- plotly_build(p)
-b$x$layout$width <- NULL
-b$x$layout$autosize <- TRUE
-b$x$config$responsive <- TRUE
-b
+plotly_build(p)
 ```
 
 ### Student Guided-Notes Activity (Linear Algebra)
