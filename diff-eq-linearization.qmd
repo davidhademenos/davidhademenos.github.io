@@ -1,28 +1,29 @@
 ---
-title: "Demo 7 (Diff Eq): Phase-Plane Linearization"
-subtitle: "Module 7 of 7: Local Linearity & Approximation Across the Curriculum"
+title: "Phase-Plane Linearization: Nonlinear Pendulum Dynamics"
+subtitle: "Interactive Differential Equations Exploration & Classroom Guided Notes"
 format:
   html:
     code-fold: true
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-note appearance="simple"}
-**Vertical Curriculum Thread (Module 7 of 7):** In **Differential Equations (`MATH 2320`)**, nonlinear autonomous systems $\mathbf{x}' = \mathbf{F}(\mathbf{x})$ rarely have closed-form solutions. By linearizing around an equilibrium point $\mathbf{x}^*$ using the **Jacobian matrix** $\mathbf{x}' = J_{\mathbf{F}}(\mathbf{x}^*)(\mathbf{x} - \mathbf{x}^*)$, we classify local trajectory behavior (centers, spirals, nodes, and saddles) directly from eigenvalues.
+::: {.callout-tip}
+**Vertical Curriculum Thread — Local Linearity & Approximation (7 of 7):** This series culminates our seven-course sequence on local linearity. Here in **Differential Equations (`MATH 2320`)**, nonlinear autonomous systems $\mathbf{x}' = \mathbf{F}(\mathbf{x})$ rarely admit closed-form formulas—so we linearize around an equilibrium $\mathbf{x}^*$ using the **Jacobian matrix** $\mathbf{x}' = J_{\mathbf{F}}(\mathbf{x}^*)(\mathbf{x} - \mathbf{x}^*)$ to classify local trajectories from eigenvalues.
 :::
 
-### Interactive Nonlinear Pendulum vs. Linearized Phase Portrait
+**In Plain English:** A swinging pendulum is governed by $\sin(\theta)$, which makes its exact equation impossible to solve with elementary algebra. For small swings near the bottom, replacing the curve $\sin(\theta)$ with the straight line $\theta$ turns the hard nonlinear problem into a simple harmonic oscillator whose motion is a clean circle.
+
+### Overview & Pedagogical Purpose
+
+Students in Differential Equations learn to classify linear systems $\mathbf{x}' = A\mathbf{x}$ via eigenvalues (nodes, saddles, spirals, centers) and then apply Jacobian linearization to nonlinear systems without always seeing where the linear approximation succeeds and where global nonlinearity takes over.
 
 Consider the nonlinear undamped pendulum system ($x_1 = \theta$ angular displacement, $x_2 = \theta'$ angular velocity): $$\frac{dx_1}{dt} = x_2, \qquad \frac{dx_2}{dt} = -\sin(x_1)$$
 
 Evaluating the Jacobian matrix at the downward equilibrium $(0, 0)$ yields the linear harmonic oscillator: $$J_{\mathbf{F}}(0, 0) = \begin{bmatrix} 0 & 1 \\ -\cos(x_1) & 0 \end{bmatrix}_{(0,0)} = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix} \implies \mathbf{x}' = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\mathbf{x}$$
 
-Because the eigenvalues are purely imaginary ($\lambda = \pm i$), the linearized model predicts closed circular orbits around $(0, 0)$.
+### Interactive Nonlinear Pendulum vs. Linearized Phase Portrait
 
-Use the **Initial Angle $\theta_0$** buttons above the phase portrait to compare small swings ($\theta_0 = 0.3\text{ rad}$) against large-amplitude swings ($\theta_0 = 2.8\text{ rad}$):
-
-- For small angles, $\sin(x_1) \approx x_1$ holds tightly and the nonlinear orbit (blue) and linearized circle (amber dashed) overlap almost identically.
-- For large angles, nonlinearity slows the pendulum near the top of its swing, stretching the orbit into a "cat's-eye" shape toward the unstable saddle equilibria at $(\pm\pi, 0)$.
+Use the **Initial Angle $\theta_0$** buttons above the phase portrait to compare small swings ($\theta_0 = 0.3\text{ rad}$) against large-amplitude swings ($\theta_0 = 2.8\text{ rad}$), contrasting the exact nonlinear orbit (solid blue) with the Jacobian-linearized circle (dashed amber).
 
 ```{r}
 #| label: diff-eq-linearization-explorer
@@ -31,7 +32,6 @@ Use the **Initial Angle $\theta_0$** buttons above the phase portrait to compare
 
 library(plotly)
 
-# RK4 integrator for nonlinear pendulum vs exact linear oscillator
 sim_pendulum <- function(theta0, dt = 0.02, steps = 500) {
   x1_nl <- numeric(steps)
   x2_nl <- numeric(steps)
@@ -73,7 +73,6 @@ sim_pendulum <- function(theta0, dt = 0.02, steps = 500) {
 amps <- c(0.3, 1.2, 2.2, 2.8)
 fig <- plot_ly(height = 560)
 
-# Static background slope field (Trace 1)
 gx <- seq(-3.2, 3.2, by = 0.45)
 gy <- seq(-2.4, 2.4, by = 0.45)
 grid_df <- expand.grid(x = gx, y = gy)
@@ -140,9 +139,18 @@ fig |>
   )
 ```
 
-### Classroom Guided-Notes Prompts (POE)
+### Student Guided-Notes Activity (Differential Equations)
 
-1. **Predict:** Find the eigenvalues of $J_{\mathbf{F}}(0, 0) = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$ and $J_{\mathbf{F}}(\pi, 0) = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$. Which equilibrium is a stable center, and which is an unstable saddle?
-2. **Observe:** Click from **$\theta_0 = 0.3\text{ rad}$** up to **$\theta_0 = 2.8\text{ rad}$**. Where does the blue nonlinear trajectory flatten out compared to the amber circle?
-3. **Explain:** How does this connect back to **Demo 2 (Unit Circle to $\sin\theta$)** and **Demo 4 (Maclaurin Series)** where $\sin(\theta) \approx \theta$ near $\theta = 0$?
+**Classroom Worksheet: Phase-Plane Linearization & Equilibrium Stability**  
+**Learning Objectives:** (1) Linearize a nonlinear autonomous system using the Jacobian matrix; (2) classify equilibria from eigenvalues; (3) identify where small-angle linearization breaks down near saddle equilibria.
+
+1. **Eigenvalues at Downward vs. Inverted Equilibria:**
+   - Compute the eigenvalues of $J_{\mathbf{F}}(0, 0) = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$ and $J_{\mathbf{F}}(\pi, 0) = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$. Which equilibrium is a stable center, and which is an unstable saddle?
+2. **Small-Angle Agreement vs. Large-Angle Distortion:**
+   - Click from **$\theta_0 = 0.3\text{ rad}$** up to **$\theta_0 = 2.8\text{ rad}$**. Where in the phase plane does the blue nonlinear orbit flatten into a "cat's-eye" shape compared to the amber circle?
+3. **Full-Circle Connection Across All Seven Courses:**
+   - Explain how the small-angle approximation $\sin(\theta) \approx \theta$ in Differential Equations unifies **Demo 2 (Unit Circle Trigonometry)**, **Demo 3 (Calculus I Tangent Lines)**, **Demo 4 (Maclaurin Series)**, and **Demo 6 (Jacobian Matrices)** into a single mathematical principle.
+4. **Damping Extension:**
+   - If air resistance adds a $-0.2x_2$ term to $dx_2/dt$, how do the eigenvalues at $(0, 0)$ shift in the complex plane, and what happens to the closed circular orbits?
+- **Portfolio Synthesis (`MATH 1314`–`MATH 2320`):** Return to the [Teaching & Curriculum Hub](pathways.html) to explore how all seven modules align across the two-year college mathematics sequence.
 

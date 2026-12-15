@@ -1,17 +1,21 @@
 ---
-title: "Demo 5 (Calc III): 3D Surfaces & Tangent Planes"
-subtitle: "Module 5 of 7: Local Linearity & Approximation Across the Curriculum"
+title: "3D Surfaces & Tangent Planes: Local Linearity in Two Variables"
+subtitle: "Interactive Calculus III Exploration & Classroom Guided Notes"
 format:
   html:
     code-fold: true
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-note appearance="simple"}
-**Vertical Curriculum Thread (Module 5 of 7):** In Calculus I, zooming in on a smooth curve $y = f(x)$ flattens it into a **tangent line**. In **Calculus III (`MATH 2415`)**, zooming in on a smooth surface $z = f(x, y)$ flattens it into a **tangent plane**: $$L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$$
+::: {.callout-tip}
+**Vertical Curriculum Thread — Local Linearity & Approximation (5 of 7):** This series explores how mathematics approximates curved objects using linear and polynomial building blocks. Here in **Calculus III (`MATH 2415`)**, we lift the 1D tangent line from Calculus I into two independent variables, approximating a smooth 3D surface $z = f(x, y)$ near $(a, b)$ with its **tangent plane** $L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$.
 :::
 
-### Interactive 3D Surface vs. Tangent Plane Explorer
+**In Plain English:** If you stand on the side of a smooth hill and look only at the ground right beneath your boots, the curved hillside looks like a flat slanted ramp. A tangent plane is that exact flat ramp—giving you two simple directional slopes ($x$-tilt and $y$-tilt) instead of a complicated curved surface.
+
+### Overview & Pedagogical Purpose
+
+Students in multivariable calculus often compute partial derivatives $f_x(a, b)$ and $f_y(a, b)$ mechanically without seeing how those two orthogonal slopes assemble into a flat plane that kisses the surface at $(a, b, f(a, b))$.
 
 Consider the elliptic paraboloid $f(x, y) = 4 - 0.5x^2 - 0.5y^2$ at the base point $(a, b) = (1, 1)$:
 
@@ -19,7 +23,9 @@ Consider the elliptic paraboloid $f(x, y) = 4 - 0.5x^2 - 0.5y^2$ at the base poi
 - **Partial derivatives (slopes in $x$ and $y$):** $f_x(1, 1) = -1$ and $f_y(1, 1) = -1$
 - **Tangent plane equation:** $L(x, y) = 3 - 1(x - 1) - 1(y - 1)$
 
-Use the **Zoom Window** buttons above the graph to shrink the neighborhood around $(1, 1, 3)$ from $\pm 2.0$ down to $\pm 0.25$, or drag the 3D plot to inspect the tangency from the side.
+### Interactive 3D Surface vs. Tangent Plane Explorer
+
+Use the **Window** buttons above the 3D plot to shrink the neighborhood around $(1, 1, 3)$ from $\pm 2.0$ down to $\pm 0.25$, or drag the surface to inspect the tangency edge-on.
 
 ```{r}
 #| label: calc3-tangent-plane-explorer
@@ -94,9 +100,18 @@ fig |>
   )
 ```
 
-### Classroom Guided-Notes Prompts (POE)
+### Student Guided-Notes Activity (Calculus III)
 
-1. **Predict:** At $(1, 1)$, both partial derivatives equal $-1$. Which direction from $(1, 1)$ moves downhill fastest?
-2. **Observe:** Click **Window: $\pm 2.0$** down to **Window: $\pm 0.25$** and rotate the 3D surface edge-on. At what zoom level does the gap between the paraboloid and the gold tangent plane vanish visually?
-3. **Explain:** Use $L(1.04, 0.98)$ to approximate $f(1.04, 0.98)$, then compare against the exact value $4 - 0.5(1.04)^2 - 0.5(0.98)^2$.
+**Classroom Worksheet: Tangent Planes & Local Linear Approximation in 3D**  
+**Learning Objectives:** (1) Construct a tangent plane $L(x, y)$ from first partial derivatives; (2) observe visually how zooming into a smooth surface eliminates curvature; (3) estimate multivariable function values and evaluate approximation error.
+
+1. **Directional Slopes & Gradient:**
+   - At $(1, 1)$, both partial derivatives equal $-1$. Using the gradient $\nabla f(1, 1) = \langle -1, -1 \rangle$, identify the unit direction vector $\mathbf{u}$ in which the surface drops steepest.
+2. **Zooming In on Curvature:**
+   - Click from **Window: $\pm 2.0$** down to **Window: $\pm 0.25$** and rotate the 3D plot edge-on. At which window size does the separation between the paraboloid and the gold tangent plane vanish visually?
+3. **Linear Estimation in Two Variables:**
+   - Use $L(1.04, 0.98) = 3 - 1(0.04) - 1(-0.02)$ to estimate $f(1.04, 0.98)$, then compare your estimate against the exact value $4 - 0.5(1.04)^2 - 0.5(0.98)^2$.
+4. **Why Does $L(x, y)$ Always Lie Above This Surface?**
+   - Notice that away from $(1, 1)$, the gold tangent plane sits strictly above the paraboloid. Explain why using the sign of the second partial derivatives $f_{xx}$ and $f_{yy}$.
+- **Bridge to Linear Algebra (MATH 2318):** In **Demo 6 (The Jacobian Matrix as Local Linear Transformation)**, we generalize from scalar-valued surfaces $z = f(x, y)$ to vector-valued mappings $\mathbf{T}(x, y) = (u, v)$ where local linearity takes the form of a matrix transformation.
 
