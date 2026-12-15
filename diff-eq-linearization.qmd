@@ -9,9 +9,9 @@ format:
 
 ::: {.callout-tip}
 **Vertical Curriculum Thread — Local Linearity & Approximation (7 of 7):** This series culminates our seven-course sequence on local linearity. Here in **Differential Equations (`MATH 2320`)**, nonlinear autonomous systems $\mathbf{x}' = \mathbf{F}(\mathbf{x})$ rarely admit closed-form formulas—so we linearize around an equilibrium $\mathbf{x}^*$ using the **Jacobian matrix** $\mathbf{x}' = J_{\mathbf{F}}(\mathbf{x}^*)(\mathbf{x} - \mathbf{x}^*)$ to classify local trajectories from eigenvalues.
-:::
 
 **In Plain English:** A swinging pendulum is governed by $\sin(\theta)$, which makes its exact equation impossible to solve with elementary algebra. For small swings near the bottom, replacing the curve $\sin(\theta)$ with the straight line $\theta$ turns the hard nonlinear problem into a simple harmonic oscillator whose motion is a clean circle.
+:::
 
 ### Overview & Pedagogical Purpose
 
