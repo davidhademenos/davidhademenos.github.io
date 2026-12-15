@@ -92,3 +92,11 @@ fig |>
       x = 0.05, y = 1.12, buttons = buttons
     ))
   )
+```
+
+### Classroom Guided-Notes Prompts (POE)
+
+1. **Predict:** At $(1, 1)$, both partial derivatives equal $-1$. Which direction from $(1, 1)$ moves downhill fastest?
+2. **Observe:** Click **Window: $\pm 2.0$** down to **Window: $\pm 0.25$** and rotate the 3D surface edge-on. At what zoom level does the gap between the paraboloid and the gold tangent plane vanish visually?
+3. **Explain:** Use $L(1.04, 0.98)$ to approximate $f(1.04, 0.98)$, then compare against the exact value $4 - 0.5(1.04)^2 - 0.5(0.98)^2$.
+
