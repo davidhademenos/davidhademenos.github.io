@@ -248,14 +248,14 @@ window.Quarto = {
 <p>Consider the elliptic paraboloid <span class="math inline">\(f(x, y) = 4 - 0.5x^2 - 0.5y^2\)</span> at the base point <span class="math inline">\((a, b) = (1, 1)\)</span>:</p>
 <ul>
 <li><strong>Surface height:</strong> <span class="math inline">\(f(1, 1) = 4 - 0.5(1)^2 - 0.5(1)^2 = 3\)</span></li>
-<li><strong>Partial derivatives (slopes in</strong> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>): <span class="math inline">\(f_x(1, 1) = -1\)</span> and <span class="math inline">\(f_y(1, 1) = -1\)</span></li>
+<li><strong>Partial derivatives (slopes in <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>):</strong> <span class="math inline">\(f_x(1, 1) = -1\)</span> and <span class="math inline">\(f_y(1, 1) = -1\)</span></li>
 <li><strong>Tangent plane equation:</strong> <span class="math inline">\(L(x, y) = 3 - 1(x - 1) - 1(y - 1)\)</span></li>
 </ul>
 <p>Use the <strong>Zoom Window</strong> buttons above the graph to shrink the neighborhood around <span class="math inline">\((1, 1, 3)\)</span> from <span class="math inline">\(\pm 2.0\)</span> down to <span class="math inline">\(\pm 0.25\)</span>, or drag the 3D plot to inspect the tangency from the side.</p>
-<p>```{r} #| echo: false #| warning: false #| message: false</p>
+<p>#| label: calc3-tangent-plane-explorer #| warning: false #| message: false</p>
 <p>library(plotly)</p>
 <p>a &lt;- 1 b &lt;- 1 f_ab &lt;- 4 - 0.5 * a^2 - 0.5 * b^2 fx_ab &lt;- -a fy_ab &lt;- -b</p>
-<p>radii &lt;- c(2.0, 1.0, 0.5, 0.25) fig &lt;- plot_ly()</p>
+<p>radii &lt;- c(2.0, 1.0, 0.5, 0.25) fig &lt;- plot_ly(height = 560)</p>
 <p>for (i in seq_along(radii)) { r &lt;- radii[i] x_seq &lt;- seq(a - r, a + r, length.out = 30) y_seq &lt;- seq(b - r, b + r, length.out = 30)</p>
 <p>z_surf &lt;- outer(y_seq, x_seq, function(y, x) 4 - 0.5 * x^2 - 0.5 * y^2) z_tan &lt;- outer(y_seq, x_seq, function(y, x) f_ab + fx_ab * (x - a) + fy_ab * (y - b))</p>
 <p>is_vis &lt;- (i == 1)</p>

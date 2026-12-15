@@ -248,15 +248,15 @@ window.Quarto = {
 <p>Consider the nonlinear coordinate transformation <span class="math inline">\(\mathbf{F}(x, y) = \begin{bmatrix} x^2 - y \\ x + y^2 \end{bmatrix}\)</span> centered at <span class="math inline">\((a, b) = (1, 1)\)</span>:</p>
 <ul>
 <li><strong>Anchor output:</strong> <span class="math inline">\(\mathbf{F}(1, 1) = \begin{bmatrix} 1^2 - 1 \\ 1 + 1^2 \end{bmatrix} = \begin{bmatrix} 0 \\ 2 \end{bmatrix}\)</span></li>
-<li><strong>Jacobian matrix at</strong> <span class="math inline">\((1, 1)\)</span>: <span class="math display">\[J_{\mathbf{F}}(1, 1) = \begin{bmatrix} \frac{\partial u}{\partial x} &amp; \frac{\partial u}{\partial y} \\[4pt] \frac{\partial v}{\partial x} &amp; \frac{\partial v}{\partial y} \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2x &amp; -1 \\ 1 &amp; 2y \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 2 \end{bmatrix}\]</span></li>
+<li><strong>Jacobian matrix at <span class="math inline">\((1, 1)\)</span>:</strong> <span class="math display">\[J_{\mathbf{F}}(1, 1) = \begin{bmatrix} \frac{\partial u}{\partial x} &amp; \frac{\partial u}{\partial y} \\[4pt] \frac{\partial v}{\partial x} &amp; \frac{\partial v}{\partial y} \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2x &amp; -1 \\ 1 &amp; 2y \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 2 \end{bmatrix}\]</span></li>
 </ul>
 <p>Use the <strong>Radius</strong> buttons above the graph to shrink a square input grid around <span class="math inline">\((1, 1)\)</span> from <span class="math inline">\(r = 0.8\)</span> down to <span class="math inline">\(r = 0.1\)</span>. Over a wide radius, the true image (blue) bends into curved arcs; as <span class="math inline">\(r \to 0.1\)</span>, the nonlinear grid snaps onto the straight parallelogram predicted by the Jacobian matrix (amber dashed).</p>
-<p>```{r} #| echo: false #| warning: false #| message: false</p>
+<p>#| label: linear-algebra-jacobian-explorer #| warning: false #| message: false</p>
 <p>library(plotly)</p>
 <p>a &lt;- 1 b &lt;- 1</p>
 <p>F_map &lt;- function(x, y) { list(u = x^2 - y, v = x + y^2) }</p>
 <p>J_map &lt;- function(x, y) { dx &lt;- x - a dy &lt;- y - b list( u = (a^2 - b) + (2 * a) * dx + (-1) * dy, v = (a + b^2) + (1) * dx + (2 * b) * dy ) }</p>
-<p>radii &lt;- c(0.8, 0.4, 0.2, 0.1) fig &lt;- plot_ly()</p>
+<p>radii &lt;- c(0.8, 0.4, 0.2, 0.1) fig &lt;- plot_ly(height = 560)</p>
 <p>for (i in seq_along(radii)) { r &lt;- radii[i] grid_vals &lt;- seq(-r, r, length.out = 5) fine &lt;- seq(-r, r, length.out = 35) is_vis &lt;- (i == 1)</p>
 <p>u_nl &lt;- numeric(0) v_nl &lt;- numeric(0) u_ln &lt;- numeric(0) v_ln &lt;- numeric(0)</p>
 <p>for (g in grid_vals) { # Horizontal grid lines (y held constant) p1 &lt;- F_map(a + fine, b + g) j1 &lt;- J_map(a + fine, b + g) u_nl &lt;- c(u_nl, p1<span class="math inline">\(u, NA)

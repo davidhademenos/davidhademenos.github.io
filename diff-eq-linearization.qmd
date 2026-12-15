@@ -138,3 +138,11 @@ fig |>
       x = 0.05, y = 1.12, buttons = buttons
     ))
   )
+```
+
+### Classroom Guided-Notes Prompts (POE)
+
+1. **Predict:** Find the eigenvalues of $J_{\mathbf{F}}(0, 0) = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$ and $J_{\mathbf{F}}(\pi, 0) = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$. Which equilibrium is a stable center, and which is an unstable saddle?
+2. **Observe:** Click from **$\theta_0 = 0.3\text{ rad}$** up to **$\theta_0 = 2.8\text{ rad}$**. Where does the blue nonlinear trajectory flatten out compared to the amber circle?
+3. **Explain:** How does this connect back to **Demo 2 (Unit Circle to $\sin\theta$)** and **Demo 4 (Maclaurin Series)** where $\sin(\theta) \approx \theta$ near $\theta = 0$?
+

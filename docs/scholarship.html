@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>scholarship – David A. Hademenos, M.Ed., M.S.</title>
+<title>Scholarship, Presentations &amp; Mathematical Visuals – David A. Hademenos, M.Ed., M.S.</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -42,6 +42,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-ff38ca5759cea8d2b4e40dc1c167d4da.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,6 +74,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -183,28 +215,128 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#practitioner-conference-presentations-workshops" id="toc-practitioner-conference-presentations-workshops" class="nav-link active" data-scroll-target="#practitioner-conference-presentations-workshops">Practitioner Conference Presentations &amp; Workshops</a></li>
+  <li><a href="#publications" id="toc-publications" class="nav-link active" data-scroll-target="#publications">Publications</a></li>
+  <li><a href="#conference-presentations-proposals" id="toc-conference-presentations-proposals" class="nav-link" data-scroll-target="#conference-presentations-proposals">Conference Presentations &amp; Proposals</a></li>
+  <li><a href="#computational-geometric-visuals-in-r" id="toc-computational-geometric-visuals-in-r" class="nav-link" data-scroll-target="#computational-geometric-visuals-in-r">Computational &amp; Geometric Visuals in R</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Scholarship, Presentations &amp; Mathematical Visuals</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<section id="practitioner-conference-presentations-workshops" class="level2">
-<h2 class="anchored" data-anchor-id="practitioner-conference-presentations-workshops">Practitioner Conference Presentations &amp; Workshops</h2>
-<section id="submitted-proposal-under-review" class="level3">
-<h3 class="anchored" data-anchor-id="submitted-proposal-under-review">Submitted Proposal (Under Review)</h3>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="publications" class="level2">
+<h2 class="anchored" data-anchor-id="publications">Publications</h2>
 <ul>
-<li><strong>Hademenos, D. A.</strong> <em>“One Unifying Thread: Teaching Local Linearity with Zero-Cost R/Plotly Visualizations from College Algebra to Differential Equations.”</em> Proposal submitted for the <strong>80th Annual Convention of the Texas Community College Teachers Association (TCCTA)</strong>, Austin, TX (February 3–5, 2027).
+<li><strong>Hademenos, D. A.</strong> (2026). <em>Employment odds and sectoral stratification among adults with intellectual and developmental disability proxies: A 5-year pooled CPS panel analysis (2021–2025).</em> Manuscript under peer review, <em>Intellectual and Developmental Disabilities</em>.
 <ul>
-<li><strong>Session Abstract:</strong> Demonstrates an open-access, browser-based R/Plotly curriculum sequence built around <em>local linearity and approximation</em> across seven lower-division TCCN courses (<code>MATH 1314/0314</code> through Differential Equations), paired with printable <em>Predict–Observe–Explain (POE)</em> corequisite guided notes requiring zero software installation.</li>
-<li><strong>Accompanying Open-Access Artifacts:</strong> <a href="./growth-families.html">Interactive 7-Course Simulation Sequence</a> | <a href="files/Sample_Teaching_Demo_Packet_MATH1314.pdf">MATH 1314 Sample Lesson Plan &amp; Guided Notes (PDF)</a></li>
+<li><strong>Summary:</strong> Applies design-adjusted quasibinomial logistic regression and Rao-Scott tests in R to a 5-year pooled U.S. Current Population Survey panel (2021–2025), demonstrating that working-age adults with cognitive or independent living difficulties face 85% lower employment odds (<span class="math inline">\(OR = 0.15\)</span>) and significant concentration in entry-level retail and service sectors.</li>
+</ul></li>
+<li><strong>Hademenos, D. A.</strong> (2024). <em>Exploring employment perspectives of, for, and by individuals diagnosed with intellectual or developmental disabilities.</em> <em>The Texas Forum of Teacher Education</em>, 16, 47–53. <a href="files/TheForum_V16_2024.pdf">Journal Issue (PDF)</a>
+<ul>
+<li><strong>Summary:</strong> Synthesizes individual, family, and employer literature on integrated employment for people with intellectual or developmental disabilities (IDD), showing that low-cost awareness training and structured workplace supports overcome perceived hiring barriers while delivering measurable organizational benefits.</li>
 </ul></li>
 </ul>
 <hr>
+</section>
+<section id="conference-presentations-proposals" class="level2">
+<h2 class="anchored" data-anchor-id="conference-presentations-proposals">Conference Presentations &amp; Proposals</h2>
+<section id="planned-conference-proposal-in-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="planned-conference-proposal-in-preparation">Planned Conference Proposal (In Preparation)</h3>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Target Venue:</strong> Texas Community College Teachers Association (TCCTA) 80th Annual Convention (Spring 2027)<br>
+<strong>Session Title:</strong> <em>One Idea, Seven Courses: Teaching Local Linearity Across the Two-Year Mathematics Sequence (<code>MATH 1314–2320</code>)</em><br>
+<strong>Format:</strong> 50-Minute Concurrent Mathematics Section Presentation &amp; Live Interactive Workshop</p>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Session Abstract:</strong> Students frequently experience the lower-division mathematics sequence—from College Algebra and Precalculus through Calculus I–III, Linear Algebra, and Differential Equations—as a disconnected series of algebraic procedures. This session demonstrates a unified vertical curriculum thread anchored in <strong>local linearity</strong>: the principle that smooth nonlinear objects look linear under magnification. Participants will explore seven browser-based, zero-installation interactive R/Plotly simulations (<code>MATH 1314</code> through <code>MATH 2320</code>) paired with classroom Predict–Observe–Explain (POE) guided-notes prompts, illustrating how difference quotients, tangent lines, Taylor polynomials, tangent planes, Jacobian matrices, and phase-plane linearizations are manifestations of a single foundational idea.</li>
+<li><strong>Session Outcomes:</strong> Attendees leave with open-access interactive web modules, printable classroom guided-notes templates, and a concrete framework for vertical curriculum alignment across TCCN gateway and sophomore mathematics courses.</li>
+</ul>
+</section>
+<section id="refereed-symposium-presentations" class="level3">
+<h3 class="anchored" data-anchor-id="refereed-symposium-presentations">Refereed &amp; Symposium Presentations</h3>
+<ul>
+<li><p><strong>Hademenos, D. A.</strong> (2026, April). <em>Non-Euclidean geometry: Past, present, and future applications.</em> Texas Woman’s University Student Creative Arts &amp; Research Symposium. <a href="https://twu-ir.tdl.org/items/7c07f8b9-7c2c-43d1-ad72-3a19301d9d7c">TWU Archive</a></p></li>
+<li><p><strong>Hademenos, D. A.</strong> (2025, April). <em>Secondary and higher education workforce skill development for persons with IDD.</em> Texas Woman’s University Student Creative Arts &amp; Research Symposium. <a href="https://twu-ir.tdl.org/items/ddb9b4e1-d1cb-4121-a69c-3810b8e2b4fb">TWU Archive</a></p></li>
+<li><p><strong>Hademenos, D. A.</strong> (2024, April). <em>Employment perspectives of, for, and by individuals diagnosed with intellectual or developmental disabilities.</em> Texas Woman’s University Student Creative Arts &amp; Research Symposium. <a href="https://twu-ir.tdl.org/items/d2025a56-cdf2-48a5-9b11-376f89442d8f">TWU Archive</a></p></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="computational-geometric-visuals-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="computational-geometric-visuals-in-r">Computational &amp; Geometric Visuals in R</h2>
+<section id="dynamical-systems-chaos-double-pendulum" class="level3">
+<h3 class="anchored" data-anchor-id="dynamical-systems-chaos-double-pendulum">Dynamical Systems &amp; Chaos (Double Pendulum)</h3>
+<p>Using numerical ODE integration (<code>deSolve</code>) of coupled Euler–Lagrange equations in R, I model nonlinear dynamical systems to visualize exponential trajectory divergence, phase-space Poincaré cross-sections, and sensitive initial-condition boundaries:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="files/chaos_fig1_sensitivity.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Sensitive Dependence (Butterfly Effect): Perturbing initial release angles by 10^{-4} radians (\approx 0.0057^\circ) produces exponential trajectory separation on a semi-log scale before saturating at the \pi-radian physical boundary."><img src="files/chaos_fig1_sensitivity.png" class="img-fluid figure-img" alt="Sensitive Dependence (Butterfly Effect): Perturbing initial release angles by 10^{-4} radians (\approx 0.0057^\circ) produces exponential trajectory separation on a semi-log scale before saturating at the \pi-radian physical boundary."></a></p>
+<figcaption><strong>Sensitive Dependence (Butterfly Effect):</strong> Perturbing initial release angles by <span class="math inline">\(10^{-4}\)</span> radians (<span class="math inline">\(\approx 0.0057^\circ\)</span>) produces exponential trajectory separation on a semi-log scale before saturating at the <span class="math inline">\(\pi\)</span>-radian physical boundary.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="files/chaos_fig2_poincare.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Phase-Space Poincaré Section: Sampling zero-crossings (\theta_1 = 0, \omega_1 > 0) over t = 2,000\text{ s} reveals continuous chaotic mixing interspersed with quasi-periodic resonance islands."><img src="files/chaos_fig2_poincare.png" class="img-fluid figure-img" alt="Phase-Space Poincaré Section: Sampling zero-crossings (\theta_1 = 0, \omega_1 > 0) over t = 2,000\text{ s} reveals continuous chaotic mixing interspersed with quasi-periodic resonance islands."></a></p>
+<figcaption><strong>Phase-Space Poincaré Section:</strong> Sampling zero-crossings (<span class="math inline">\(\theta_1 = 0, \omega_1 &gt; 0\)</span>) over <span class="math inline">\(t = 2,000\text{ s}\)</span> reveals continuous chaotic mixing interspersed with quasi-periodic resonance islands.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="files/chaos_fig3_fractal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Flip-Time Fractal Basin Map: Grid sweep of initial release angles (\theta_1, \theta_2) colored by time to execute a 360^\circ loop, exposing self-similar fractal boundaries near energy thresholds."><img src="files/chaos_fig3_fractal.png" class="img-fluid figure-img" alt="Flip-Time Fractal Basin Map: Grid sweep of initial release angles (\theta_1, \theta_2) colored by time to execute a 360^\circ loop, exposing self-similar fractal boundaries near energy thresholds."></a></p>
+<figcaption><strong>Flip-Time Fractal Basin Map:</strong> Grid sweep of initial release angles <span class="math inline">\((\theta_1, \theta_2)\)</span> colored by time to execute a <span class="math inline">\(360^\circ\)</span> loop, exposing self-similar fractal boundaries near energy thresholds.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="files/chaos_pendulum.gif" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Real-Time Sensitivity Simulation (gganimate): Two coupled double pendulums released 0.0001\text{ rad} (0.0057^\circ) apart swing in near-identical lockstep for ~10 seconds before diverging into completely uncorrelated chaotic trajectories."><img src="files/chaos_pendulum.gif" class="img-fluid figure-img" style="width:60.0%" alt="Real-Time Sensitivity Simulation (gganimate): Two coupled double pendulums released 0.0001\text{ rad} (0.0057^\circ) apart swing in near-identical lockstep for ~10 seconds before diverging into completely uncorrelated chaotic trajectories."></a></p>
+<figcaption><strong>Real-Time Sensitivity Simulation (<code>gganimate</code>):</strong> Two coupled double pendulums released <span class="math inline">\(0.0001\text{ rad}\)</span> (<span class="math inline">\(0.0057^\circ\)</span>) apart swing in near-identical lockstep for ~10 seconds before diverging into completely uncorrelated chaotic trajectories.</figcaption>
+</figure>
+</div>
+</section>
+<section id="survey-weighted-statistical-modeling" class="level3">
+<h3 class="anchored" data-anchor-id="survey-weighted-statistical-modeling">Survey-Weighted Statistical Modeling</h3>
+<p>From my 5-year pooled U.S. Current Population Survey (CPS) panel analysis (2021–2025), visualizing population-weighted employment rates across educational attainment levels:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="files/idd_fig2_education.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Survey-Weighted Employment Gradient by Education (2021–2025 CPS Panel): Compares working-age adults (ages 18–61) with and without cognitive or independent-living difficulty proxies across Census educational attainment tiers (from less than 1st grade through graduate/professional degrees)."><img src="files/idd_fig2_education.png" class="img-fluid figure-img" style="width:90.0%" alt="Survey-Weighted Employment Gradient by Education (2021–2025 CPS Panel): Compares working-age adults (ages 18–61) with and without cognitive or independent-living difficulty proxies across Census educational attainment tiers (from less than 1st grade through graduate/professional degrees)."></a></p>
+<figcaption><strong>Survey-Weighted Employment Gradient by Education (2021–2025 CPS Panel):</strong> Compares working-age adults (ages 18–61) with and without cognitive or independent-living difficulty proxies across Census educational attainment tiers (from less than 1st grade through graduate/professional degrees).</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Methodological Note:</strong> Although displayed as a grouped comparison, these estimates are derived from a <strong>survey-weighted quasibinomial logistic regression</strong> (<code>survey</code> package in R) fitted to five years of pooled U.S. Census microdata. Standard logistic regression assumes simple random sampling and fixed binomial variance; because national Census surveys use complex multistage stratified sampling with non-integer person weights—introducing extra-binomial variance (overdispersion)—a quasibinomial framework with design-adjusted standard errors is required to produce unbiased national population odds ratios and valid confidence intervals.</p>
+</div>
+</div>
+</div>
 
 
 </section>
@@ -636,6 +768,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
