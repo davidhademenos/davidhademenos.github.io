@@ -88,12 +88,12 @@ seg_y <- as.vector(rbind(grid_df$y, grid_df$y + dy_n, NA))
 fig <- fig |>
   add_trace(
     x = seg_x, y = seg_y, type = "scatter", mode = "lines",
-    line = list(color = "#cbd5e1", width = 1.2),
+    line = list(color = "#cbd5e1", width = 1.4),
     name = "Nonlinear Slope Field", hoverinfo = "none", visible = TRUE
   ) |>
   add_trace(
     x = list(0, -pi, pi), y = list(0, 0, 0), type = "scatter", mode = "markers",
-    marker = list(size = 8, color = "#dc2626", symbol = c("circle", "x", "x")),
+    marker = list(size = 9, color = "#dc2626", symbol = c("circle", "x", "x")),
     name = "Equilibria: Center (0,0) & Saddles (±π,0)", visible = TRUE
   )
 
@@ -104,12 +104,12 @@ for (i in seq_along(amps)) {
   fig <- fig |>
     add_trace(
       x = sim$x1_nl, y = sim$x2_nl, type = "scatter", mode = "lines",
-      line = list(color = "#2563eb", width = 3),
+      line = list(color = "#2563eb", width = 3.2),
       name = "Nonlinear Orbit (dx₂/dt = -sin x₁)", visible = is_vis
     ) |>
     add_trace(
       x = sim$x1_ln, y = sim$x2_ln, type = "scatter", mode = "lines",
-      line = list(color = "#d97706", width = 2.4, dash = "dash"),
+      line = list(color = "#d97706", width = 2.6, dash = "dash"),
       name = "Linearized Orbit (dx₂/dt = -x₁)", visible = is_vis
     )
 }
@@ -125,18 +125,24 @@ buttons <- lapply(seq_along(amps), function(i) {
   )
 })
 
-fig |>
+p <- fig |>
   layout(
-    title = list(text = "Nonlinear Pendulum Phase Portrait vs. Linearization at (0, 0)", y = 0.96),
-    margin = list(t = 85, b = 65, l = 55, r = 20),
-    xaxis = list(title = "Angle θ (x₁)", range = c(-3.45, 3.45)),
-    yaxis = list(title = "Angular Velocity θ′ (x₂)", range = c(-2.6, 2.6)),
-    legend = list(orientation = "h", x = 0.02, y = -0.20),
+    autosize = TRUE,
+    title = list(
+      text = "Nonlinear Pendulum Phase Portrait vs. Linearization at (0, 0)",
+      x = 0.02, xanchor = "left", y = 0.97
+    ),
+    margin = list(t = 95, b = 75, l = 55, r = 25),
+    xaxis = list(title = "Angle θ (x₁)", range = c(-3.45, 3.45), zeroline = TRUE),
+    yaxis = list(title = "Angular Velocity θ′ (x₂)", range = c(-2.6, 2.6), zeroline = TRUE),
+    legend = list(orientation = "h", x = 0.0, y = -0.18),
     updatemenus = list(list(
       type = "buttons", direction = "right",
-      x = 0.05, y = 1.12, buttons = buttons
+      x = 0.02, y = 1.11, xanchor = "left", buttons = buttons
     ))
   )
+
+plotly_build(p)
 ```
 
 ### Student Guided-Notes Activity (Differential Equations)

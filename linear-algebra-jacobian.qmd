@@ -79,17 +79,17 @@ for (i in seq_along(radii)) {
   fig <- fig |>
     add_trace(
       x = g_nl$u, y = g_nl$v, type = "scatter", mode = "lines",
-      line = list(color = "#2563eb", width = 2.2),
+      line = list(color = "#2563eb", width = 2.6),
       name = "Nonlinear Map T(x, y)", visible = is_vis
     ) |>
     add_trace(
       x = g_ln$u, y = g_ln$v, type = "scatter", mode = "lines",
-      line = list(color = "#d97706", width = 2, dash = "dash"),
+      line = list(color = "#d97706", width = 2.4, dash = "dash"),
       name = "Jacobian Linear Map T(1,1) + J Δx", visible = is_vis
     ) |>
     add_trace(
       x = list(0), y = list(2), type = "scatter", mode = "markers",
-      marker = list(size = 8, color = "#dc2626"),
+      marker = list(size = 9, color = "#dc2626"),
       name = "Base Image T(1, 1) = (0, 2)", visible = is_vis
     )
 }
@@ -105,18 +105,24 @@ buttons <- lapply(seq_along(radii), function(i) {
   )
 })
 
-fig |>
+p <- fig |>
   layout(
-    title = list(text = "Nonlinear Grid vs. Jacobian Matrix Approximation Near (1, 1)", y = 0.96),
-    margin = list(t = 85, b = 60, l = 55, r = 20),
-    xaxis = list(title = "u = x² - y", scaleanchor = "y", scaleratio = 1),
-    yaxis = list(title = "v = x + y²"),
-    legend = list(orientation = "h", x = 0.05, y = -0.18),
+    autosize = TRUE,
+    title = list(
+      text = "Nonlinear Grid vs. Jacobian Matrix Approximation Near (1, 1)",
+      x = 0.02, xanchor = "left", y = 0.97
+    ),
+    margin = list(t = 95, b = 70, l = 55, r = 25),
+    xaxis = list(title = "u = x² - y", zeroline = TRUE),
+    yaxis = list(title = "v = x + y²", zeroline = TRUE),
+    legend = list(orientation = "h", x = 0.0, y = -0.16),
     updatemenus = list(list(
       type = "buttons", direction = "right",
-      x = 0.05, y = 1.12, buttons = buttons
+      x = 0.02, y = 1.11, xanchor = "left", buttons = buttons
     ))
   )
+
+plotly_build(p)
 ```
 
 ### Student Guided-Notes Activity (Linear Algebra)

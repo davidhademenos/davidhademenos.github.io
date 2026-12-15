@@ -41,7 +41,7 @@ fx_ab <- -a
 fy_ab <- -b
 
 radii <- c(2.0, 1.0, 0.5, 0.25)
-fig <- plot_ly(height = 560)
+fig <- plot_ly(height = 580)
 
 for (i in seq_along(radii)) {
   r <- radii[i]
@@ -83,21 +83,30 @@ buttons <- lapply(seq_along(radii), function(i) {
   )
 })
 
-fig |>
+p <- fig |>
   layout(
-    title = list(text = "Zooming Into f(x, y) = 4 - 0.5x² - 0.5y² at (1, 1)", y = 0.96),
-    margin = list(t = 85, b = 10, l = 10, r = 10),
+    autosize = TRUE,
+    title = list(
+      text = "Zooming Into f(x, y) = 4 - 0.5x² - 0.5y² at (1, 1)",
+      x = 0.02, xanchor = "left", y = 0.97
+    ),
+    margin = list(t = 90, b = 15, l = 15, r = 15),
     scene = list(
+      domain = list(x = c(0, 1), y = c(0, 1)),
+      aspectmode = "manual",
+      aspectratio = list(x = 1.35, y = 1.35, z = 0.85),
       xaxis = list(title = "x"),
       yaxis = list(title = "y"),
       zaxis = list(title = "z"),
-      camera = list(eye = list(x = 1.6, y = -1.6, z = 1.1))
+      camera = list(eye = list(x = 1.45, y = -1.45, z = 0.95))
     ),
     updatemenus = list(list(
       type = "buttons", direction = "right",
-      x = 0.05, y = 1.12, buttons = buttons
+      x = 0.02, y = 1.11, xanchor = "left", buttons = buttons
     ))
   )
+
+plotly_build(p)
 ```
 
 ### Student Guided-Notes Activity (Calculus III)
