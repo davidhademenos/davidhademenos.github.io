@@ -114,7 +114,7 @@ buttons <- lapply(seq_along(radii), function(i) {
   )
 })
 
-fig |>
+p <- fig |>
   layout(
     autosize = TRUE,
     title = list(
@@ -122,25 +122,16 @@ fig |>
       x = 0.02, xanchor = "left", y = 0.97
     ),
     margin = list(t = 95, b = 75, l = 60, r = 25),
-    xaxis = list(
-      title = "u = x² - y",
-      range = u_ranges[[1]],
-      zeroline = TRUE,
-      scaleanchor = FALSE
-    ),
-    yaxis = list(
-      title = "v = x + y²",
-      range = v_ranges[[1]],
-      zeroline = TRUE,
-      scaleanchor = FALSE
-    ),
+    xaxis = list(title = "u = x² - y", range = u_ranges[[1]], zeroline = TRUE),
+    yaxis = list(title = "v = x + y²", range = v_ranges[[1]], zeroline = TRUE),
     legend = list(orientation = "h", x = 0.0, y = -0.18),
     updatemenus = list(list(
       type = "buttons", direction = "right",
       x = 0.02, y = 1.11, xanchor = "left", buttons = buttons
     ))
-  ) |>
-  config(responsive = TRUE)
+  )
+
+plotly_build(p)
 ```
 
 ### Student Guided-Notes Activity (Linear Algebra)
