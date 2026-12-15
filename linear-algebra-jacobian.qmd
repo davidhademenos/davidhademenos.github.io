@@ -68,6 +68,9 @@ build_grid_coords <- function(r, a = 1, b = 1, n_lines = 7, n_pts = 40, map_fn) 
 }
 
 radii <- c(0.8, 0.4, 0.2, 0.1)
+u_ranges <- list(c(-2.6, 2.6), c(-1.4, 1.4), c(-0.75, 0.75), c(-0.4, 0.4))
+v_ranges <- list(c(-0.3, 4.3), c(0.7, 3.3), c(1.3, 2.7), c(1.65, 2.35))
+
 fig <- plot_ly(height = 560)
 
 for (i in seq_along(radii)) {
@@ -76,19 +79,19 @@ for (i in seq_along(radii)) {
   g_ln <- build_grid_coords(r, map_fn = T_lin)
   is_vis <- (i == 1)
 
-  fig <- fig |>
-    add_trace(
-      x = g_nl$u, y = g_nl$v, type = "scatter", mode = "lines",
-      line = list(color = "#2563eb", width = 2.6),
+  fig <- fig %>%
+    add_lines(
+      x = g_nl$u, y = g_nl$v,
+      line = list(color = "#2563eb", width = 2.8),
       name = "Nonlinear Map T(x, y)", visible = is_vis
-    ) |>
-    add_trace(
-      x = g_ln$u, y = g_ln$v, type = "scatter", mode = "lines",
-      line = list(color = "#d97706", width = 2.4, dash = "dash"),
+    ) %>%
+    add_lines(
+      x = g_ln$u, y = g_ln$v,
+      line = list(color = "#d97706", width = 2.5, dash = "dash"),
       name = "Jacobian Linear Map T(1,1) + J Δx", visible = is_vis
-    ) |>
-    add_trace(
-      x = list(0), y = list(2), type = "scatter", mode = "markers",
+    ) %>%
+    add_markers(
+      x = 0, y = 2,
       marker = list(size = 9, color = "#dc2626"),
       name = "Base Image T(1, 1) = (0, 2)", visible = is_vis
     )
@@ -100,29 +103,48 @@ buttons <- lapply(seq_along(radii), function(i) {
   vis_vec[idx] <- TRUE
   list(
     method = "update",
-    args = list(list(visible = vis_vec)),
+    args = list(
+      list(visible = vis_vec),
+      list(
+        "xaxis.range" = u_ranges[[i]],
+        "yaxis.range" = v_ranges[[i]]
+      )
+    ),
     label = paste0("Grid Radius r = ", radii[i])
   )
 })
 
-p <- fig |>
+p <- fig %>%
   layout(
-    autosize = TRUE,
     title = list(
       text = "Nonlinear Grid vs. Jacobian Matrix Approximation Near (1, 1)",
       x = 0.02, xanchor = "left", y = 0.97
     ),
-    margin = list(t = 95, b = 70, l = 55, r = 25),
-    xaxis = list(title = "u = x² - y", zeroline = TRUE),
-    yaxis = list(title = "v = x + y²", zeroline = TRUE),
-    legend = list(orientation = "h", x = 0.0, y = -0.16),
+    margin = list(t = 95, b = 75, l = 60, r = 25),
+    xaxis = list(
+      title = "u = x² - y",
+      range = u_ranges[[1]],
+      domain = c(0, 1),
+      zeroline = TRUE
+    ),
+    yaxis = list(
+      title = "v = x + y²",
+      range = v_ranges[[1]],
+      domain = c(0, 1),
+      zeroline = TRUE
+    ),
+    legend = list(orientation = "h", x = 0.0, y = -0.18),
     updatemenus = list(list(
       type = "buttons", direction = "right",
       x = 0.02, y = 1.11, xanchor = "left", buttons = buttons
     ))
   )
 
-plotly_build(p)
+b <- plotly_build(p)
+b$x$layout$width <- NULL
+b$x$layout$autosize <- TRUE
+b$x$config$responsive <- TRUE
+b
 ```
 
 ### Student Guided-Notes Activity (Linear Algebra)
