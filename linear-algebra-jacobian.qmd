@@ -1,5 +1,5 @@
 ---
-title: "Demo 6 (Linear Algebra): Jacobian Linear Maps"
+title: "Demo 6 (Linear Algebra): The Jacobian Matrix as Local Linear Transformation"
 subtitle: "Module 6 of 7: Local Linearity & Approximation Across the Curriculum"
 format:
   html:
@@ -8,17 +8,21 @@ format:
 ---
 
 ::: {.callout-note appearance="simple"}
-**Vertical Curriculum Thread (Module 6 of 7):** In **Linear Algebra (`MATH 2318`)**, matrices represent linear transformations that stretch, rotate, and shear space while keeping grid lines straight and parallel. For a smooth nonlinear transformation $\mathbf{F}(x, y)$, zooming into a tiny neighborhood around $(a, b)$ reveals that $\mathbf{F}$ behaves locally like multiplication by its **Jacobian matrix** $J_{\mathbf{F}}(a, b)$: $$\mathbf{F}(x, y) \approx \mathbf{F}(a, b) + J_{\mathbf{F}}(a, b)\begin{bmatrix} x - a \\ y - b \end{bmatrix}$$
+**Vertical Curriculum Thread (Module 6 of 7):** In single-variable calculus, the derivative $f'(a)$ is a scalar multiplier. In **Linear Algebra (`MATH 2318`)**, the derivative of a vector-valued mapping $\mathbf{T}(x, y) = (u(x, y), v(x, y))$ at $(a, b)$ is the **Jacobian matrix** $J_{\mathbf{T}}(a, b)$—the unique linear transformation that best approximates $\mathbf{T}$ near $(a, b)$: $$\mathbf{T}(x, y) \approx \mathbf{T}(a, b) + J_{\mathbf{T}}(a, b)\begin{bmatrix} x - a \\ y - b \end{bmatrix}$$
 :::
 
-### Interactive Nonlinear Map vs. Local Jacobian Approximation
+### Interactive Nonlinear Grid Deformation vs. Jacobian Linear Approximation
 
-Consider the nonlinear coordinate transformation $\mathbf{F}(x, y) = \begin{bmatrix} x^2 - y \\ x + y^2 \end{bmatrix}$ centered at $(a, b) = (1, 1)$:
+Consider the nonlinear coordinate transformation $\mathbf{T}(x, y) = (x^2 - y,\; x + y^2)$ centered at $(a, b) = (1, 1)$:
 
-- **Anchor output:** $\mathbf{F}(1, 1) = \begin{bmatrix} 1^2 - 1 \\ 1 + 1^2 \end{bmatrix} = \begin{bmatrix} 0 \\ 2 \end{bmatrix}$
-- **Jacobian matrix at $(1, 1)$:** $$J_{\mathbf{F}}(1, 1) = \begin{bmatrix} \frac{\partial u}{\partial x} & \frac{\partial u}{\partial y} \\[4pt] \frac{\partial v}{\partial x} & \frac{\partial v}{\partial y} \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2x & -1 \\ 1 & 2y \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$$
+- **Base image:** $\mathbf{T}(1, 1) = (1^2 - 1,\; 1 + 1^2) = (0, 2)$
+- **Jacobian matrix at $(1, 1)$:** $$J_{\mathbf{T}}(1, 1) = \begin{bmatrix} \frac{\partial u}{\partial x} & \frac{\partial u}{\partial y} \\[6pt] \frac{\partial v}{\partial x} & \frac{\partial v}{\partial y} \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2x & -1 \\ 1 & 2y \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$$
+- **Local area scaling factor:** $\det J_{\mathbf{T}}(1, 1) = (2)(2) - (-1)(1) = 5$ (infinitesimal squares near $(1, 1)$ are rotated, sheared, and stretched in area by a factor of $5$).
 
-Use the **Radius** buttons above the graph to shrink a square input grid around $(1, 1)$ from $r = 0.8$ down to $r = 0.1$. Over a wide radius, the true image (blue) bends into curved arcs; as $r \to 0.1$, the nonlinear grid snaps onto the straight parallelogram predicted by the Jacobian matrix (amber dashed).
+Use the **Grid Radius $r$** buttons above the plot to shrink a square coordinate grid centered at $(1, 1)$ from $r = 0.8$ down to $r = 0.1$:
+
+- **Solid blue grid:** Exact nonlinear image $\mathbf{T}(x, y)$ (curves visibly when $r = 0.8$).
+- **Dashed amber parallelogram grid:** Linear approximation $\mathbf{T}(1, 1) + J_{\mathbf{T}}(1, 1)\Delta\mathbf{x}$.
 
 ```{r}
 #| label: linear-algebra-jacobian-explorer
@@ -27,20 +31,37 @@ Use the **Radius** buttons above the graph to shrink a square input grid around 
 
 library(plotly)
 
-a <- 1
-b <- 1
-
-F_map <- function(x, y) {
+T_nl <- function(x, y) {
   list(u = x^2 - y, v = x + y^2)
 }
 
-J_map <- function(x, y) {
+T_lin <- function(x, y, a = 1, b = 1) {
+  u0 <- a^2 - b
+  v0 <- a + b^2
   dx <- x - a
   dy <- y - b
   list(
-    u = (a^2 - b) + (2 * a) * dx + (-1) * dy,
-    v = (a + b^2) + (1) * dx + (2 * b) * dy
+    u = u0 + 2 * a * dx - 1 * dy,
+    v = v0 + 1 * dx + 2 * b * dy
   )
+}
+
+build_grid_coords <- function(r, a = 1, b = 1, n_lines = 7, n_pts = 40, map_fn) {
+  vals <- seq(-r, r, length.out = n_lines)
+  fine <- seq(-r, r, length.out = n_pts)
+  ux <- numeric(0)
+  vy <- numeric(0)
+
+  for (c_val in vals) {
+    res_h <- map_fn(a + fine, b + c_val)
+    ux <- c(ux, res_h$u, NA)
+    vy <- c(vy, res_h$v, NA)
+
+    res_v <- map_fn(a + c_val, b + fine)
+    ux <- c(ux, res_v$u, NA)
+    vy <- c(vy, res_v$v, NA)
+  }
+  list(u = ux, v = vy)
 }
 
 radii <- c(0.8, 0.4, 0.2, 0.1)
@@ -48,48 +69,25 @@ fig <- plot_ly(height = 560)
 
 for (i in seq_along(radii)) {
   r <- radii[i]
-  grid_vals <- seq(-r, r, length.out = 5)
-  fine <- seq(-r, r, length.out = 35)
+  g_nl <- build_grid_coords(r, map_fn = T_nl)
+  g_ln <- build_grid_coords(r, map_fn = T_lin)
   is_vis <- (i == 1)
-
-  u_nl <- numeric(0)
-  v_nl <- numeric(0)
-  u_ln <- numeric(0)
-  v_ln <- numeric(0)
-
-  for (g in grid_vals) {
-    # Horizontal grid lines (y held constant)
-    p1 <- F_map(a + fine, b + g)
-    j1 <- J_map(a + fine, b + g)
-    u_nl <- c(u_nl, p1$u, NA)
-    v_nl <- c(v_nl, p1$v, NA)
-    u_ln <- c(u_ln, j1$u, NA)
-    v_ln <- c(v_ln, j1$v, NA)
-
-    # Vertical grid lines (x held constant)
-    p2 <- F_map(a + g, b + fine)
-    j2 <- J_map(a + g, b + fine)
-    u_nl <- c(u_nl, p2$u, NA)
-    v_nl <- c(v_nl, p2$v, NA)
-    u_ln <- c(u_ln, j2$u, NA)
-    v_ln <- c(v_ln, j2$v, NA)
-  }
 
   fig <- fig |>
     add_trace(
-      x = u_nl, y = v_nl, type = "scatter", mode = "lines",
-      line = list(color = "#2563eb", width = 2.5),
-      name = "True Nonlinear Map F(x, y)", visible = is_vis
+      x = g_nl$u, y = g_nl$v, type = "scatter", mode = "lines",
+      line = list(color = "#2563eb", width = 2.2),
+      name = "Nonlinear Map T(x, y)", visible = is_vis
     ) |>
     add_trace(
-      x = u_ln, y = v_ln, type = "scatter", mode = "lines",
-      line = list(color = "#d97706", width = 2.2, dash = "dash"),
-      name = "Jacobian Linear Map F(1,1) + J·Δx", visible = is_vis
+      x = g_ln$u, y = g_ln$v, type = "scatter", mode = "lines",
+      line = list(color = "#d97706", width = 2, dash = "dash"),
+      name = "Jacobian Linear Map T(1,1) + J Δx", visible = is_vis
     ) |>
     add_trace(
       x = list(0), y = list(2), type = "scatter", mode = "markers",
       marker = list(size = 8, color = "#dc2626"),
-      name = "Anchor Image F(1, 1) = (0, 2)", visible = is_vis
+      name = "Base Image T(1, 1) = (0, 2)", visible = is_vis
     )
 }
 
@@ -100,7 +98,7 @@ buttons <- lapply(seq_along(radii), function(i) {
   list(
     method = "update",
     args = list(list(visible = vis_vec)),
-    label = paste0("Radius r = ", radii[i])
+    label = paste0("Grid Radius r = ", radii[i])
   )
 })
 
@@ -116,3 +114,11 @@ fig |>
       x = 0.05, y = 1.12, buttons = buttons
     ))
   )
+```
+
+### Classroom Guided-Notes Prompts (POE)
+
+1. **Predict:** Why does a linear transformation map every square grid into a grid of congruent parallelograms, whereas $\mathbf{T}(x, y) = (x^2 - y,\; x + y^2)$ bends the grid lines?
+2. **Observe:** Click from **Grid Radius $r = 0.8$** down to **Grid Radius $r = 0.1$**. How closely do the curved blue grid cells align with the dashed amber parallelograms at $r = 0.1$?
+3. **Explain:** If a tiny region around $(1, 1)$ has area $\Delta A = 0.01$, estimate the area of its image under $\mathbf{T}$ using $|\det J_{\mathbf{T}}(1, 1)| = 5$, and connect this to the change-of-variables Jacobian factor in multivariable integration.
+
