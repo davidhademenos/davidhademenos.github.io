@@ -71,7 +71,7 @@ radii <- c(0.8, 0.4, 0.2, 0.1)
 u_ranges <- list(c(-2.6, 2.6), c(-1.4, 1.4), c(-0.75, 0.75), c(-0.4, 0.4))
 v_ranges <- list(c(-0.3, 4.3), c(0.7, 3.3), c(1.3, 2.7), c(1.65, 2.35))
 
-fig <- plot_ly(height = 560)
+fig <- plot_ly(width = "100%", height = 560)
 
 for (i in seq_along(radii)) {
   r <- radii[i]
@@ -149,3 +149,11 @@ plotly_build(p)
    - Because $\det J_{\mathbf{T}}(1, 1) = 5 \neq 0$, the Inverse Function Theorem guarantees $\mathbf{T}$ is locally invertible near $(1, 1)$. Find a point $(x, y)$ where $\det J_{\mathbf{T}}(x, y) = 0$ and local invertibility breaks down.
 - **Bridge to Differential Equations (MATH 2320):** In **Demo 7 (Phase-Plane Linearization)**, we apply this exact Jacobian matrix $J_{\mathbf{F}}(\mathbf{x}^*)$ to nonlinear dynamical systems $\mathbf{x}' = \mathbf{F}(\mathbf{x})$ to classify equilibrium stability using eigenvalues.
 
+
+```{=html}
+<script>
+window.addEventListener('load', function() {
+  setTimeout(function() { window.dispatchEvent(new Event('resize')); }, 300);
+});
+</script>
+```
