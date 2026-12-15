@@ -1,0 +1,138 @@
+---
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    geometry:
+      - top=0.55in
+      - bottom=0.55in
+      - left=0.65in
+      - right=0.65in
+    fontsize: 10pt
+    colorlinks: true
+    linkcolor: NavyBlue
+    header-includes:
+      - \usepackage{booktabs}
+      - \usepackage{array}
+      - \usepackage{xcolor}
+      - \usepackage{fancyhdr}
+      - \pagestyle{fancy}
+      - \fancyhf{}
+      - \renewcommand{\headrulewidth}{0.4pt}
+      - \fancyhead[L]{\small\textbf{MATH 1314 / 0314 Sample Teaching Demo Packet}}
+      - \fancyhead[R]{\small David A. Hademenos, M.Ed., M.S.}
+      - \fancyfoot[C]{\small\thepage}
+---
+
+\begin{center}
+{\Large\textbf{15-Minute Active-Learning Mini-Lesson Plan}}\\[4pt]
+{\large\textbf{MATH 1314 / 0314: Linear, Quadratic, and Exponential Growth Families}}\\[2pt]
+{\small\textit{Paired with Interactive R/Plotly Simulation (Module 1 of 4: Local Linearity \& Approximation)}}
+\end{center}
+
+\vspace{5pt}
+
+\noindent\fbox{\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\textbf{Course \& Pedagogical Alignment}\\[4pt]
+\small
+\begin{tabular}{@{}p{0.25\linewidth} p{0.71\linewidth}@{}}
+\textbf{TCCN Course:} & MATH 1314 (College Algebra) / MATH 0314 (Corequisite Support) \\
+\textbf{Student Learning Outcome:} & Compare linear, quadratic, and exponential functions numerically, graphically, and symbolically; distinguish constant rates of change from accelerating growth. \\
+\textbf{Instructional Strategy:} & Predict--Observe--Explain (POE) cycle using live interactive visualization, structured difference/ratio tables, and low-stakes formative assessment. \\
+\end{tabular}
+\end{minipage}}
+
+\vspace{5pt}
+
+### Minute-by-Minute Pacing Guide (15 Minutes)
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.13\linewidth} p{0.25\linewidth} p{0.56\linewidth}@{}}
+\toprule
+\textbf{Time} & \textbf{Phase} & \textbf{Instructor \& Student Actions} \\
+\midrule
+\textbf{0:00--3:00} & \textbf{1. Concrete Hook \& Prediction} & Present the \textit{30-Day Contract Choice} (Plan A: \$1,000/day flat vs.\ Plan B: \$0.01 doubled daily). Have students vote and commit to a prediction on Page 2 \textbf{before} revealing numbers or graphs. \\
+\addlinespace[4pt]
+\textbf{3:00--8:00} & \textbf{2. Interactive Plotly Exploration} & Project the live \textit{Growth Families} R/Plotly demo comparing $f(x) = 10x$, $g(x) = x^2$, and $h(x) = 2^x$. Inspect the narrow window $[0, 4]$ first (where $x^2$ leads), then expand the domain slider to $[0, 12]$ so students observe the crossover points where $2^x$ overtakes every polynomial. \\
+\addlinespace[4pt]
+\textbf{8:00--13:00} & \textbf{3. Rate Analysis \& Hook Resolution} & Define \textbf{1st Diff} (step between outputs), \textbf{2nd Diff} (step between 1st differences), and \textbf{Ratio} (multiplier between outputs) using the pre-filled rows ($x = 0, 1, 2$). Students complete $x = 3, 4, 5$. At \textbf{12:00}, close the loop on Part 1: reveal Day 30 for Plan A (\$30,000 total) vs.\ Plan B (\$5.37M on Day 30 alone; \$10.74M total). \\
+\addlinespace[4pt]
+\textbf{13:00--15:00} & \textbf{4. Formative Exit Check} & Students complete the 2-minute \textit{Diagnostic Exit Check} at the bottom of Page 2. Circulate to verify conceptual transfer before transitioning to applied exponential modeling. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+
+### Anticipated Student Misconceptions \& Scaffolding Moves
+
+* **Misconception 1 (*"The parabola is higher at $x = 3$, so quadratic grows fastest"*):** Students frequently judge long-term behavior from a narrow viewing window. **Scaffolding Move:** Use the Plotly domain slider to zoom out from $[0, 4]$ to $[0, 10]$, framing local dominance vs.\ long-run dominance visually before introducing formal asymptotic language.
+* **Misconception 2 (*Confusing additive change with multiplicative growth*):** Corequisite students often treat $2^x$ like $2x$ when extending tables. **Scaffolding Move:** Have students write $+10$ beside each step in the linear column and $\times 2$ beside each step in the exponential column so the arithmetic operation is explicit.
+* **Misconception 3 (*Confusing average rate of change with instantaneous behavior*):** **Scaffolding Move:** Point out that on $[0, 2]$, both $f(x) = 2x$ and $g(x) = x^2$ have an average rate of change of $2$, yet their shapes and future trajectories diverge immediately—foreshadowing secant-to-tangent slope in Calculus I.
+
+\newpage
+
+\begin{center}
+{\Large\textbf{Student Guided Notes: Comparing Growth Families}}\\[4pt]
+{\small\textbf{Name:} \underline{\hspace{2.3in}} \hfill \textbf{Course:} MATH 1314 / 0314 \hfill \textbf{Date:} \underline{\hspace{1.2in}}}
+\end{center}
+
+\vspace{2pt}
+
+### Part 1: Make a Prediction First
+Suppose you are offered a 30-day consulting contract and must choose one payment plan:
+
+* **Plan A (Linear):** You receive **\$1,000 per day** every day for 30 days.
+* **Plan B (Exponential):** You receive **\$0.01 on Day 1**, and your daily payout **doubles** every day (\$0.02 on Day 2, \$0.04 on Day 3, and so on).
+
+**Before calculating:** Which plan pays more overall, and roughly by how much? Write a 1-sentence reason:
+\vspace{16pt}
+\hrule
+
+\vspace{5pt}
+
+### Part 2: Numerical Patterns Across Function Families
+\small
+\textbf{Column Key:} \textbf{1st Diff} $= \text{Next Output} - \text{Previous Output}$ \;\textbar\; \textbf{2nd Diff} $= \text{Next 1st Diff} - \text{Previous 1st Diff}$ \;\textbar\; \textbf{Ratio} $= \text{Next Output} \div \text{Previous Output}$
+\normalsize
+
+\vspace{3pt}
+Review the worked rows ($x = 0, 1, 2$), then complete $x = 3, 4, 5$:
+
+\begin{center}
+\begin{tabular}{@{}c | c c | c c c | c c@{}}
+\toprule
+$x$ & \textbf{Linear:} $f(x) = 10x$ & \textbf{1st Diff} & \textbf{Quadratic:} $g(x) = x^2$ & \textbf{1st Diff} & \textbf{2nd Diff} & \textbf{Exponential:} $h(x) = 2^x$ & \textbf{Ratio} \\
+\midrule
+$0$ & $0$ & --- & $0$ & --- & --- & $1$ & --- \\
+\addlinespace[4pt]
+$1$ & $10$ & $+10$ & $1$ & $+1$ & --- & $2$ & $\times 2$ \\
+\addlinespace[4pt]
+$2$ & $20$ & $+10$ & $4$ & $+3$ & $+2$ & $4$ & $\times 2$ \\
+\addlinespace[4pt]
+$3$ & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} \\
+\addlinespace[4pt]
+$4$ & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} \\
+\addlinespace[4pt]
+$5$ & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} & \underline{\hspace{0.55in}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{2pt}
+
+### Part 3: Visual Observations \& Closing the Loop on Part 1
+1. Between $x = 2$ and $x = 4$, which function has the **largest output**? \underline{\hspace{2.2in}}
+2. At what $x$-value does $h(x) = 2^x$ permanently overtake $g(x) = x^2$? \underline{\hspace{2.0in}}
+3. **Key Takeaway:** Linear functions grow by adding a constant amount; quadratic functions grow by adding a linearly increasing amount; exponential functions grow by \underline{\hspace{2.8in}}.
+4. **Return to Part 1 (The Verdict):** After 30 days, **Plan A** pays **\$30,000** total ($30 \times \$1,000$), while **Plan B** pays **\$5,368,709.12** on Day 30 alone (over **\$10.7 million** total). Why did Plan B win by so much despite starting at one penny? \underline{\hspace{3.4in}}
+
+\vspace{5pt}
+
+\noindent\fbox{\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\textbf{Part 4: 2-Minute Diagnostic Exit Check}\\[4pt]
+\small
+\textbf{1.} A table of values has constant second differences of $+6$, and its first differences are not constant. Which function family models this data? \hfill \textbf{Answer:} \underline{\hspace{1.6in}}\\[6pt]
+\textbf{2.} Explain in one sentence why a viewing window of $0 \le x \le 3$ can be misleading when comparing $g(x) = x^2$ and $h(x) = 2^x$:\\[15pt]
+\end{minipage}}

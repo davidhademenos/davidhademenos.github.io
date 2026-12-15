@@ -39,13 +39,7 @@ Rather than treating each undergraduate mathematics course as an isolated collec
 
 ------------------------------------------------------------------------
 
-## Complete CV & Teaching Dossier
+## Complete CV, Teaching Dossier & Sample Lesson Packet
 
-[Download Complete CV & Teaching Dossier (PDF)](files/David_Hademenos_Teaching_Dossier.pdf)
-
-The unified PDF includes my complete academic packet:
-
-- **Curriculum Vitae & Graduate Coursework:** Full education, certifications, teaching record across Alvin College and San Jacinto College South, tutoring experience, and graduate transcripts in Mathematics, Mathematics Education, and Educational Leadership.
-- **Teaching Philosophy & Student Success Statement:** Detailed pedagogical framework for open-access, corequisite, and gateway mathematics instruction.
-- **Sample Teaching Materials:** Includes a MATH 0310 Beginning Algebra syllabus and 8-week schedule, a 75-minute MATH 1314 active-learning lesson plan (*Car Wash Fundraiser* quadratic revenue modeling), contextualized career and interest activities, and a restorative academic integrity feedback example.
-- **Teaching Observation & Student Evaluation Summaries:** Full score breakdowns and qualitative student feedback themes.
+- [**Download Complete CV & Teaching Dossier (PDF)**](files/David_Hademenos_Teaching_Dossier.pdf) — Unified academic packet containing full CV, graduate transcripts, teaching philosophy, observation (`39/41`) and student evaluation (`4.50/5.00`) summaries, MATH 0310 syllabus/schedule, active-learning lesson plan, and restorative integrity feedback sample.
+- [**Download Sample 15-Minute Teaching Demo Packet: MATH 1314 Lesson Plan & Guided Notes (PDF)**](files/Sample_Teaching_Demo_Packet_MATH1314.pdf) — Print-ready 2-page classroom artifact pairing the College Algebra *Growth Families* Plotly simulation with a minute-by-minute instructor pacing guide, misconception checks, and a student guided-notes worksheet.

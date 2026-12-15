@@ -39,21 +39,18 @@ My instructional approach pairs rigorous mathematical foundations with structure
 
 | Portfolio Section | What You Will Find |
 | :--- | :--- |
-| **[Teaching, Courses & Dossier](teaching.qmd)** | Corequisite & gateway instructional philosophy, full course roster across Alvin College & San Jacinto College South, and downloadable CV & Teaching Dossier packet. |
+| **[Teaching, Courses & Dossier](teaching.qmd)** | Corequisite & gateway instructional philosophy, full course roster across Alvin College & San Jacinto College South, downloadable CV & Teaching Dossier, and a sample 15-minute lesson packet. |
 | **[Interactive Teaching Demos](growth-families.qmd)** | A 4-course vertical curriculum sequence (*Local Linearity & Approximation*) in R and Plotly spanning [College Algebra](growth-families.qmd), [Trigonometry](unit-circle-sine.qmd), [Calculus I](secant-to-tangent.qmd), and [Calculus II](taylor-series.qmd). |
 | **[Student Math Pathways](pathways.qmd)** | Advising guide mapping Texas Common Course Numbering (TCCN) pathways, real-world uses, and Business Calculus (`1325`) vs. STEM Calculus I (`2413`). |
 | **[Scholarship & Visuals](scholarship.qmd)** | Graduate research, curriculum design artifacts, and classroom visual representations. |
 
 ---
 
-## Portfolio Version History {#version-history}
+## Portfolio Updates & Revision Log {#version-history}
 
 This teaching portfolio is maintained as a living repository of interactive classroom tools, student advising guides, and curriculum resources.
 
-| Version | Date | Summary of Updates |
+| Release | Date | Summary of Updates |
 | :--- | :--- | :--- |
-| **v1.4** | December 2026 | Reorganized site architecture into a streamlined landing page, a dedicated [Teaching & Curriculum](teaching.qmd) hub, and grouped navigation menus. |
-| **v1.3** | December 2026 | Added the student-facing [Math Pathways & Real-World Uses](pathways.qmd) guide comparing Texas Common Course Numbering pathways and Business vs. STEM Calculus. |
-| **v1.2** | December 2026 | Completed the 4-course [Local Linearity & Approximation](growth-families.qmd) interactive sequence spanning College Algebra, Trigonometry, Calculus I, and Calculus II with guided-notes worksheets. |
-| **v1.1** | December 2026 | Expanded the [Scholarship & Visuals](scholarship.qmd) showcase with custom R/Plotly classroom animations and standardized accessible styling across modules. |
-| **v1.0** | November 2026 | Launched initial Quarto teaching portfolio featuring faculty profile, evaluation summaries, instructional philosophy, and unified CV & Teaching Dossier PDF. |
+| **Interactive Curriculum Expansion** | December 2026 | Added the 4-course [Local Linearity & Approximation](growth-families.qmd) R/Plotly sequence, printable [MATH 1314 Lesson Plan & Guided Notes (PDF)](files/Sample_Teaching_Demo_Packet_MATH1314.pdf), student [Math Pathways](pathways.qmd) advising guide, and modular [Teaching & Curriculum](teaching.qmd) hub. |
+| **Initial Portfolio Launch** | November 2026 | Published Quarto faculty portfolio with teaching philosophy, student evaluation & observation summaries, and downloadable CV & Teaching Dossier PDF. |

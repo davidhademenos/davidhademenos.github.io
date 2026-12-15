@@ -13,6 +13,10 @@ format:
 **In Plain English:** A straight line adds the exact same amount every step, like an hourly wage. Curves accelerate—and exponential growth ($2^x$) doubles at every step, which means even if it starts out small, it will eventually overtake any straight line or polynomial.
 :::
 
+::: {.callout-tip appearance="simple"}
+**Classroom Teaching Artifact:** [Download the Accompanying 15-Minute Lesson Plan & Student Guided-Notes Worksheet (PDF)](files/Sample_Teaching_Demo_Packet_MATH1314.pdf)
+:::
+
 ## Overview & Pedagogical Purpose
 
 Students in College Algebra and corequisite support courses often compute the **Average Rate of Change** $$\text{AROC}_{[a, b]} = \frac{f(b) - f(a)}{b - a}$$ mechanically without seeing why linear functions grow at a constant pace, polynomial functions accelerate predictably, and exponential functions eventually overtake every polynomial.

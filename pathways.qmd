@@ -12,7 +12,7 @@ subtitle: "How Lower-Division Mathematics Courses Connect, Overlap, and Apply to
 While every mathematics course builds problem-solving habits, each degree pathway emphasizes a different mathematical toolkit:
 
 | Pathway | Core Progression | Unifying Thread |
-|:-----------------------|:-----------------------|:-----------------------|
+|:---|:---|:---|
 | **General Education & Liberal Arts** | MATH 1332 *or* MATH 1342 | Quantitative literacy, financial decision-making, and data interpretation |
 | **STEM / Engineering** | MATH 1314 + 1316 (or 2412) → 2413 → 2414 → 2415 / 2318 / 2320 | Continuous change, spatial modeling, and linear systems |
 | **Computer Science** | MATH 2412 → 2413 → 2414 + 2305 + 2318 | Discrete logic, algorithmic counting, and vector spaces |
@@ -26,7 +26,7 @@ While every mathematics course builds problem-solving habits, each degree pathwa
 Although **MATH 1325** and **MATH 2413** both introduce limits, derivatives, and integrals, they are built for different degree destinations and rarely substitute for one another:
 
 | Feature | Business Calculus (MATH 1325) | STEM Calculus I (MATH 2413) |
-|:-----------------------|:-----------------------|:-----------------------|
+|:---|:---|:---|
 | **Credit Hours** | 3 credit hours | 4 credit hours (extra contact time for depth & rigor) |
 | **Prerequisites** | MATH 1324 (Business Math) or MATH 1314 (College Algebra) | MATH 2412 (Pre-Calculus) or both MATH 1314 + 1316 |
 | **Trigonometry** | **None.** Trig functions ($\sin, \cos, \tan$) are omitted. | **Heavy.** Trig derivatives, integrals, and identities appear throughout. |
