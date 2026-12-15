@@ -22,7 +22,7 @@ about:
 
 I am a post-secondary mathematics educator in Greater Houston holding an M.S. in Mathematics (3.90 GPA), an M.Ed. in Curriculum and Instruction – Mathematics (4.00 GPA), and 24 doctoral credit hours in Educational Leadership (4.00 GPA). I teach undergraduate, dual-enrollment, developmental, and correctional education mathematics across Alvin College and San Jacinto College South, specializing in gateway, transfer, and corequisite mathematics pathways.
 
-My instructional approach pairs rigorous mathematical foundations with structured scaffolding, multiple representations (symbolic, graphical, numerical, and applied), and curated zero-cost digital resources (including OpenStax, MyOpenMath, Desmos, and Khan Academy) so first-generation, transfer, and working students build lasting quantitative confidence.
+My instructional approach pairs rigorous mathematical foundations with structured scaffolding, multiple representations (symbolic, graphical, numerical, and applied), and curated zero-cost digital resources (including OpenStax, MyOpenMath, Desmos, and custom R/Plotly simulations) so first-generation, transfer, and working students build lasting quantitative confidence.
 
 ---
 
@@ -39,10 +39,10 @@ My instructional approach pairs rigorous mathematical foundations with structure
 
 | Portfolio Section | What You Will Find |
 | :--- | :--- |
-| **[Teaching, Courses & Dossier](teaching.qmd)** | Corequisite & gateway instructional philosophy, full course roster across Alvin College & San Jacinto College South, downloadable CV & Teaching Dossier, and a sample 15-minute lesson packet. |
-| **[Interactive Teaching Demos](growth-families.qmd)** | A 4-course vertical curriculum sequence (*Local Linearity & Approximation*) in R and Plotly spanning [College Algebra](growth-families.qmd), [Trigonometry](unit-circle-sine.qmd), [Calculus I](secant-to-tangent.qmd), and [Calculus II](taylor-series.qmd). |
+| **[Teaching, Courses & Dossier](teaching.qmd)** | Corequisite & gateway instructional philosophy, full course roster across Alvin College & San Jacinto College South, downloadable CV & Teaching Dossier, and a printable `MATH 1314` sample lesson packet. |
+| **[Interactive Teaching Demos](growth-families.qmd)** | A 7-course vertical curriculum sequence (*Local Linearity & Approximation*) in R and Plotly spanning [College Algebra](growth-families.qmd), [Trigonometry](unit-circle-sine.qmd), [Calculus I–III](secant-to-tangent.qmd), [Linear Algebra](linear-algebra-jacobian.qmd), and [Differential Equations](diff-eq-linearization.qmd). |
 | **[Student Math Pathways](pathways.qmd)** | Advising guide mapping Texas Common Course Numbering (TCCN) pathways, real-world uses, and Business Calculus (`1325`) vs. STEM Calculus I (`2413`). |
-| **[Scholarship & Visuals](scholarship.qmd)** | Graduate research, curriculum design artifacts, and classroom visual representations. |
+| **[Scholarship & Presentations](scholarship.qmd)** | Practitioner conference submissions (TCCTA 2027), graduate research, and classroom visual representations. |
 
 ---
 
@@ -52,5 +52,5 @@ This teaching portfolio is maintained as a living repository of interactive clas
 
 | Release | Date | Summary of Updates |
 | :--- | :--- | :--- |
-| **Interactive Curriculum Expansion** | December 2026 | Added the 4-course [Local Linearity & Approximation](growth-families.qmd) R/Plotly sequence, printable [MATH 1314 Lesson Plan & Guided Notes (PDF)](files/Sample_Teaching_Demo_Packet_MATH1314.pdf), student [Math Pathways](pathways.qmd) advising guide, and modular [Teaching & Curriculum](teaching.qmd) hub. |
+| **Interactive Curriculum & Conference Expansion** | December 2026 | Expanded the [Local Linearity & Approximation](growth-families.qmd) R/Plotly sequence across 7 lower-division courses (`MATH 1314` through Differential Equations), added the printable [MATH 1314 Lesson Plan & Guided Notes (PDF)](files/Sample_Teaching_Demo_Packet_MATH1314.pdf), launched the student [Math Pathways](pathways.qmd) guide, and logged the TCCTA 2027 Annual Convention proposal on [Scholarship & Presentations](scholarship.qmd). |
 | **Initial Portfolio Launch** | November 2026 | Published Quarto faculty portfolio with teaching philosophy, student evaluation & observation summaries, and downloadable CV & Teaching Dossier PDF. |

@@ -12,28 +12,28 @@ subtitle: "How Lower-Division Mathematics Courses Connect, Overlap, and Apply to
 While every mathematics course builds problem-solving habits, each degree pathway emphasizes a different mathematical toolkit:
 
 | Pathway | Core Progression | Unifying Thread |
-|:---|:---|:---|
-| **General Education & Liberal Arts** | MATH 1332 *or* MATH 1342 | Quantitative literacy, financial decision-making, and data interpretation |
-| **STEM / Engineering** | MATH 1314 + 1316 (or 2412) → 2413 → 2414 → 2415 / 2318 / 2320 | Continuous change, spatial modeling, and linear systems |
-| **Computer Science** | MATH 2412 → 2413 → 2414 + 2305 + 2318 | Discrete logic, algorithmic counting, and vector spaces |
-| **Business & Economics** | MATH 1324 → MATH 1325 (+ MATH 1342) | Optimization under constraints and marginal analysis |
-| **Education (K–8)** | MATH 1314 → MATH 1350 → MATH 1351 | Deep structural reasoning behind arithmetic and geometry |
+|:-----------------------|:-----------------------|:-----------------------|
+| **General Education & Liberal Arts** | `MATH 1332` or `MATH 1342` | Quantitative literacy, financial decision-making, and data interpretation |
+| **STEM / Engineering** | `MATH 1314` + `1316` (or `2412`) $\to$ `2413` $\to$ `2414` $\to$ `2415` / `2318` / `2320` | Continuous change, spatial modeling, and linear systems |
+| **Computer Science** | `MATH 2412` $\to$ `2413` $\to$ `2414` + `2305` + `2318` | Discrete logic, algorithmic counting, and vector spaces |
+| **Business & Economics** | `MATH 1324` $\to$ `MATH 1325` (+ `MATH 1342`) | Optimization under constraints and marginal analysis |
+| **Education (K–8)** | `MATH 1314` $\to$ `MATH 1350` $\to$ `MATH 1351` | Deep structural reasoning behind arithmetic and geometry |
 
 ------------------------------------------------------------------------
 
 ## Critical Advising Comparison: Business Calculus vs. STEM Calculus I
 
-Although **MATH 1325** and **MATH 2413** both introduce limits, derivatives, and integrals, they are built for different degree destinations and rarely substitute for one another:
+Although `MATH 1325` and `MATH 2413` both introduce limits, derivatives, and integrals, they are built for different degree destinations and rarely substitute for one another:
 
-| Feature | Business Calculus (MATH 1325) | STEM Calculus I (MATH 2413) |
-|:---|:---|:---|
+| Feature | Business Calculus (`MATH 1325`) | STEM Calculus I (`MATH 2413`) |
+|:-----------------------|:-----------------------|:-----------------------|
 | **Credit Hours** | 3 credit hours | 4 credit hours (extra contact time for depth & rigor) |
-| **Prerequisites** | MATH 1324 (Business Math) or MATH 1314 (College Algebra) | MATH 2412 (Pre-Calculus) or both MATH 1314 + 1316 |
+| **Prerequisites** | `MATH 1324` (Business Math) or `MATH 1314` (College Algebra) | `MATH 2412` (Pre-Calculus) or both `MATH 1314` + `1316` |
 | **Trigonometry** | **None.** Trig functions ($\sin, \cos, \tan$) are omitted. | **Heavy.** Trig derivatives, integrals, and identities appear throughout. |
 | **Theoretical Rigor** | Intuitive & procedural; focuses on rule application and business interpretation. | Formal & proof-informed; emphasizes limit definitions and foundational theorems. |
 | **Core Applications** | Marginal cost/revenue/profit, price elasticity of demand, continuous compounding, consumer/producer surplus. | Physics kinematics (velocity/acceleration), geometric related rates, physical optimization, work/energy. |
 | **Breadth vs. Depth** | Broader, shallower; covers single-variable calculus plus a brief introduction to partial derivatives. | Deeper, foundational; focuses strictly on single-variable calculus to prepare for Calculus II & III. |
-| **Transferability** | **Does NOT count** toward Engineering, CS, Physics, Chemistry, or Math degrees. Switching to STEM requires taking MATH 2413 from scratch. | **Universal.** Accepted by virtually all Business, Economics, and STEM programs across Texas. |
+| **Transferability** | **Does NOT count** toward Engineering, CS, Physics, Chemistry, or Math degrees. Switching to STEM requires taking `MATH 2413` from scratch. | **Universal.** Accepted by virtually all Business, Economics, and STEM programs across Texas. |
 
 ------------------------------------------------------------------------
 
@@ -58,11 +58,11 @@ These courses serve non-STEM majors, future K–8 educators, and students buildi
 - **The Big Idea:** Quantifying uncertainty and using sample data to make reliable inferences about an entire population.
 - **Core Themes:** Experimental design, descriptive statistics, probability distributions (especially the normal distribution), correlation and regression, confidence intervals, and hypothesis testing.
 - **Professional Uses:** Healthcare and clinical trials, marketing A/B testing, manufacturing quality control, sports analytics, psychology and social research, and insurance underwriting.
-- **Everyday Life:** Separating signal from noise in daily news—evaluating medical headlines (*"doubles your risk"* vs. actual absolute risk), interpreting election polls and margins of error, spotting misleading charts, and understanding probability in weather forecasts.
+- **Everyday Life:** Separating signal from noise in daily news—evaluating medical headlines ("doubles your risk" vs. actual absolute risk), interpreting election polls and margins of error, spotting misleading charts, and understanding probability in weather forecasts.
 
 #### MATH 1350 — Mathematics for Teachers I (Fundamentals of Mathematics I)
 
-- **The Big Idea:** Deep conceptual mastery of *why* elementary arithmetic works, beyond rote procedures.
+- **The Big Idea:** Deep conceptual mastery of why elementary arithmetic works, beyond rote procedures.
 - **Core Themes:** Set theory, numeration systems (different bases), whole numbers, integers, rational and real numbers, and the structural properties of arithmetic operations.
 - **Professional Uses:** K–8 classroom teaching, curriculum development, educational publishing, and special education intervention.
 - **Everyday Life:** Rapid mental math estimation (breaking numbers apart using place value and distributive properties), explaining the "why" behind homework to children, and working comfortably with fractions and ratios in cooking or DIY projects.
@@ -73,8 +73,6 @@ These courses serve non-STEM majors, future K–8 educators, and students buildi
 - **Core Themes:** Euclidean geometry (2D and 3D shapes, congruence, similarity, transformations), measurement systems, coordinate geometry, and introductory probability and statistics.
 - **Professional Uses:** Elementary and middle school STEM instruction, instructional design, and assessment creation.
 - **Everyday Life:** Calculating paint, flooring, or landscaping square and cubic footage, scaling recipes or blueprints using similarity ratios, and interpreting everyday household data.
-
-------------------------------------------------------------------------
 
 ### 2. Business & Social Science
 
@@ -92,9 +90,7 @@ Tailored for business, economics, accounting, and finance majors, prioritizing o
 - **The Big Idea:** Using rates of change ("marginal" analysis) and accumulation to optimize business decisions without trigonometric functions.
 - **Core Themes:** Limits, derivatives (marginal cost, revenue, and profit), optimization and price elasticity of demand, basic integration (consumer and producer surplus), and introductory multivariable partial derivatives.
 - **Professional Uses:** Economics, pricing strategy (using elasticity of demand to determine whether raising prices increases or decreases total revenue), inventory management (Economic Order Quantity), and marginal profit optimization.
-- **Everyday Life:** Applying marginal thinking to daily choices—asking *"is the next hour of work, study, or spending worth the incremental return?"* rather than looking only at averages or sunk costs.
-
-------------------------------------------------------------------------
+- **Everyday Life:** Applying marginal thinking to daily choices—asking "is the next hour of work, study, or spending worth the incremental return?" rather than looking only at averages or sunk costs.
 
 ### 3. Algebra & Precalculus
 
@@ -102,7 +98,7 @@ The algebraic, functional, and geometric toolkit required before entering the ST
 
 #### MATH 1314 — College Algebra
 
-- **Interactive Demo:** [Explore Growth Families & Average Rate of Change (Module 1 of 4)](growth-families.qmd)
+- **Interactive Demo:** [Explore Growth Families & Average Rate of Change (Module 1 of 7)](growth-families.qmd)
 - **The Big Idea:** Classifying, transforming, and solving equations across major non-trigonometric function families.
 - **Core Themes:** Function behavior, composition, and inverses; polynomial, rational, radical, exponential, and logarithmic functions; and solving systems of equations using matrices.
 - **Professional Uses:** Software scripting, spreadsheet modeling, accounting, chemistry concentration calculations, and technical trades.
@@ -110,7 +106,7 @@ The algebraic, functional, and geometric toolkit required before entering the ST
 
 #### MATH 1316 — Plane Trigonometry
 
-- **Interactive Demo:** [Explore Unit Circle Unrolling to $\sin(\theta)$ (Module 2 of 4)](unit-circle-sine.qmd)
+- **Interactive Demo:** [Explore Unit Circle Unrolling to $\sin(\theta)$ (Module 2 of 7)](unit-circle-sine.qmd)
 - **The Big Idea:** Modeling periodic phenomena and connecting circular motion to triangle geometry.
 - **Core Themes:** Unit circle definitions, right and oblique triangle laws (Laws of Sines and Cosines), graphing periodic waves, proving trigonometric identities, inverse trig functions, and solving trig equations.
 - **Professional Uses:** Surveying, civil engineering, architecture, navigation and aviation, acoustics and audio engineering, computer graphics, and astronomy.
@@ -119,11 +115,9 @@ The algebraic, functional, and geometric toolkit required before entering the ST
 #### MATH 2412 — Pre-Calculus Math
 
 - **The Big Idea:** Synthesizing algebra and trigonometry into a unified, fast-paced preparation for Calculus.
-- **Core Themes:** Accelerated synthesis of MATH 1314 and MATH 1316, plus analytic geometry (conic sections), vectors, polar coordinates, and sequences and series.
+- **Core Themes:** Accelerated synthesis of `MATH 1314` and `MATH 1316`, plus analytic geometry (conic sections), vectors, polar coordinates, and sequences and series.
 - **Professional Uses:** Serves as the gateway credential for engineering, physics, computer science, and quantitative finance tracks; used directly in CAD geometry (conic sections, vectors) and introductory signal processing.
 - **Everyday Life:** Combines the everyday uses of College Algebra and Trigonometry while building vector intuition (such as how wind speed and direction combine with travel speed).
-
-------------------------------------------------------------------------
 
 ### 4. STEM Calculus Sequence
 
@@ -131,7 +125,7 @@ The core engine of physics, engineering, and quantitative science, built around 
 
 #### MATH 2413 — Calculus I
 
-- **Interactive Demo:** [Explore Secant-to-Tangent Convergence (Module 3 of 4)](secant-to-tangent.qmd)
+- **Interactive Demo:** [Explore Secant-to-Tangent Convergence (Module 3 of 7)](secant-to-tangent.qmd)
 - **The Big Idea:** Bridging the gap between static algebra and dynamic change using the concept of the limit.
 - **Core Themes:** Limits and continuity; the derivative as instantaneous rate of change and tangent slope; optimization and related rates; the definite integral as accumulation; and the Fundamental Theorem of Calculus linking differentiation and integration.
 - **Professional Uses:** Mechanical, civil, and electrical engineering; physics; economics; medicine (pharmacokinetics—how drug concentration peaks and clears in the bloodstream); and machine learning fundamentals.
@@ -139,7 +133,7 @@ The core engine of physics, engineering, and quantitative science, built around 
 
 #### MATH 2414 — Calculus II
 
-- **Interactive Demo:** [Explore Maclaurin Series Convergence (Module 4 of 4)](taylor-series.qmd)
+- **Interactive Demo:** [Explore Maclaurin Series Convergence (Module 4 of 7)](taylor-series.qmd)
 - **The Big Idea:** Expanding integration to complex functions and using infinite polynomial sums to approximate curved functions.
 - **Core Themes:** Advanced integration techniques (integration by parts, trigonometric substitution, partial fractions), improper integrals, geometric applications (volumes of revolution, arc length), parametric and polar calculus, and infinite sequences and series (convergence tests, Taylor and Maclaurin polynomials).
 - **Professional Uses:** Aerospace and structural engineering (center of mass, fluid pressure on dams, cable arc length), telecommunications and audio compression (series approximations), and continuous probability distributions in data science.
@@ -147,12 +141,11 @@ The core engine of physics, engineering, and quantitative science, built around 
 
 #### MATH 2415 — Calculus III (Multivariable Calculus)
 
+- **Interactive Demo:** [Explore 3D Surfaces & Tangent Planes (Module 5 of 7)](calc3-tangent-plane.qmd)
 - **The Big Idea:** Extending single-variable calculus into three-dimensional space and multi-input systems.
 - **Core Themes:** 3D vectors and surfaces, partial derivatives, gradients and directional derivatives, constrained optimization (Lagrange multipliers), multiple integrals (double and triple integrals), and vector fields.
 - **Professional Uses:** Electromagnetism, fluid dynamics and aerodynamics, meteorology (weather modeling), 3D computer graphics and ray tracing, robotics kinematics, and training multi-parameter AI models.
 - **Everyday Life:** Reading topographic hiking maps (contour lines are level curves, and the steepest climb is always perpendicular to the contour line), interpreting wind-chill and heat-index charts (functions of two variables), and optimizing decisions when multiple trade-offs interact at once.
-
-------------------------------------------------------------------------
 
 ### 5. Post-Calculus Destinations
 
@@ -167,6 +160,7 @@ Specialized mathematical structures essential for computer science, engineering,
 
 #### MATH 2318 — Linear Algebra
 
+- **Interactive Demo:** [Explore Jacobian Linear Maps (Module 6 of 7)](linear-algebra-jacobian.qmd)
 - **The Big Idea:** Understanding linear transformations, multi-dimensional vector spaces, and how complex systems decompose into fundamental directions.
 - **Core Themes:** Systems of linear equations, matrix operations, determinants, vector spaces (basis, dimension, span), orthogonality, and eigenvalues and eigenvectors.
 - **Professional Uses:** Artificial intelligence and machine learning (neural network layers rely on matrix operations), computer vision and 3D game engines, search ranking and recommendation engines, and structural engineering simulations.
@@ -174,6 +168,7 @@ Specialized mathematical structures essential for computer science, engineering,
 
 #### MATH 2320 — Differential Equations
 
+- **Interactive Demo:** [Explore Phase-Plane Linearization (Module 7 of 7)](diff-eq-linearization.qmd)
 - **The Big Idea:** Modeling dynamic systems where the rate of change of a quantity depends on the quantity itself.
 - **Core Themes:** First- and higher-order ordinary differential equations (ODEs), linear systems of ODEs, Laplace transforms, series solutions, and physical modeling (oscillators, population dynamics, electrical circuits).
 - **Professional Uses:** Control systems (cruise control, autopilot, smart thermostats), electrical circuit design, epidemiology (disease spread models), pharmacology, mechanical vibrations (earthquake-resistant buildings, vehicle suspension), and quantitative finance.

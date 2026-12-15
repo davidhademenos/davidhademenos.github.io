@@ -32,8 +32,14 @@ website:
             href: secant-to-tangent.qmd
           - text: "Demo 4 (Calc II): Maclaurin Series"
             href: taylor-series.qmd
+          - text: "Demo 5 (Calc III): 3D Tangent Planes"
+            href: calc3-tangent-plane.qmd
+          - text: "Demo 6 (Linear Algebra): Jacobian Maps"
+            href: linear-algebra-jacobian.qmd
+          - text: "Demo 7 (Diff Eq): Phase-Plane Linearization"
+            href: diff-eq-linearization.qmd
       - href: scholarship.qmd
-        text: Scholarship & Visuals
+        text: Scholarship & Presentations
     right:
       - icon: file-earmark-pdf
         text: Teaching Dossier

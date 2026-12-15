@@ -31,5 +31,14 @@
   },
   "pathways.qmd": {
     "pathways.html": "69d82487"
+  },
+  "calc3-tangent-plane.qmd": {
+    "calc3-tangent-plane.html": "8739147a"
+  },
+  "diff-eq-linearization.qmd": {
+    "diff-eq-linearization.html": "8d7b3065"
+  },
+  "linear-algebra-jacobian.qmd": {
+    "linear-algebra-jacobian.html": "0be9a122"
   }
 }

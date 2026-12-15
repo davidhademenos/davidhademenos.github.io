@@ -27,7 +27,7 @@ format:
 \begin{center}
 {\Large\textbf{15-Minute Active-Learning Mini-Lesson Plan}}\\[4pt]
 {\large\textbf{MATH 1314 / 0314: Linear, Quadratic, and Exponential Growth Families}}\\[2pt]
-{\small\textit{Paired with Interactive R/Plotly Simulation (Module 1 of 4: Local Linearity \& Approximation)}}
+{\small\textit{Paired with Interactive R/Plotly Simulation (Module 1 of 7: Local Linearity \& Approximation)}}
 \end{center}
 
 \vspace{5pt}

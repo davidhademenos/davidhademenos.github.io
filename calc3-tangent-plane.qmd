@@ -1,0 +1,38 @@
+---
+title: "Demo 5 (Calc III): 3D Surfaces & Tangent Planes"
+subtitle: "Module 5 of 7: Local Linearity & Approximation Across the Curriculum"
+---
+
+::: {.callout-note appearance="simple"}
+**Vertical Curriculum Thread (Module 5 of 7):** In Calculus I, zooming in on a smooth curve $y = f(x)$ flattens it into a **tangent line**. In **Calculus III (`MATH 2415`)**, zooming in on a smooth surface $z = f(x, y)$ flattens it into a **tangent plane**: $$L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$$
+:::
+
+### Interactive 3D Surface vs. Tangent Plane Explorer
+
+Consider the elliptic paraboloid $f(x, y) = 4 - 0.5x^2 - 0.5y^2$ at the base point $(a, b) = (1, 1)$:
+
+- **Surface height:** $f(1, 1) = 4 - 0.5(1)^2 - 0.5(1)^2 = 3$
+- **Partial derivatives (slopes in** $x$ and $y$): $f_x(1, 1) = -1$ and $f_y(1, 1) = -1$
+- **Tangent plane equation:** $L(x, y) = 3 - 1(x - 1) - 1(y - 1)$
+
+Use the **Zoom Window** buttons above the graph to shrink the neighborhood around $(1, 1, 3)$ from $\pm 2.0$ down to $\pm 0.25$, or drag the 3D plot to inspect the tangency from the side.
+
+\`\`\`{r} #\| echo: false #\| warning: false #\| message: false
+
+library(plotly)
+
+a \<- 1 b \<- 1 f_ab \<- 4 - 0.5 \* a\^2 - 0.5 \* b\^2 fx_ab \<- -a fy_ab \<- -b
+
+radii \<- c(2.0, 1.0, 0.5, 0.25) fig \<- plot_ly()
+
+for (i in seq_along(radii)) { r \<- radii\[i\] x_seq \<- seq(a - r, a + r, length.out = 30) y_seq \<- seq(b - r, b + r, length.out = 30)
+
+z_surf \<- outer(y_seq, x_seq, function(y, x) 4 - 0.5 \* x\^2 - 0.5 \* y\^2) z_tan \<- outer(y_seq, x_seq, function(y, x) f_ab + fx_ab \* (x - a) + fy_ab \* (y - b))
+
+is_vis \<- (i == 1)
+
+fig \<- fig \|\> add_surface( x = x_seq, y = y_seq, z = z_surf, colorscale = "Viridis", showscale = FALSE, opacity = 0.88, name = "Surface z = f(x, y)", visible = is_vis ) \|\> add_surface( x = x_seq, y = y_seq, z = z_tan, colorscale = list(c(0, 1), c("#d97706", "#fbbf24")), showscale = FALSE, opacity = 0.65, name = "Tangent Plane L(x, y)", visible = is_vis ) \|\> add_trace( x = list(a), y = list(b), z = list(f_ab), type = "scatter3d", mode = "markers", marker = list(size = 6, color = "#dc2626"), name = "Tangency Point (1, 1, 3)", visible = is_vis ) }
+
+buttons \<- lapply(seq_along(radii), function(i) { vis_vec \<- rep(FALSE, length(radii) \* 3) idx \<- ((i - 1) \* 3 + 1):(i \* 3) vis_vec\[idx\] \<- TRUE list( method = "update", args = list(list(visible = vis_vec)), label = paste0("Window: ±", radii\[i\]) ) })
+
+fig \|\> layout( title = list(text = "Zooming Into f(x, y) = 4 - 0.5x² - 0.5y² at (1, 1)", y = 0.96), margin = list(t = 85, b = 10, l = 10, r = 10), scene = list( xaxis = list(title = "x"), yaxis = list(title = "y"), zaxis = list(title = "z"), camera = list(eye = list(x = 1.6, y = -1.6, z = 1.1)) ), updatemenus = list(list( type = "buttons", direction = "right", x = 0.05, y = 1.12, buttons = buttons )) )

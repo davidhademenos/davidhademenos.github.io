@@ -8,7 +8,7 @@ format:
 ---
 
 ::: {.callout-tip appearance="simple"}
-**Vertical Curriculum Thread — Local Linearity & Approximation (3 of 4):** This series explores how mathematics approximates curved functions using linear building blocks. Here in **Calculus I**, we zoom in on a differentiable curve until average secant slopes collapse into the instantaneous **tangent line** $L(x) = f(a) + f'(a)(x - a)$—extending **College Algebra** rates of change and setting up **Calculus II** Taylor polynomials.
+**Vertical Curriculum Thread — Local Linearity & Approximation (3 of 7):** This series explores how mathematics approximates curved functions using linear building blocks. Here in **Calculus I**, we zoom in on a differentiable curve until average secant slopes collapse into the instantaneous **tangent line** $L(x) = f(a) + f'(a)(x - a)$—extending **College Algebra** rates of change and setting up **Calculus II** Taylor polynomials.
 
 **In Plain English:** Think of the difference between your average speed over a two-hour road trip (a secant line) and the exact number on your speedometer at one split second (the tangent line). Zoom in close enough on any smooth curve, and it looks indistinguishable from a straight line.
 :::

@@ -8,7 +8,7 @@ format:
 ---
 
 ::: {.callout-tip appearance="simple"}
-**Vertical Curriculum Thread — Local Linearity & Approximation (2 of 4):** This series explores how mathematics breaks curved behavior down into linear and orthogonal components. Here in **Trigonometry**, we decompose circular motion into horizontal and vertical projections $(\cos\theta, \sin\theta)$ and observe how $\sin(\theta) \approx \theta$ near the origin—bridging **College Algebra** rate comparisons to **Calculus I** tangent lines and **Calculus II** Maclaurin series.
+**Vertical Curriculum Thread — Local Linearity & Approximation (2 of 7):** This series explores how mathematics breaks curved behavior down into linear and orthogonal components. Here in **Trigonometry**, we decompose circular motion into horizontal and vertical projections $(\cos\theta, \sin\theta)$ and observe how $\sin(\theta) \approx \theta$ near the origin—bridging **College Algebra** rate comparisons to **Calculus I** tangent lines and **Calculus II** Maclaurin series.
 
 **In Plain English:** Imagine tracking the height of a single seat on a Ferris wheel as it turns: unrolling that height over time creates a sine wave. Even better, for tiny angles near the start, the curved arc and the straight vertical height are practically identical—a shortcut engineers use every day.
 :::

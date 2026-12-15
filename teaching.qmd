@@ -16,7 +16,7 @@ In gateway and corequisite mathematics courses, students enter with widely varyi
 ## Courses Taught & Scheduled
 
 | Course Number | Course Title | Institutions & Formats |
-|:-----------------------|:-----------------------|:-----------------------|
+|:---|:---|:---|
 | MATH 1314 / 0314 | College Algebra & Corequisite Support | Alvin College, San Jacinto College South (F2F, Dual Enrollment) |
 | MATH 1324 | Mathematics for Business & Social Sciences | San Jacinto College South (F2F) |
 | MATH 1332 / 0332 | Quantitative Reasoning & Corequisite Support | Alvin College (F2F, Hybrid, Dual Enrollment) |
@@ -28,14 +28,17 @@ In gateway and corequisite mathematics courses, students enter with widely varyi
 
 ## Interactive Teaching Demos: Local Linearity Across the Curriculum
 
-Rather than treating each undergraduate mathematics course as an isolated collection of formulas, my custom R and Plotly classroom visualizations are built around a single unifying theme: **Local Linearity & Approximation**—the idea that curved, nonlinear behavior becomes understandable when compared against simple straight-line and polynomial building blocks.
+Rather than treating each undergraduate mathematics course as an isolated collection of formulas, my custom R and Plotly classroom visualizations trace a single unifying theme across the lower-division TCCN sequence: **Local Linearity & Approximation**—the idea that nonlinear curves, surfaces, and dynamical systems become understandable when approximated locally by straight lines, planes, and linear maps.
 
-| Course | Interactive Module | The Big Idea (In Plain English) |
-|:-----------------------|:-----------------------|:-----------------------|
-| **1. College Algebra** | [Growth Families & Rates of Change](growth-families.qmd) | Straight lines grow at a steady pace, while curves accelerate—showing why doubling ($2^x$) always beats polynomials in the long run. |
-| **2. Trigonometry** | [Unit Circle to $\sin(\theta)$](unit-circle-sine.qmd) | Circular motion unrolls into a smooth wave, and near zero a tiny angle's arc length and height are nearly identical ($\sin\theta \approx \theta$). |
-| **3. Calculus I** | [Secant-to-Tangent Convergence](secant-to-tangent.qmd) | Zooming in on any smooth curve makes it look like a straight line, turning an average rate of change into an instantaneous speed. |
-| **4. Calculus II** | [Maclaurin Series Convergence](taylor-series.qmd) | Adding a few curved polynomial terms lets a simple formula hug a wavy function across a wide stretch of the graph. |
+| Course (TCCN) | Interactive Module | The Big Idea (In Plain English) |
+|:---|:---|:---|
+| **1. College Algebra** (`MATH 1314/0314`) | [Growth Families & Rates of Change](growth-families.qmd) | Straight lines grow at a steady pace, while curves accelerate—showing why doubling ($2^x$) always beats polynomials in the long run. |
+| **2. Trigonometry** (`MATH 1316/2412`) | [Unit Circle to $\sin(\theta)$](unit-circle-sine.qmd) | Circular motion unrolls into a smooth wave, and near zero a tiny angle's arc length and height are nearly identical ($\sin\theta \approx \theta$). |
+| **3. Calculus I** (`MATH 2413`) | [Secant-to-Tangent Convergence](secant-to-tangent.qmd) | Zooming in on any smooth curve makes it look like a straight line, turning an average rate of change into an instantaneous speed. |
+| **4. Calculus II** (`MATH 2414`) | [Maclaurin Series Convergence](taylor-series.qmd) | Adding a few curved polynomial terms lets a simple formula hug a wavy function across a wide stretch of the graph. |
+| **5. Calculus III** (`MATH 2415`) | [3D Surfaces & Tangent Planes](calc3-tangent-plane.qmd) | Zooming in on a curved 3D surface flattens it into a tilted **tangent plane**, generalizing single-variable derivatives to multiple dimensions. |
+| **6. Linear Algebra** (`MATH 2318`) | [Jacobian Linear Maps](linear-algebra-jacobian.qmd) | Under magnification, any smooth nonlinear grid distortion acts like a matrix-vector product governed by its **Jacobian matrix**. |
+| **7. Differential Equations** (`MATH 2320`) | [Phase-Plane Linearization](diff-eq-linearization.qmd) | Near equilibrium points, nonlinear systems like a swinging pendulum behave like linear systems whose stability is governed by eigenvalues. |
 
 ------------------------------------------------------------------------
 

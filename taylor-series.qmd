@@ -8,7 +8,7 @@ format:
 ---
 
 ::: {.callout-tip appearance="simple"}
-**Vertical Curriculum Thread — Local Linearity & Approximation (4 of 4):** This series explores how mathematics approximates curved functions using polynomial building blocks. Here in **Calculus II**, we generalize the 1st-degree tangent line from **Calculus I** into higher-degree **Maclaurin polynomials** $T_N(x)$ that wrap around the **Trigonometry** sine wave across $[-4\pi, 4\pi]$.
+**Vertical Curriculum Thread — Local Linearity & Approximation (4 of 7):** This series explores how mathematics approximates curved functions using polynomial building blocks. Here in **Calculus II**, we generalize the 1st-degree tangent line from **Calculus I** into higher-degree **Maclaurin polynomials** $T_N(x)$ that wrap around the **Trigonometry** sine wave across $[-4\pi, 4\pi]$.
 
 **In Plain English:** Your calculator cannot directly draw a sine wave—it only knows how to add, subtract, multiply, and divide. By bending a straight tangent line with a few extra $x^3$, $x^5$, and $x^7$ terms, a simple polynomial mimics a wave with pinpoint accuracy.
 :::
@@ -164,3 +164,5 @@ b
 4.  **Alternating Series Error Bound:**
     - To approximate $\sin(1)$ using $T_5(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!}$, use the Alternating Series Estimation Theorem to bound the maximum possible error $|T_5(1) - \sin(1)|$.
 :::
+
+- **Bridge to Calculus III (`MATH 2415`):** In **Demo 5 (`3D Surfaces & Tangent Planes`)**, we lift local polynomial approximation from 1D curves $y = f(x)$ into 3D surfaces $z = f(x, y)$ using partial derivatives and tangent planes.

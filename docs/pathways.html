@@ -154,11 +154,23 @@ window.Quarto = {
     <a class="dropdown-item" href="./taylor-series.html">
  <span class="dropdown-text">Demo 4 (Calc II): Maclaurin Series</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./calc3-tangent-plane.html">
+ <span class="dropdown-text">Demo 5 (Calc III): 3D Tangent Planes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./linear-algebra-jacobian.html">
+ <span class="dropdown-text">Demo 6 (Linear Algebra): Jacobian Maps</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./diff-eq-linearization.html">
+ <span class="dropdown-text">Demo 7 (Diff Eq): Phase-Plane Linearization</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link" href="./scholarship.html"> 
-<span class="menu-text">Scholarship &amp; Visuals</span></a>
+<span class="menu-text">Scholarship &amp; Presentations</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -258,27 +270,27 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>General Education &amp; Liberal Arts</strong></td>
-<td style="text-align: left;">MATH 1332 <em>or</em> MATH 1342</td>
+<td style="text-align: left;"><code>MATH 1332</code> or <code>MATH 1342</code></td>
 <td style="text-align: left;">Quantitative literacy, financial decision-making, and data interpretation</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>STEM / Engineering</strong></td>
-<td style="text-align: left;">MATH 1314 + 1316 (or 2412) → 2413 → 2414 → 2415 / 2318 / 2320</td>
+<td style="text-align: left;"><code>MATH 1314</code> + <code>1316</code> (or <code>2412</code>) <span class="math inline">\(\to\)</span> <code>2413</code> <span class="math inline">\(\to\)</span> <code>2414</code> <span class="math inline">\(\to\)</span> <code>2415</code> / <code>2318</code> / <code>2320</code></td>
 <td style="text-align: left;">Continuous change, spatial modeling, and linear systems</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Computer Science</strong></td>
-<td style="text-align: left;">MATH 2412 → 2413 → 2414 + 2305 + 2318</td>
+<td style="text-align: left;"><code>MATH 2412</code> <span class="math inline">\(\to\)</span> <code>2413</code> <span class="math inline">\(\to\)</span> <code>2414</code> + <code>2305</code> + <code>2318</code></td>
 <td style="text-align: left;">Discrete logic, algorithmic counting, and vector spaces</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Business &amp; Economics</strong></td>
-<td style="text-align: left;">MATH 1324 → MATH 1325 (+ MATH 1342)</td>
+<td style="text-align: left;"><code>MATH 1324</code> <span class="math inline">\(\to\)</span> <code>MATH 1325</code> (+ <code>MATH 1342</code>)</td>
 <td style="text-align: left;">Optimization under constraints and marginal analysis</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Education (K–8)</strong></td>
-<td style="text-align: left;">MATH 1314 → MATH 1350 → MATH 1351</td>
+<td style="text-align: left;"><code>MATH 1314</code> <span class="math inline">\(\to\)</span> <code>MATH 1350</code> <span class="math inline">\(\to\)</span> <code>MATH 1351</code></td>
 <td style="text-align: left;">Deep structural reasoning behind arithmetic and geometry</td>
 </tr>
 </tbody>
@@ -287,7 +299,7 @@ window.Quarto = {
 </section>
 <section id="critical-advising-comparison-business-calculus-vs.-stem-calculus-i" class="level2">
 <h2 class="anchored" data-anchor-id="critical-advising-comparison-business-calculus-vs.-stem-calculus-i">Critical Advising Comparison: Business Calculus vs.&nbsp;STEM Calculus I</h2>
-<p>Although <strong>MATH 1325</strong> and <strong>MATH 2413</strong> both introduce limits, derivatives, and integrals, they are built for different degree destinations and rarely substitute for one another:</p>
+<p>Although <code>MATH 1325</code> and <code>MATH 2413</code> both introduce limits, derivatives, and integrals, they are built for different degree destinations and rarely substitute for one another:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -297,8 +309,8 @@ window.Quarto = {
 <thead>
 <tr class="header">
 <th style="text-align: left;">Feature</th>
-<th style="text-align: left;">Business Calculus (MATH 1325)</th>
-<th style="text-align: left;">STEM Calculus I (MATH 2413)</th>
+<th style="text-align: left;">Business Calculus (<code>MATH 1325</code>)</th>
+<th style="text-align: left;">STEM Calculus I (<code>MATH 2413</code>)</th>
 </tr>
 </thead>
 <tbody>
@@ -309,8 +321,8 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Prerequisites</strong></td>
-<td style="text-align: left;">MATH 1324 (Business Math) or MATH 1314 (College Algebra)</td>
-<td style="text-align: left;">MATH 2412 (Pre-Calculus) or both MATH 1314 + 1316</td>
+<td style="text-align: left;"><code>MATH 1324</code> (Business Math) or <code>MATH 1314</code> (College Algebra)</td>
+<td style="text-align: left;"><code>MATH 2412</code> (Pre-Calculus) or both <code>MATH 1314</code> + <code>1316</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Trigonometry</strong></td>
@@ -334,7 +346,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Transferability</strong></td>
-<td style="text-align: left;"><strong>Does NOT count</strong> toward Engineering, CS, Physics, Chemistry, or Math degrees. Switching to STEM requires taking MATH 2413 from scratch.</td>
+<td style="text-align: left;"><strong>Does NOT count</strong> toward Engineering, CS, Physics, Chemistry, or Math degrees. Switching to STEM requires taking <code>MATH 2413</code> from scratch.</td>
 <td style="text-align: left;"><strong>Universal.</strong> Accepted by virtually all Business, Economics, and STEM programs across Texas.</td>
 </tr>
 </tbody>
@@ -364,13 +376,13 @@ window.Quarto = {
 <li><strong>The Big Idea:</strong> Quantifying uncertainty and using sample data to make reliable inferences about an entire population.</li>
 <li><strong>Core Themes:</strong> Experimental design, descriptive statistics, probability distributions (especially the normal distribution), correlation and regression, confidence intervals, and hypothesis testing.</li>
 <li><strong>Professional Uses:</strong> Healthcare and clinical trials, marketing A/B testing, manufacturing quality control, sports analytics, psychology and social research, and insurance underwriting.</li>
-<li><strong>Everyday Life:</strong> Separating signal from noise in daily news—evaluating medical headlines (<em>“doubles your risk”</em> vs.&nbsp;actual absolute risk), interpreting election polls and margins of error, spotting misleading charts, and understanding probability in weather forecasts.</li>
+<li><strong>Everyday Life:</strong> Separating signal from noise in daily news—evaluating medical headlines (“doubles your risk” vs.&nbsp;actual absolute risk), interpreting election polls and margins of error, spotting misleading charts, and understanding probability in weather forecasts.</li>
 </ul>
 </section>
 <section id="math-1350-mathematics-for-teachers-i-fundamentals-of-mathematics-i" class="level4">
 <h4 class="anchored" data-anchor-id="math-1350-mathematics-for-teachers-i-fundamentals-of-mathematics-i">MATH 1350 — Mathematics for Teachers I (Fundamentals of Mathematics I)</h4>
 <ul>
-<li><strong>The Big Idea:</strong> Deep conceptual mastery of <em>why</em> elementary arithmetic works, beyond rote procedures.</li>
+<li><strong>The Big Idea:</strong> Deep conceptual mastery of why elementary arithmetic works, beyond rote procedures.</li>
 <li><strong>Core Themes:</strong> Set theory, numeration systems (different bases), whole numbers, integers, rational and real numbers, and the structural properties of arithmetic operations.</li>
 <li><strong>Professional Uses:</strong> K–8 classroom teaching, curriculum development, educational publishing, and special education intervention.</li>
 <li><strong>Everyday Life:</strong> Rapid mental math estimation (breaking numbers apart using place value and distributive properties), explaining the “why” behind homework to children, and working comfortably with fractions and ratios in cooking or DIY projects.</li>
@@ -384,7 +396,6 @@ window.Quarto = {
 <li><strong>Professional Uses:</strong> Elementary and middle school STEM instruction, instructional design, and assessment creation.</li>
 <li><strong>Everyday Life:</strong> Calculating paint, flooring, or landscaping square and cubic footage, scaling recipes or blueprints using similarity ratios, and interpreting everyday household data.</li>
 </ul>
-<hr>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -404,9 +415,8 @@ window.Quarto = {
 <li><strong>The Big Idea:</strong> Using rates of change (“marginal” analysis) and accumulation to optimize business decisions without trigonometric functions.</li>
 <li><strong>Core Themes:</strong> Limits, derivatives (marginal cost, revenue, and profit), optimization and price elasticity of demand, basic integration (consumer and producer surplus), and introductory multivariable partial derivatives.</li>
 <li><strong>Professional Uses:</strong> Economics, pricing strategy (using elasticity of demand to determine whether raising prices increases or decreases total revenue), inventory management (Economic Order Quantity), and marginal profit optimization.</li>
-<li><strong>Everyday Life:</strong> Applying marginal thinking to daily choices—asking <em>“is the next hour of work, study, or spending worth the incremental return?”</em> rather than looking only at averages or sunk costs.</li>
+<li><strong>Everyday Life:</strong> Applying marginal thinking to daily choices—asking “is the next hour of work, study, or spending worth the incremental return?” rather than looking only at averages or sunk costs.</li>
 </ul>
-<hr>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -414,7 +424,7 @@ window.Quarto = {
 <section id="math-1314-college-algebra" class="level4">
 <h4 class="anchored" data-anchor-id="math-1314-college-algebra">MATH 1314 — College Algebra</h4>
 <ul>
-<li><strong>Interactive Demo:</strong> <a href="./growth-families.html">Explore Growth Families &amp; Average Rate of Change (Module 1 of 4)</a></li>
+<li><strong>Interactive Demo:</strong> <a href="./growth-families.html">Explore Growth Families &amp; Average Rate of Change (Module 1 of 7)</a></li>
 <li><strong>The Big Idea:</strong> Classifying, transforming, and solving equations across major non-trigonometric function families.</li>
 <li><strong>Core Themes:</strong> Function behavior, composition, and inverses; polynomial, rational, radical, exponential, and logarithmic functions; and solving systems of equations using matrices.</li>
 <li><strong>Professional Uses:</strong> Software scripting, spreadsheet modeling, accounting, chemistry concentration calculations, and technical trades.</li>
@@ -424,7 +434,7 @@ window.Quarto = {
 <section id="math-1316-plane-trigonometry" class="level4">
 <h4 class="anchored" data-anchor-id="math-1316-plane-trigonometry">MATH 1316 — Plane Trigonometry</h4>
 <ul>
-<li><strong>Interactive Demo:</strong> <a href="./unit-circle-sine.html">Explore Unit Circle Unrolling to <span class="math inline">\(\sin(\theta)\)</span> (Module 2 of 4)</a></li>
+<li><strong>Interactive Demo:</strong> <a href="./unit-circle-sine.html">Explore Unit Circle Unrolling to <span class="math inline">\(\sin(\theta)\)</span> (Module 2 of 7)</a></li>
 <li><strong>The Big Idea:</strong> Modeling periodic phenomena and connecting circular motion to triangle geometry.</li>
 <li><strong>Core Themes:</strong> Unit circle definitions, right and oblique triangle laws (Laws of Sines and Cosines), graphing periodic waves, proving trigonometric identities, inverse trig functions, and solving trig equations.</li>
 <li><strong>Professional Uses:</strong> Surveying, civil engineering, architecture, navigation and aviation, acoustics and audio engineering, computer graphics, and astronomy.</li>
@@ -435,11 +445,10 @@ window.Quarto = {
 <h4 class="anchored" data-anchor-id="math-2412-pre-calculus-math">MATH 2412 — Pre-Calculus Math</h4>
 <ul>
 <li><strong>The Big Idea:</strong> Synthesizing algebra and trigonometry into a unified, fast-paced preparation for Calculus.</li>
-<li><strong>Core Themes:</strong> Accelerated synthesis of MATH 1314 and MATH 1316, plus analytic geometry (conic sections), vectors, polar coordinates, and sequences and series.</li>
+<li><strong>Core Themes:</strong> Accelerated synthesis of <code>MATH 1314</code> and <code>MATH 1316</code>, plus analytic geometry (conic sections), vectors, polar coordinates, and sequences and series.</li>
 <li><strong>Professional Uses:</strong> Serves as the gateway credential for engineering, physics, computer science, and quantitative finance tracks; used directly in CAD geometry (conic sections, vectors) and introductory signal processing.</li>
 <li><strong>Everyday Life:</strong> Combines the everyday uses of College Algebra and Trigonometry while building vector intuition (such as how wind speed and direction combine with travel speed).</li>
 </ul>
-<hr>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -447,7 +456,7 @@ window.Quarto = {
 <section id="math-2413-calculus-i" class="level4">
 <h4 class="anchored" data-anchor-id="math-2413-calculus-i">MATH 2413 — Calculus I</h4>
 <ul>
-<li><strong>Interactive Demo:</strong> <a href="./secant-to-tangent.html">Explore Secant-to-Tangent Convergence (Module 3 of 4)</a></li>
+<li><strong>Interactive Demo:</strong> <a href="./secant-to-tangent.html">Explore Secant-to-Tangent Convergence (Module 3 of 7)</a></li>
 <li><strong>The Big Idea:</strong> Bridging the gap between static algebra and dynamic change using the concept of the limit.</li>
 <li><strong>Core Themes:</strong> Limits and continuity; the derivative as instantaneous rate of change and tangent slope; optimization and related rates; the definite integral as accumulation; and the Fundamental Theorem of Calculus linking differentiation and integration.</li>
 <li><strong>Professional Uses:</strong> Mechanical, civil, and electrical engineering; physics; economics; medicine (pharmacokinetics—how drug concentration peaks and clears in the bloodstream); and machine learning fundamentals.</li>
@@ -457,7 +466,7 @@ window.Quarto = {
 <section id="math-2414-calculus-ii" class="level4">
 <h4 class="anchored" data-anchor-id="math-2414-calculus-ii">MATH 2414 — Calculus II</h4>
 <ul>
-<li><strong>Interactive Demo:</strong> <a href="./taylor-series.html">Explore Maclaurin Series Convergence (Module 4 of 4)</a></li>
+<li><strong>Interactive Demo:</strong> <a href="./taylor-series.html">Explore Maclaurin Series Convergence (Module 4 of 7)</a></li>
 <li><strong>The Big Idea:</strong> Expanding integration to complex functions and using infinite polynomial sums to approximate curved functions.</li>
 <li><strong>Core Themes:</strong> Advanced integration techniques (integration by parts, trigonometric substitution, partial fractions), improper integrals, geometric applications (volumes of revolution, arc length), parametric and polar calculus, and infinite sequences and series (convergence tests, Taylor and Maclaurin polynomials).</li>
 <li><strong>Professional Uses:</strong> Aerospace and structural engineering (center of mass, fluid pressure on dams, cable arc length), telecommunications and audio compression (series approximations), and continuous probability distributions in data science.</li>
@@ -467,12 +476,12 @@ window.Quarto = {
 <section id="math-2415-calculus-iii-multivariable-calculus" class="level4">
 <h4 class="anchored" data-anchor-id="math-2415-calculus-iii-multivariable-calculus">MATH 2415 — Calculus III (Multivariable Calculus)</h4>
 <ul>
+<li><strong>Interactive Demo:</strong> <a href="./calc3-tangent-plane.html">Explore 3D Surfaces &amp; Tangent Planes (Module 5 of 7)</a></li>
 <li><strong>The Big Idea:</strong> Extending single-variable calculus into three-dimensional space and multi-input systems.</li>
 <li><strong>Core Themes:</strong> 3D vectors and surfaces, partial derivatives, gradients and directional derivatives, constrained optimization (Lagrange multipliers), multiple integrals (double and triple integrals), and vector fields.</li>
 <li><strong>Professional Uses:</strong> Electromagnetism, fluid dynamics and aerodynamics, meteorology (weather modeling), 3D computer graphics and ray tracing, robotics kinematics, and training multi-parameter AI models.</li>
 <li><strong>Everyday Life:</strong> Reading topographic hiking maps (contour lines are level curves, and the steepest climb is always perpendicular to the contour line), interpreting wind-chill and heat-index charts (functions of two variables), and optimizing decisions when multiple trade-offs interact at once.</li>
 </ul>
-<hr>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -489,6 +498,7 @@ window.Quarto = {
 <section id="math-2318-linear-algebra" class="level4">
 <h4 class="anchored" data-anchor-id="math-2318-linear-algebra">MATH 2318 — Linear Algebra</h4>
 <ul>
+<li><strong>Interactive Demo:</strong> <a href="./linear-algebra-jacobian.html">Explore Jacobian Linear Maps (Module 6 of 7)</a></li>
 <li><strong>The Big Idea:</strong> Understanding linear transformations, multi-dimensional vector spaces, and how complex systems decompose into fundamental directions.</li>
 <li><strong>Core Themes:</strong> Systems of linear equations, matrix operations, determinants, vector spaces (basis, dimension, span), orthogonality, and eigenvalues and eigenvectors.</li>
 <li><strong>Professional Uses:</strong> Artificial intelligence and machine learning (neural network layers rely on matrix operations), computer vision and 3D game engines, search ranking and recommendation engines, and structural engineering simulations.</li>
@@ -498,6 +508,7 @@ window.Quarto = {
 <section id="math-2320-differential-equations" class="level4">
 <h4 class="anchored" data-anchor-id="math-2320-differential-equations">MATH 2320 — Differential Equations</h4>
 <ul>
+<li><strong>Interactive Demo:</strong> <a href="./diff-eq-linearization.html">Explore Phase-Plane Linearization (Module 7 of 7)</a></li>
 <li><strong>The Big Idea:</strong> Modeling dynamic systems where the rate of change of a quantity depends on the quantity itself.</li>
 <li><strong>Core Themes:</strong> First- and higher-order ordinary differential equations (ODEs), linear systems of ODEs, Laplace transforms, series solutions, and physical modeling (oscillators, population dynamics, electrical circuits).</li>
 <li><strong>Professional Uses:</strong> Control systems (cruise control, autopilot, smart thermostats), electrical circuit design, epidemiology (disease spread models), pharmacology, mechanical vibrations (earthquake-resistant buildings, vehicle suspension), and quantitative finance.</li>

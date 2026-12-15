@@ -8,7 +8,7 @@ format:
 ---
 
 ::: {.callout-tip appearance="simple"}
-**Vertical Curriculum Thread — Local Linearity & Approximation (1 of 4):** This series explores how mathematics compares complex curved behavior against simple linear benchmarks. Here in **College Algebra**, we contrast constant linear change against accelerating polynomial and exponential growth—laying the foundation for **Trigonometry**, **Calculus I** (tangent lines), and **Calculus II** (Taylor polynomials).
+**Vertical Curriculum Thread — Local Linearity & Approximation (1 of 7):** This series explores how mathematics compares complex curved behavior against simple linear benchmarks. Here in **College Algebra**, we contrast constant linear change against accelerating polynomial and exponential growth—laying the foundation for **Trigonometry**, **Calculus I** (tangent lines), and **Calculus II** (Taylor polynomials).
 
 **In Plain English:** A straight line adds the exact same amount every step, like an hourly wage. Curves accelerate—and exponential growth ($2^x$) doubles at every step, which means even if it starts out small, it will eventually overtake any straight line or polynomial.
 :::
