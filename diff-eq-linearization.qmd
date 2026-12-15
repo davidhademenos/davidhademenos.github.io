@@ -1,6 +1,10 @@
 ---
 title: "Demo 7 (Diff Eq): Phase-Plane Linearization"
 subtitle: "Module 7 of 7: Local Linearity & Approximation Across the Curriculum"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show R Simulation Code"
 ---
 
 ::: {.callout-note appearance="simple"}
@@ -15,63 +19,122 @@ Evaluating the Jacobian matrix at the downward equilibrium $(0, 0)$ yields the l
 
 Because the eigenvalues are purely imaginary ($\lambda = \pm i$), the linearized model predicts closed circular orbits around $(0, 0)$.
 
-Use the **Initial Angle** $\theta_0$ buttons above the phase portrait to compare small swings ($\theta_0 = 0.3\text{ rad}$) against large-amplitude swings ($\theta_0 = 2.8\text{ rad}$):
+Use the **Initial Angle $\theta_0$** buttons above the phase portrait to compare small swings ($\theta_0 = 0.3\text{ rad}$) against large-amplitude swings ($\theta_0 = 2.8\text{ rad}$):
 
 - For small angles, $\sin(x_1) \approx x_1$ holds tightly and the nonlinear orbit (blue) and linearized circle (amber dashed) overlap almost identically.
 - For large angles, nonlinearity slows the pendulum near the top of its swing, stretching the orbit into a "cat's-eye" shape toward the unstable saddle equilibria at $(\pm\pi, 0)$.
 
-\`\`\`{r} #\| echo: false #\| warning: false #\| message: false
+```{r}
+#| label: diff-eq-linearization-explorer
+#| warning: false
+#| message: false
 
 library(plotly)
 
 # RK4 integrator for nonlinear pendulum vs exact linear oscillator
+sim_pendulum <- function(theta0, dt = 0.02, steps = 500) {
+  x1_nl <- numeric(steps)
+  x2_nl <- numeric(steps)
+  x1_ln <- numeric(steps)
+  x2_ln <- numeric(steps)
 
-sim_pendulum \<- function(theta0, dt = 0.02, steps = 500) { x1_nl \<- numeric(steps) x2_nl \<- numeric(steps) x1_ln \<- numeric(steps) x2_ln \<- numeric(steps)
+  x1_nl[1] <- theta0
+  x2_nl[1] <- 0
+  x1_ln[1] <- theta0
+  x2_ln[1] <- 0
 
-x1_nl\[1\] \<- theta0 x2_nl\[1\] \<- 0 x1_ln\[1\] \<- theta0 x2_ln\[1\] \<- 0
+  for (k in 1:(steps - 1)) {
+    u <- x1_nl[k]
+    v <- x2_nl[k]
 
-for (k in 1:(steps - 1)) { u \<- x1_nl\[k\] v \<- x2_nl\[k\]
+    k1u <- v
+    k1v <- -sin(u)
 
-```         
-k1u <- v
-k1v <- -sin(u)
+    k2u <- v + 0.5 * dt * k1v
+    k2v <- -sin(u + 0.5 * dt * k1u)
 
-k2u <- v + 0.5 * dt * k1v
-k2v <- -sin(u + 0.5 * dt * k1u)
+    k3u <- v + 0.5 * dt * k2v
+    k3v <- -sin(u + 0.5 * dt * k2u)
 
-k3u <- v + 0.5 * dt * k2v
-k3v <- -sin(u + 0.5 * dt * k2u)
+    k4u <- v + dt * k3v
+    k4v <- -sin(u + dt * k3u)
 
-k4u <- v + dt * k3v
-k4v <- -sin(u + dt * k3u)
+    x1_nl[k + 1] <- u + (dt / 6) * (k1u + 2 * k2u + 2 * k3u + k4u)
+    x2_nl[k + 1] <- v + (dt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v)
 
-x1_nl[k + 1] <- u + (dt / 6) * (k1u + 2 * k2u + 2 * k3u + k4u)
-x2_nl[k + 1] <- v + (dt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v)
+    t_now <- k * dt
+    x1_ln[k + 1] <- theta0 * cos(t_now)
+    x2_ln[k + 1] <- -theta0 * sin(t_now)
+  }
 
-t_now <- k * dt
-x1_ln[k + 1] <- theta0 * cos(t_now)
-x2_ln[k + 1] <- -theta0 * sin(t_now)
-```
-
+  list(x1_nl = x1_nl, x2_nl = x2_nl, x1_ln = x1_ln, x2_ln = x2_ln)
 }
 
-list(x1_nl = x1_nl, x2_nl = x2_nl, x1_ln = x1_ln, x2_ln = x2_ln) }
-
-amps \<- c(0.3, 1.2, 2.2, 2.8) fig \<- plot_ly()
+amps <- c(0.3, 1.2, 2.2, 2.8)
+fig <- plot_ly(height = 560)
 
 # Static background slope field (Trace 1)
+gx <- seq(-3.2, 3.2, by = 0.45)
+gy <- seq(-2.4, 2.4, by = 0.45)
+grid_df <- expand.grid(x = gx, y = gy)
+dx <- grid_df$y
+dy <- -sin(grid_df$x)
+len <- sqrt(dx^2 + dy^2) + 1e-6
+dx_n <- 0.22 * dx / len
+dy_n <- 0.22 * dy / len
 
-gx \<- seq(-3.2, 3.2, by = 0.45) gy \<- seq(-2.4, 2.4, by = 0.45) grid_df \<- expand.grid(x = gx, y = gy) dx \<- grid_df$y
-dy <- -sin(grid_df$x) len \<- sqrt(dx\^2 + dy\^2) + 1e-6 dx_n \<- 0.22 \* dx / len dy_n \<- 0.22 \* dy / len
+seg_x <- as.vector(rbind(grid_df$x, grid_df$x + dx_n, NA))
+seg_y <- as.vector(rbind(grid_df$y, grid_df$y + dy_n, NA))
 
-seg_x \<- as.vector(rbind(grid_df$x, grid_df$x + dx_n, NA)) seg_y \<- as.vector(rbind(grid_df$y, grid_df$y + dy_n, NA))
+fig <- fig |>
+  add_trace(
+    x = seg_x, y = seg_y, type = "scatter", mode = "lines",
+    line = list(color = "#cbd5e1", width = 1.2),
+    name = "Nonlinear Slope Field", hoverinfo = "none", visible = TRUE
+  ) |>
+  add_trace(
+    x = list(0, -pi, pi), y = list(0, 0, 0), type = "scatter", mode = "markers",
+    marker = list(size = 8, color = "#dc2626", symbol = c("circle", "x", "x")),
+    name = "Equilibria: Center (0,0) & Saddles (±π,0)", visible = TRUE
+  )
 
-fig \<- fig \|\> add_trace( x = seg_x, y = seg_y, type = "scatter", mode = "lines", line = list(color = "#cbd5e1", width = 1.2), name = "Nonlinear Slope Field", hoverinfo = "none", visible = TRUE ) \|\> add_trace( x = list(0, -pi, pi), y = list(0, 0, 0), type = "scatter", mode = "markers", marker = list(size = 8, color = "#dc2626", symbol = c("circle", "x", "x")), name = "Equilibria: Center (0,0) & Saddles (±π,0)", visible = TRUE )
+for (i in seq_along(amps)) {
+  sim <- sim_pendulum(amps[i])
+  is_vis <- (i == 1)
 
-for (i in seq_along(amps)) { sim \<- sim_pendulum(amps\[i\]) is_vis \<- (i == 1)
+  fig <- fig |>
+    add_trace(
+      x = sim$x1_nl, y = sim$x2_nl, type = "scatter", mode = "lines",
+      line = list(color = "#2563eb", width = 3),
+      name = "Nonlinear Orbit (dx₂/dt = -sin x₁)", visible = is_vis
+    ) |>
+    add_trace(
+      x = sim$x1_ln, y = sim$x2_ln, type = "scatter", mode = "lines",
+      line = list(color = "#d97706", width = 2.4, dash = "dash"),
+      name = "Linearized Orbit (dx₂/dt = -x₁)", visible = is_vis
+    )
+}
 
-fig \<- fig \|\> add_trace( x = sim$x1_nl, y = sim$x2_nl, type = "scatter", mode = "lines", line = list(color = "#2563eb", width = 3), name = "Nonlinear Orbit (dx₂/dt = -sin x₁)", visible = is_vis ) \|\> add_trace( x = sim$x1_ln, y = sim$x2_ln, type = "scatter", mode = "lines", line = list(color = "#d97706", width = 2.4, dash = "dash"), name = "Linearized Orbit (dx₂/dt = -x₁)", visible = is_vis ) }
+buttons <- lapply(seq_along(amps), function(i) {
+  vis_vec <- c(TRUE, TRUE, rep(FALSE, length(amps) * 2))
+  idx <- 2 + ((i - 1) * 2 + 1):(i * 2)
+  vis_vec[idx] <- TRUE
+  list(
+    method = "update",
+    args = list(list(visible = vis_vec)),
+    label = paste0("θ₀ = ", amps[i], " rad")
+  )
+})
 
-buttons \<- lapply(seq_along(amps), function(i) { vis_vec \<- c(TRUE, TRUE, rep(FALSE, length(amps) \* 2)) idx \<- 2 + ((i - 1) \* 2 + 1):(i \* 2) vis_vec\[idx\] \<- TRUE list( method = "update", args = list(list(visible = vis_vec)), label = paste0("θ₀ = ", amps\[i\], " rad") ) })
-
-fig \|\> layout( title = list(text = "Nonlinear Pendulum Phase Portrait vs. Linearization at (0, 0)", y = 0.96), margin = list(t = 85, b = 65, l = 55, r = 20), xaxis = list(title = "Angle θ (x₁)", range = c(-3.45, 3.45)), yaxis = list(title = "Angular Velocity θ′ (x₂)", range = c(-2.6, 2.6)), legend = list(orientation = "h", x = 0.02, y = -0.20), updatemenus = list(list( type = "buttons", direction = "right", x = 0.05, y = 1.12, buttons = buttons )) )
+fig |>
+  layout(
+    title = list(text = "Nonlinear Pendulum Phase Portrait vs. Linearization at (0, 0)", y = 0.96),
+    margin = list(t = 85, b = 65, l = 55, r = 20),
+    xaxis = list(title = "Angle θ (x₁)", range = c(-3.45, 3.45)),
+    yaxis = list(title = "Angular Velocity θ′ (x₂)", range = c(-2.6, 2.6)),
+    legend = list(orientation = "h", x = 0.02, y = -0.20),
+    updatemenus = list(list(
+      type = "buttons", direction = "right",
+      x = 0.05, y = 1.12, buttons = buttons
+    ))
+  )
