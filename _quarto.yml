@@ -40,6 +40,8 @@ website:
             href: diff-eq-linearization.qmd
       - href: scholarship.qmd
         text: Scholarship & Presentations
+      - href: stem-storytelling.qmd
+        text: STEM Storytelling
     right:
       - icon: file-earmark-pdf
         text: Teaching Dossier

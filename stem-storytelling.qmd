@@ -1,0 +1,37 @@
+---
+title: "STEM Storytelling & Outreach"
+subtitle: "Curiosity-Driven Science Narratives for Young Learners"
+---
+
+::: {.callout-note appearance="simple"}
+## *The Great Gravity Adventure* (2026)
+**Written by David A. Hademenos**  
+*Story & educational guide by David A. Hademenos (2026). Cover art generated with Google Gemini.*
+
+[Download Full Book (PDF)](files/The_Great_Gravity_Adventure.pdf){.btn .btn-primary target="_blank"}
+:::
+
+### About the Project
+
+Many children's science books approach STEM topics in a rigid, procedural way—presenting definitions first and treating curiosity as an afterthought. Originally written for my daughters (then ages 6 and 10), ***The Great Gravity Adventure*** takes the opposite approach: building an imaginative, character-driven chapter book where scientific principles emerge naturally through exploration, problem-solving, and friendship.
+
+Follow **Anne** as a middle-school museum field trip turns into an unexpected journey across four distinct worlds—**Plod**, **Terra**, **Jumpiter**, and **Floatopia**—each shaped by radically different gravitational forces.
+
+### Scientific Concepts & Pedagogical Design
+
+Rather than lecturing young readers, the narrative embeds core physics concepts directly into the plot and concludes with ***The Explorer’s Guide to Gravity: Science, Fun Facts, & Experiment!***:
+
+- **Gravitational Pull & Planetary Mass:** How a planet's mass governs surface gravity, architecture, ecosystems, and motion (from heavy, low-to-the-ground Plod to bouncy Jumpiter).
+- **Mass vs. Weight:** Why Anne's mass remains constant across every world even as her weight shifts dramatically.
+- **Newton's Third Law (Action & Reaction):** Foreshadowed at a museum air-thruster exhibit in Chapter 1 and applied by Anne during a high-stakes atmospheric descent on Floatopia in Chapter 10.
+- **Hands-On Home Experiment:** Includes a safe, parent-supervised swivel-chair momentum demonstration so young readers can test action-reaction forces firsthand.
+
+### Read Online
+
+```{=html}
+<div style="margin-top: 1rem; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden;">
+  <iframe src="files/The_Great_Gravity_Adventure.pdf" width="100%" height="750px" style="border: none;">
+    <p>Your browser does not support inline PDF viewing. <a href="files/The_Great_Gravity_Adventure.pdf">Download the PDF here</a>.</p>
+  </iframe>
+</div>
+```
