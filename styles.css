@@ -24,3 +24,11 @@
 .about-image {
   pointer-events: none;
 }
+/* Match two-line stacked alignment across navbar items */
+.navbar-nav {
+  align-items: center;
+}
+.navbar-nav .nav-link {
+  text-align: center;
+  line-height: 1.2;
+} 
