@@ -24,11 +24,15 @@
 .about-image {
   pointer-events: none;
 }
-/* Match two-line stacked alignment across navbar items */
-.navbar-nav {
-  align-items: center;
+
+/* Even two-line stacking on desktop; single-line on mobile */
+@media (min-width: 992px) {
+  .navbar-nav {
+    align-items: center;
+  }
+  .navbar-nav .nav-link {
+    text-align: center;
+    line-height: 1.2;
+    white-space: normal;
+  }
 }
-.navbar-nav .nav-link {
-  text-align: center;
-  line-height: 1.2;
-} 

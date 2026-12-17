@@ -17,7 +17,7 @@ website:
     left:
       - href: index.qmd
         text: About David
-      - text: "Teaching &<br>Curriculum"
+      - text: Teaching & Curriculum
         menu:
           - text: "Instructional Philosophy, Courses & Dossier"
             href: teaching.qmd
