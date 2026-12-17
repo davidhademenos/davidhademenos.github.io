@@ -8,7 +8,7 @@ project:
     - files/
 
 website:
-  title: "David A. Hademenos, M.Ed., M.S."
+  title: ""
   description: "Mathematics Faculty Teaching Portfolio — Undergraduate & Corequisite Mathematics Instruction"
   navbar:
     background: primary
@@ -16,7 +16,7 @@ website:
     search: false
     left:
       - href: index.qmd
-        text: About Me
+        text: About David
       - text: Teaching & Curriculum
         menu:
           - text: "Instructional Philosophy, Courses & Dossier"
@@ -38,14 +38,14 @@ website:
             href: linear-algebra-jacobian.qmd
           - text: "Demo 7 (Diff Eq): Phase-Plane Linearization"
             href: diff-eq-linearization.qmd
+      - icon: file-earmark-pdf
+        text: Teaching Dossier
+        href: files/David_Hademenos_Teaching_Dossier.pdf
       - href: scholarship.qmd
         text: Scholarship & Presentations
       - href: stem-storytelling.qmd
         text: STEM Storytelling
     right:
-      - icon: file-earmark-pdf
-        text: Teaching Dossier
-        href: files/David_Hademenos_Teaching_Dossier.pdf
       - text: Connect
         menu:
           - icon: linkedin
