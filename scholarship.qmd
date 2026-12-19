@@ -69,3 +69,10 @@ From my 5-year pooled U.S. Current Population Survey (CPS) panel analysis (2021�
 ::: {.callout-tip appearance="simple"}
 **Methodological Note:** Although displayed as a grouped comparison, these estimates are derived from a **survey-weighted quasibinomial logistic regression** (`survey` package in R) fitted to five years of pooled U.S. Census microdata. Standard logistic regression assumes simple random sampling and fixed binomial variance; because national Census surveys use complex multistage stratified sampling with non-integer person weights—introducing extra-binomial variance (overdispersion)—a quasibinomial framework with design-adjusted standard errors is required to produce unbiased national population odds ratios and valid confidence intervals.
 :::
+
+::: {.callout-note collapse="true"}
+## In Plain English: Why "Quasibinomial" Logistic Regression?
+- **Linear regression** fits a straight line to predict *"how much?"* (a continuous number like income or a test score).
+- **Logistic regression** bends that prediction into an S-curve between 0% and 100% to predict the probability of a yes/no outcome, assuming textbook-level variance.
+- **Quasibinomial logistic regression** produces the exact same S-curve and probabilities, but adds a **dispersion parameter** (a "reality-check knob") that adjusts the margin of error to match how noisy or weighted the real-world data actually are.
+:::
