@@ -7,13 +7,13 @@ format:
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-tip}
+::: {.callout-note appearance="simple"}
 **Vertical Curriculum Thread — Local Linearity & Approximation (5 of 7):** This series explores how mathematics approximates curved objects using linear and polynomial building blocks. Here in **Calculus III (`MATH 2415`)**, we lift the 1D tangent line from Calculus I into two independent variables, approximating a smooth 3D surface $z = f(x, y)$ near $(a, b)$ with its **tangent plane** $L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$.
 
 **In Plain English:** If you stand on the side of a smooth hill and look only at the ground right beneath your boots, the curved hillside looks like a flat slanted ramp. A tangent plane is that exact flat ramp—giving you two simple directional slopes ($x$-tilt and $y$-tilt) instead of a complicated curved surface.
 :::
 
-### Overview & Pedagogical Purpose
+## Overview & Pedagogical Purpose
 
 Students in multivariable calculus often compute partial derivatives $f_x(a, b)$ and $f_y(a, b)$ mechanically without seeing how those two orthogonal slopes assemble into a flat plane that kisses the surface at $(a, b, f(a, b))$.
 
@@ -23,9 +23,9 @@ Consider the elliptic paraboloid $f(x, y) = 4 - 0.5x^2 - 0.5y^2$ at the base poi
 - **Partial derivatives (slopes in $x$ and $y$):** $f_x(1, 1) = -1$ and $f_y(1, 1) = -1$
 - **Tangent plane equation:** $L(x, y) = 3 - 1(x - 1) - 1(y - 1)$
 
-### Interactive 3D Surface vs. Tangent Plane Explorer
+## Interactive 3D Surface vs. Tangent Plane Explorer
 
-Use the **Window** buttons above the 3D plot to shrink the neighborhood around $(1, 1, 3)$ from $\pm 2.0$ down to $\pm 0.25$, or drag the surface to inspect the tangency edge-on.
+*Use the **Window** buttons above the 3D plot to shrink the neighborhood around $(1, 1, 3)$ from $\pm 2.0$ down to $\pm 0.25$, or drag the surface to inspect the tangency edge-on.*
 
 ```{r}
 #| label: calc3-tangent-plane-explorer
@@ -109,9 +109,10 @@ p <- fig |>
 plotly_build(p)
 ```
 
-### Student Guided-Notes Activity (Calculus III)
+## Student Guided-Notes Activity (Calculus III)
 
-**Classroom Worksheet: Tangent Planes & Local Linear Approximation in 3D**  
+::: {.callout-tip appearance="simple"}
+### Classroom Worksheet: Tangent Planes & Local Linear Approximation in 3D
 **Learning Objectives:** (1) Construct a tangent plane $L(x, y)$ from first partial derivatives; (2) observe visually how zooming into a smooth surface eliminates curvature; (3) estimate multivariable function values and evaluate approximation error.
 
 1. **Directional Slopes & Gradient:**
@@ -123,4 +124,4 @@ plotly_build(p)
 4. **Why Does $L(x, y)$ Always Lie Above This Surface?**
    - Notice that away from $(1, 1)$, the gold tangent plane sits strictly above the paraboloid. Explain why using the sign of the second partial derivatives $f_{xx}$ and $f_{yy}$.
 - **Bridge to Linear Algebra (MATH 2318):** In **Demo 6 (The Jacobian Matrix as Local Linear Transformation)**, we generalize from scalar-valued surfaces $z = f(x, y)$ to vector-valued mappings $\mathbf{T}(x, y) = (u, v)$ where local linearity takes the form of a matrix transformation.
-
+:::

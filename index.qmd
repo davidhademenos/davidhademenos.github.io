@@ -20,7 +20,7 @@ about:
 
 ## About Me
 
-I am a post-secondary mathematics educator in Greater Houston holding an M.S. in Mathematics (3.90 GPA), an M.Ed. in Curriculum and Instruction – Mathematics (4.00 GPA), and 24 doctoral credit hours in Educational Leadership (4.00 GPA). I teach undergraduate, dual-enrollment, developmental, and correctional education mathematics across Alvin College and San Jacinto College South, specializing in gateway, transfer, and corequisite mathematics pathways.
+I am a post-secondary mathematics educator in Greater Houston teaching undergraduate, dual-enrollment, developmental, and correctional education mathematics across Alvin College and San Jacinto College South, specializing in gateway, transfer, and corequisite mathematics pathways.
 
 My instructional approach pairs rigorous mathematical foundations with structured scaffolding, multiple representations (symbolic, graphical, numerical, and applied), and curated zero-cost digital resources (including OpenStax, MyOpenMath, Desmos, and custom R/Plotly simulations) so first-generation, transfer, and working students build lasting quantitative confidence.
 
@@ -28,7 +28,7 @@ My instructional approach pairs rigorous mathematical foundations with structure
 
 ## At a Glance
 
-- **Credentials:** M.S. in Mathematics (Texas Woman's University); M.Ed. in Curriculum and Instruction – Mathematics (UT Arlington); Texas Educator Certification (Mathematics 4–12); PMP®.
+- **Credentials:** M.S. in Mathematics (Texas Woman's University, 3.90 GPA); M.Ed. in Curriculum and Instruction – Mathematics (UT Arlington, 4.00 GPA); 24 doctoral credit hours in Educational Leadership (4.00 GPA); Texas Educator Certification (Mathematics 4–12); PMP®.
 - **Student Evaluation Average:** 4.50 / 5.00 overall instructional effectiveness across six evaluated face-to-face, hybrid, and asynchronous online sections (75%–100% response rates), including 4.66 / 5.00 for encouraging engagement and 4.55 / 5.00 student recommendation rate.
 - **Administrative Observation:** 39 / 41 (*Exceeds Expectations*), evaluated by Dr. Haley Lovell, Ed.D. (Dean of General Education and Academic Support, Alvin College), earning 9/9 in Organization and Preparation, Student Learning and Support, and Classroom Management and Professionalism.
 - **Modalities & Settings:** Face-to-Face, Hybrid, Asynchronous Online (Canvas & Blackboard), Dual Enrollment (Alvin ISD), and TDCJ Correctional Education (Ramsey I & Jester III Units).

@@ -7,27 +7,23 @@ format:
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-tip appearance="simple"}
-**Vertical Curriculum Thread — Local Linearity & Approximation (1 of 7):** This series explores how mathematics compares complex curved behavior against simple linear benchmarks. Here in **College Algebra**, we contrast constant linear change against accelerating polynomial and exponential growth—laying the foundation for **Trigonometry**, **Calculus I** (tangent lines), and **Calculus II** (Taylor polynomials).
+::: {.callout-note appearance="simple"}
+**Vertical Curriculum Thread — Local Linearity & Approximation (1 of 7):** This series explores how mathematics compares complex curved behavior against simple linear benchmarks across the full two-year sequence. Here in College Algebra, we contrast constant linear change against accelerating polynomial and exponential growth—laying the foundation for Trigonometry, Calculus I (tangent lines), Calculus II (Taylor polynomials), Calculus III (tangent planes), Linear Algebra (Jacobian maps), and Differential Equations (phase-plane linearization).
 
 **In Plain English:** A straight line adds the exact same amount every step, like an hourly wage. Curves accelerate—and exponential growth ($2^x$) doubles at every step, which means even if it starts out small, it will eventually overtake any straight line or polynomial.
-:::
 
-::: {.callout-tip appearance="simple"}
 **Classroom Teaching Artifact:** [Download the Accompanying 15-Minute Lesson Plan & Student Guided-Notes Worksheet (PDF)](files/Sample_Teaching_Demo_Packet_MATH1314.pdf)
 :::
 
 ## Overview & Pedagogical Purpose
 
-Students in College Algebra and corequisite support courses often compute the **Average Rate of Change** $$\text{AROC}_{[a, b]} = \frac{f(b) - f(a)}{b - a}$$ mechanically without seeing why linear functions grow at a constant pace, polynomial functions accelerate predictably, and exponential functions eventually overtake every polynomial.
+Students in College Algebra and corequisite support courses often compute the Average Rate of Change $$\text{AROC}_{[a, b]} = \frac{f(b) - f(a)}{b - a}$$ mechanically without seeing why linear functions grow at a constant pace, polynomial functions accelerate predictably, and exponential functions eventually overtake every polynomial.
 
-Use the interactive explorer below to sweep across $x \in [1, 12]$ and compare **Linear** ($f(x) = 4x$), **Quadratic** ($g(x) = x^2$), **Cubic** ($h(x) = 0.25x^3$), and **Exponential** ($E(x) = 2^x$) growth side-by-side.
-
-------------------------------------------------------------------------
+Use the interactive explorer below to sweep across $x \in [1, 12]$ and compare Linear ($f(x) = 4x$), Quadratic ($g(x) = x^2$), Cubic ($h(x) = 0.25x^3$), and Exponential ($E(x) = 2^x$) growth side-by-side.
 
 ## Interactive Growth Families & Rate-of-Change Explorer
 
-*Click **▶ Play** to sweep the evaluation marker* $x$ from $1$ to $12$ at a classroom-paced tempo (1.6 seconds per step, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual crossover points.
+*Click ▶ Play to sweep the evaluation marker* $x$ from $1$ to $12$ at a classroom-paced tempo (1.6 seconds per step, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual crossover points.
 
 ```{r}
 #| label: growth-families-explorer
@@ -206,22 +202,20 @@ for (s in seq_along(steps)) {
 b
 ```
 
-------------------------------------------------------------------------
-
 ## Student Guided-Notes Activity (College Algebra)
 
-::: {.callout-note appearance="simple"}
+::: {.callout-tip appearance="simple"}
 ### Classroom Worksheet: Comparing Growth Rates & Average Rate of Change
 
 **Learning Objectives:** (1) Compute and interpret the Average Rate of Change $\frac{f(b)-f(a)}{b-a}$ across function families; (2) identify the exact crossover points where polynomial and exponential functions overtake linear growth; (3) contrast additive vs. multiplicative change.
 
 1.  **Constant vs. Changing Average Rate of Change:**
-    - Click **▶ Play** and track `AROC [0, x]` in the top banner for `Lin` ($4x$), `Quad` ($x^2$), and `Exp` ($2^x$) from $x = 1$ to $x = 6$.
-    - Why does `Lin` stay locked at $4.0$ on every single interval $[0, x]$, whereas `Quad` increases by exactly $+1$ per step?
+    - Click `▶ Play` and track `AROC [0, x]` in the top banner for Lin ($4x$), Quad ($x^2$), and Exp ($2^x$) from $x = 1$ to $x = 6$.
+    - Why does Lin stay locked at $4.0$ on every single interval $[0, x]$, whereas Quad increases by exactly $+1$ per step?
 2.  **The Triple Intersection at** $x = 4$:
     - Pause at `Step 04 (x = 4)`. Verify algebraically that $f(4) = g(4) = E(4) = 16$. Which function is in the lead at $x = 2$? Which function is in the lead at $x = 5$?
 3.  **Why Does** $2^x$ Eventually Dominate Every Polynomial?
-    - Compare what happens to $g(x) = x^2$ versus $E(x) = 2^x$ each time $x$ increases by $+1$ (for example, moving from $x = 9$ to $x = 10$, then $x = 10$ to $x = 11$). Describe the difference between **polynomial growth** and **doubling (exponential) growth** in one sentence.
+    - Compare what happens to $g(x) = x^2$ versus $E(x) = 2^x$ each time $x$ increases by $+1$ (for example, moving from $x = 9$ to $x = 10$, then $x = 10$ to $x = 11$). Describe the difference between polynomial growth and doubling (exponential) growth in one sentence.
 4.  **Preview of Calculus (Instantaneous Rate of Change):**
     - Look at the Average Rate of Change of $g(x) = x^2$ on $[0, x]$: at $x = 2$ it is $2$, at $x = 4$ it is $4$, and at $x = 10$ it is $10$. What do you predict the average rate of change of $g(x) = x^2$ is on the tiny interval $[3.99, 4.00]$ right next to $x = 4$?
 :::

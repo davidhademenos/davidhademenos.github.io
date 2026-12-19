@@ -42,21 +42,30 @@ lightbox: true
 
 Using numerical ODE integration (`deSolve`) of coupled Euler–Lagrange equations in R, I model nonlinear dynamical systems to visualize exponential trajectory divergence, phase-space Poincaré cross-sections, and sensitive initial-condition boundaries:
 
-![**Sensitive Dependence (Butterfly Effect):** Perturbing initial release angles by $10^{-4}$ radians ($\approx 0.0057^\circ$) produces exponential trajectory separation on a semi-log scale before saturating at the $\pi$-radian physical boundary.](files/chaos_fig1_sensitivity.png)
+![**Sensitive Dependence (Butterfly Effect):** Perturbing initial release angles by $10^{-4}$ radians ($\approx 0.0057^\circ$) produces exponential trajectory separation on a semi-log scale before saturating at the $\pi$-radian physical boundary. *Click image to enlarge.*](files/chaos_fig1_sensitivity.png)
 
-![**Phase-Space Poincaré Section:** Sampling zero-crossings ($\theta_1 = 0, \omega_1 > 0$) over $t = 2,000\text{ s}$ reveals continuous chaotic mixing interspersed with quasi-periodic resonance islands.](files/chaos_fig2_poincare.png)
+![**Phase-Space Poincaré Section:** Sampling zero-crossings ($\theta_1 = 0, \omega_1 > 0$) over $t = 2,000\text{ s}$ reveals continuous chaotic mixing interspersed with quasi-periodic resonance islands. *Click image to enlarge.*](files/chaos_fig2_poincare.png)
 
-![**Flip-Time Fractal Basin Map:** Grid sweep of initial release angles $(\theta_1, \theta_2)$ colored by time to execute a $360^\circ$ loop, exposing self-similar fractal boundaries near energy thresholds.](files/chaos_fig3_fractal.png)
+![**Flip-Time Fractal Basin Map:** Grid sweep of initial release angles $(\theta_1, \theta_2)$ colored by time to execute a $360^\circ$ loop, exposing self-similar fractal boundaries near energy thresholds. *Click image to enlarge.*](files/chaos_fig3_fractal.png)
 
-![**Real-Time Sensitivity Simulation (`gganimate`):** Two coupled double pendulums released $0.0001\text{ rad}$ ($0.0057^\circ$) apart swing in near-identical lockstep for ~10 seconds before diverging into completely uncorrelated chaotic trajectories.](files/chaos_pendulum.gif){width="60%"}
+```{=html}
+<figure style="text-align: center; margin: 1.5rem auto;">
+  <video controls preload="metadata" playsinline style="width: 60%; max-width: 100%; border-radius: 6px; border: 1px solid #dee2e6;">
+    <source src="files/chaos_pendulum.mp4" type="video/mp4">
+    Your browser does not support HTML5 video. <a href="files/chaos_pendulum.mp4" target="_blank" rel="noopener">Open the simulation here</a>.
+  </video>
+  <figcaption class="figure-caption" style="font-size: 0.9rem; color: #5a6268; margin-top: 0.5rem; text-align: left;">
+    <strong>Real-Time Sensitivity Simulation (<code>gganimate</code>):</strong> Two coupled double pendulums released 0.0001 rad (0.0057°) apart swing in near-identical lockstep for ~10 seconds before diverging into completely uncorrelated chaotic trajectories. <em>Use the controls above to play, pause, or scrub through the simulation; click the fullscreen icon to enlarge.</em>
+  </figcaption>
+</figure>
+```
 
 ### Survey-Weighted Statistical Modeling
 
 From my 5-year pooled U.S. Current Population Survey (CPS) panel analysis (2021–2025), visualizing population-weighted employment rates across educational attainment levels:
 
-![**Survey-Weighted Employment Gradient by Education (2021–2025 CPS Panel):** Compares working-age adults (ages 18–61) with and without cognitive or independent-living difficulty proxies across Census educational attainment tiers (from less than 1st grade through graduate/professional degrees).](files/idd_fig2_education.png){width="90%"}
+![**Survey-Weighted Employment Gradient by Education (2021–2025 CPS Panel):** Compares working-age adults (ages 18–61) with and without cognitive or independent-living difficulty proxies across Census educational attainment tiers (from less than 1st grade through graduate/professional degrees). *Click image to enlarge.*](files/idd_fig2_education.png){width="90%"}
 
 ::: {.callout-tip appearance="simple"}
 **Methodological Note:** Although displayed as a grouped comparison, these estimates are derived from a **survey-weighted quasibinomial logistic regression** (`survey` package in R) fitted to five years of pooled U.S. Census microdata. Standard logistic regression assumes simple random sampling and fixed binomial variance; because national Census surveys use complex multistage stratified sampling with non-integer person weights—introducing extra-binomial variance (overdispersion)—a quasibinomial framework with design-adjusted standard errors is required to produce unbiased national population odds ratios and valid confidence intervals.
 :::
-

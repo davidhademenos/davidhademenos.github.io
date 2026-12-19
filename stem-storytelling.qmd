@@ -29,9 +29,17 @@ Rather than lecturing young readers, the narrative embeds core physics concepts 
 ### Read Online
 
 ```{=html}
-<div style="margin-top: 1rem; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden;">
+<!-- Desktop: inline PDF viewer -->
+<div class="d-none d-md-block" style="margin-top: 1rem; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden;">
   <iframe src="files/The_Great_Gravity_Adventure.pdf" width="100%" height="750px" style="border: none;">
-    <p>Your browser does not support inline PDF viewing. <a href="files/The_Great_Gravity_Adventure.pdf">Download the PDF here</a>.</p>
+    <p>Your browser does not support inline PDF viewing. <a href="files/The_Great_Gravity_Adventure.pdf" target="_blank" rel="noopener">Open the PDF here</a>.</p>
   </iframe>
 </div>
-```
+
+<!-- Mobile: direct full-screen PDF reader button -->
+<div class="d-block d-md-none text-center p-4" style="margin-top: 1rem; border: 1px solid #dee2e6; border-radius: 8px; background-color: #f8f9fa;">
+  <p class="mb-3" style="font-size: 0.95rem;">Mobile browsers cannot scroll embedded PDFs inline. Tap below to open and read <em>The Great Gravity Adventure</em> in your device's full-screen reader.</p>
+  <a href="files/The_Great_Gravity_Adventure.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+    Read Online (Full-Screen PDF)
+  </a>
+</div>

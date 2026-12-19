@@ -7,13 +7,13 @@ format:
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-tip}
+::: {.callout-note appearance="simple"}
 **Vertical Curriculum Thread — Local Linearity & Approximation (6 of 7):** This series explores how mathematics approximates curved objects using linear building blocks. Here in **Linear Algebra (`MATH 2318`)**, the derivative of a vector-valued mapping $\mathbf{T}(x, y) = (u(x, y), v(x, y))$ at $(a, b)$ is no longer a single number or row vector—it is the **Jacobian matrix** $J_{\mathbf{T}}(a, b)$, the unique linear transformation that best approximates $\mathbf{T}$ near $(a, b)$.
 
 **In Plain English:** A nonlinear coordinate map bends straight grid lines into curves, like stretching a rubber sheet unevenly. If you zoom into one tiny square on that rubber sheet, the bending disappears—the curved patch behaves just like a standard matrix transformation that rotates, shears, and stretches squares into flat parallelograms.
 :::
 
-### Overview & Pedagogical Purpose
+## Overview & Pedagogical Purpose
 
 Students in Linear Algebra master matrix multiplication, determinants, and linear transformations $A\mathbf{x}$, yet rarely see that every differentiable nonlinear map $\mathbf{T}: \mathbb{R}^2 \to \mathbb{R}^2$ acts locally like a matrix transformation $\mathbf{T}(a, b) + J_{\mathbf{T}}(a, b)\Delta\mathbf{x}$.
 
@@ -23,9 +23,9 @@ Consider the nonlinear coordinate transformation $\mathbf{T}(x, y) = (x^2 - y,\;
 - **Jacobian matrix at $(1, 1)$:** $$J_{\mathbf{T}}(1, 1) = \begin{bmatrix} \frac{\partial u}{\partial x} & \frac{\partial u}{\partial y} \\[6pt] \frac{\partial v}{\partial x} & \frac{\partial v}{\partial y} \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2x & -1 \\ 1 & 2y \end{bmatrix}_{(1,1)} = \begin{bmatrix} 2 & -1 \\ 1 & 2 \end{bmatrix}$$
 - **Local area scaling factor:** $\det J_{\mathbf{T}}(1, 1) = (2)(2) - (-1)(1) = 5$ (infinitesimal squares near $(1, 1)$ are rotated, sheared, and scaled in area by a factor of $5$).
 
-### Interactive Nonlinear Grid vs. Jacobian Matrix Explorer
+## Interactive Nonlinear Grid vs. Jacobian Matrix Explorer
 
-Use the **Grid Radius $r$** buttons above the graph to shrink a square input grid centered at $(1, 1)$ from $r = 0.8$ down to $r = 0.1$, comparing the exact nonlinear image (solid blue) against the Jacobian parallelogram grid (dashed amber).
+*Use the **Grid Radius $r$** buttons above the graph to shrink a square input grid centered at $(1, 1)$ from $r = 0.8$ down to $r = 0.1$, comparing the exact nonlinear image (solid blue) against the Jacobian parallelogram grid (dashed amber).*
 
 ```{r}
 #| label: linear-algebra-jacobian-explorer
@@ -134,9 +134,10 @@ p <- fig |>
 plotly_build(p)
 ```
 
-### Student Guided-Notes Activity (Linear Algebra)
+## Student Guided-Notes Activity (Linear Algebra)
 
-**Classroom Worksheet: Local Linear Transformations & the Jacobian Matrix**  
+::: {.callout-tip appearance="simple"}
+### Classroom Worksheet: Local Linear Transformations & the Jacobian Matrix
 **Learning Objectives:** (1) Compute the Jacobian matrix $J_{\mathbf{T}}(a, b)$ of a planar mapping; (2) visualize how zooming shrinks nonlinear grid distortion into parallel lines; (3) interpret $|\det J_{\mathbf{T}}(a, b)|$ as local area magnification.
 
 1. **Why Parallelograms?**
@@ -148,7 +149,7 @@ plotly_build(p)
 4. **Invertibility Check:**
    - Because $\det J_{\mathbf{T}}(1, 1) = 5 \neq 0$, the Inverse Function Theorem guarantees $\mathbf{T}$ is locally invertible near $(1, 1)$. Find a point $(x, y)$ where $\det J_{\mathbf{T}}(x, y) = 0$ and local invertibility breaks down.
 - **Bridge to Differential Equations (MATH 2320):** In **Demo 7 (Phase-Plane Linearization)**, we apply this exact Jacobian matrix $J_{\mathbf{F}}(\mathbf{x}^*)$ to nonlinear dynamical systems $\mathbf{x}' = \mathbf{F}(\mathbf{x})$ to classify equilibrium stability using eigenvalues.
-
+:::
 
 ```{=html}
 <script>
