@@ -7,7 +7,7 @@ format:
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-note appearance="simple"}
+::: {.callout-tip}
 **Vertical Curriculum Thread — Local Linearity & Approximation (6 of 7):** This series explores how mathematics approximates curved objects using linear building blocks. Here in **Linear Algebra (`MATH 2318`)**, the derivative of a vector-valued mapping $\mathbf{T}(x, y) = (u(x, y), v(x, y))$ at $(a, b)$ is no longer a single number or row vector—it is the **Jacobian matrix** $J_{\mathbf{T}}(a, b)$, the unique linear transformation that best approximates $\mathbf{T}$ near $(a, b)$.
 
 **In Plain English:** A nonlinear coordinate map bends straight grid lines into curves, like stretching a rubber sheet unevenly. If you zoom into one tiny square on that rubber sheet, the bending disappears—the curved patch behaves just like a standard matrix transformation that rotates, shears, and stretches squares into flat parallelograms.

@@ -7,8 +7,8 @@ format:
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-tip appearance="simple"}
-**Vertical Curriculum Thread — Local Linearity & Approximation (2 of 7):** This series explores how mathematics breaks curved behavior down into linear and orthogonal components. Here in **Trigonometry**, we decompose circular motion into horizontal and vertical projections $(\cos\theta, \sin\theta)$ and observe how $\sin(\theta) \approx \theta$ near the origin—bridging **College Algebra** rate comparisons to **Calculus I** tangent lines and **Calculus II** Maclaurin series.
+::: callout-tip
+**Vertical Curriculum Thread — Local Linearity & Approximation (2 of 7):** This series explores how mathematics breaks curved behavior down into linear and orthogonal components across the full two-year sequence. Here in **Trigonometry / Precalculus (`MATH 1316` / `2412`)**, we decompose circular motion into horizontal and vertical projections $(\cos\theta, \sin\theta)$ and observe how $\sin(\theta) \approx \theta$ near the origin—bridging College Algebra rate comparisons to Calculus I (tangent lines), Calculus II (Maclaurin series), Calculus III (tangent planes), Linear Algebra (Jacobian maps), and Differential Equations (phase-plane linearization).
 
 **In Plain English:** Imagine tracking the height of a single seat on a Ferris wheel as it turns: unrolling that height over time creates a sine wave. Even better, for tiny angles near the start, the curved arc and the straight vertical height are practically identical—a shortcut engineers use every day.
 :::
@@ -17,13 +17,11 @@ format:
 
 Students in Trigonometry and Precalculus frequently memorize special-angle coordinates on the unit circle $(x, y) = (\cos\theta, \sin\theta)$ as isolated facts, disconnected from the periodic wave graph $y = \sin(\theta)$.
 
-Use the synchronized explorer below to watch the **vertical height** $\sin(\theta)$ on the unit circle (left) unroll directly against **arc length** $\theta \in [0, 2\pi]$ (right) across all 17 standard special angles.
-
-------------------------------------------------------------------------
+Use the synchronized explorer below to watch the vertical height $\sin(\theta)$ on the unit circle (left) unroll directly against arc length $\theta \in [0, 2\pi]$ (right) across all 17 standard special angles.
 
 ## Interactive Unit Circle to $\sin(\theta)$ Unrolling Explorer
 
-*Click **▶ Play** to sweep* $\theta$ from $0$ to $2\pi$ at a classroom-paced tempo (1.6 seconds per special angle, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual angles.
+*Click ▶ Play to sweep* $\theta$ from $0$ to $2\pi$ at a classroom-paced tempo (1.6 seconds per special angle, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual angles.
 
 ```{r}
 #| label: unit-circle-sine-explorer
@@ -295,17 +293,15 @@ for (s in seq_along(steps)) {
 b
 ```
 
-------------------------------------------------------------------------
-
 ## Student Guided-Notes Activity (Trigonometry / Precalculus)
 
-::: {.callout-note appearance="simple"}
+::: {.callout-tip appearance="simple"}
 ### Classroom Worksheet: Connecting Circle Geometry to Periodic Waves
 
 **Learning Objectives:** (1) Relate radian measure $\theta$ to arc length on a circle of radius $r = 1$; (2) explain the signs and symmetry of $\sin(\theta)$ across Quadrants I–IV; (3) contrast vertical height $\sin(\theta)$ with horizontal projection $\cos(\theta)$.
 
 1.  **Radian Measure as Arc Length:**
-    - On a unit circle ($r = 1$), the arc length formula $s = r\theta$ simplifies to $s = \theta$. Click **▶ Play** and watch the colored arc on the left circle unroll onto the horizontal axis on the right. Explain why one complete revolution corresponds to a wave period of $2\pi$.
+    - On a unit circle ($r = 1$), the arc length formula $s = r\theta$ simplifies to $s = \theta$. Click `▶ Play` and watch the colored arc on the left circle unroll onto the horizontal axis on the right. Explain why one complete revolution corresponds to a wave period of $2\pi$.
 2.  **Quadrant Signs & Reference Angles:**
     - Compare `Step 02` ($\theta = \frac{\pi}{6}$), `Step 08` ($\theta = \frac{5\pi}{6}$), `Step 10` ($\theta = \frac{7\pi}{6}$), and `Step 16` ($\theta = \frac{11\pi}{6}$).
     - Why do $\frac{\pi}{6}$ and $\frac{5\pi}{6}$ produce the exact same vertical height $\sin(\theta) = \frac{1}{2}$, whereas $\frac{7\pi}{6}$ and $\frac{11\pi}{6}$ drop below the horizontal axis to $-\frac{1}{2}$?

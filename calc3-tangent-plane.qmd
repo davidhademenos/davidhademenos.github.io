@@ -7,7 +7,7 @@ format:
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-note appearance="simple"}
+::: {.callout-tip}
 **Vertical Curriculum Thread — Local Linearity & Approximation (5 of 7):** This series explores how mathematics approximates curved objects using linear and polynomial building blocks. Here in **Calculus III (`MATH 2415`)**, we lift the 1D tangent line from Calculus I into two independent variables, approximating a smooth 3D surface $z = f(x, y)$ near $(a, b)$ with its **tangent plane** $L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$.
 
 **In Plain English:** If you stand on the side of a smooth hill and look only at the ground right beneath your boots, the curved hillside looks like a flat slanted ramp. A tangent plane is that exact flat ramp—giving you two simple directional slopes ($x$-tilt and $y$-tilt) instead of a complicated curved surface.
@@ -111,7 +111,7 @@ plotly_build(p)
 
 ## Student Guided-Notes Activity (Calculus III)
 
-::: {.callout-tip appearance="simple"}
+::: {.callout-tip}
 ### Classroom Worksheet: Tangent Planes & Local Linear Approximation in 3D
 **Learning Objectives:** (1) Construct a tangent plane $L(x, y)$ from first partial derivatives; (2) observe visually how zooming into a smooth surface eliminates curvature; (3) estimate multivariable function values and evaluate approximation error.
 

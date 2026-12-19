@@ -7,8 +7,8 @@ format:
     code-summary: "Show R Simulation Code"
 ---
 
-::: {.callout-tip appearance="simple"}
-**Vertical Curriculum Thread — Local Linearity & Approximation (3 of 7):** This series explores how mathematics approximates curved functions using linear building blocks. Here in **Calculus I**, we zoom in on a differentiable curve until average secant slopes collapse into the instantaneous **tangent line** $L(x) = f(a) + f'(a)(x - a)$—extending **College Algebra** rates of change and setting up **Calculus II** Taylor polynomials.
+::: callout-tip
+**Vertical Curriculum Thread — Local Linearity & Approximation (3 of 7):** This series explores how mathematics approximates curved functions using linear building blocks across the full two-year sequence. Here in **Calculus I (`MATH 2413`)**, we zoom in on a differentiable curve until average secant slopes collapse into the instantaneous tangent line $L(x) = f(a) + f'(a)(x - a)$—extending College Algebra and Trigonometry rate comparisons and setting up Calculus II (Taylor polynomials), Calculus III (tangent planes), Linear Algebra (Jacobian maps), and Differential Equations (phase-plane linearization).
 
 **In Plain English:** Think of the difference between your average speed over a two-hour road trip (a secant line) and the exact number on your speedometer at one split second (the tangent line). Zoom in close enough on any smooth curve, and it looks indistinguishable from a straight line.
 :::
@@ -17,13 +17,11 @@ format:
 
 In Calculus I, students compute the derivative at $x = a$ via the difference quotient limit $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$ often treating the algebra as mechanical cancellation rather than a geometric process.
 
-Use the interactive explorer below to watch the **secant line** through $(a, f(a))$ and $(a+h, f(a+h))$ rotate smoothly into the **tangent line** on $f(x) = x^3 - 3x + 2$ at $a = 1.5$ as $h \to 0^+$.
-
-------------------------------------------------------------------------
+Use the interactive explorer below to watch the secant line through $(a, f(a))$ and $(a+h, f(a+h))$ rotate smoothly into the tangent line on $f(x) = x^3 - 3x + 2$ at $a = 1.5$ as $h \to 0^+$.
 
 ## Interactive Secant-to-Tangent Explorer
 
-*Click **▶ Play** to watch* $h$ shrink from $2.0$ to $0.001$ at a classroom-paced tempo (1.6 seconds per step, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual secant slopes.
+*Click ▶ Play to watch* $h$ shrink from $2.0$ to $0.001$ at a classroom-paced tempo (1.6 seconds per step, shifting through a high-contrast rainbow progression), or drag the slider to inspect individual secant slopes.
 
 ```{r}
 #| label: secant-tangent-explorer
@@ -177,11 +175,9 @@ for (s in seq_along(steps)) {
 b
 ```
 
-------------------------------------------------------------------------
-
 ## Student Guided-Notes Activity (Calculus I)
 
-::: {.callout-note appearance="simple"}
+::: {.callout-tip appearance="simple"}
 ### Classroom Worksheet: From Average Rate of Change to Instantaneous Rate of Change
 
 **Learning Objectives:** (1) Interpret the difference quotient geometrically as the slope of a secant line; (2) observe convergence of $m_{\text{sec}}$ to $f'(a)$ as $h \to 0$; (3) connect the tangent line $L(x) = f(a) + f'(a)(x - a)$ to local linear approximation.
@@ -189,9 +185,9 @@ b
 1.  **Analytical Setup:**
     - Given $f(x) = x^3 - 3x + 2$ and $a = 1.5$, expand and simplify the difference quotient $$m_{\text{sec}}(h) = \frac{f(1.5 + h) - f(1.5)}{h}$$ for $h \neq 0$. Show algebraically why $\lim_{h \to 0} m_{\text{sec}}(h) = 3.75$.
 2.  **Visual Convergence & Concavity:**
-    - Click **▶ Play** and watch the top banner as $h$ shrinks from $2.0$ down to $0.001$. Notice that for every positive $h > 0$, $m_{\text{sec}} > 3.75$ (the secant line sits steeper than the dotted tangent line). What geometric property of $f(x)$ on $[1.5, 3.5]$ explains why $m_{\text{sec}}$ approaches $3.75$ strictly from above?
+    - Click `▶ Play` and watch the top banner as $h$ shrinks from $2.0$ down to $0.001$. Notice that for every positive $h > 0$, $m_{\text{sec}} > 3.75$ (the secant line sits steeper than the dotted tangent line). What geometric property of $f(x)$ on $[1.5, 3.5]$ explains why $m_{\text{sec}}$ approaches $3.75$ strictly from above?
 3.  **Two-Sided Limit Check (**$h < 0$):
-    - Suppose we instead chose negative step sizes $h = -0.5, -0.1, -0.01$ (sliding the second point in from the *left* of $a = 1.5$). Would $m_{\text{sec}}$ approach $3.75$ from above or from below? Justify your answer using the graph.
+    - Suppose we instead chose negative step sizes $h = -0.5, -0.1, -0.01$ (sliding the second point in from the left of $a = 1.5$). Would $m_{\text{sec}}$ approach $3.75$ from above or from below? Justify your answer using the graph.
 4.  **Bridge to Local Linearity:**
     - Write the equation of the dotted tangent line $L(x)$ at $a = 1.5$ and use it to estimate $f(1.52)$. Compare your linear estimate to the true value $f(1.52) = (1.52)^3 - 3(1.52) + 2$.
 :::
