@@ -1,0 +1,106 @@
+---
+format:
+  pdf:
+    output-file: "Sample_Teaching_Demo_Packet_MATH1316.pdf"
+    output-dir: "files"
+    toc: false
+    papersize: letter
+    geometry:
+      - top=0.4in
+      - bottom=0.4in
+      - left=0.5in
+      - right=0.5in
+    fontsize: 9pt
+    colorlinks: true
+    header-includes:
+      - \pagestyle{empty}
+      - \usepackage{booktabs}
+      - \setlength{\parskip}{3pt}
+      - \setlength{\parindent}{0pt}
+---
+
+\begin{center}
+  {\Large\bfseries MATH 1316 / 2412 Sample Teaching Demo Packet}\\[2pt]
+  {\small\bfseries David A. Hademenos, M.Ed., M.S.}
+\end{center}
+\vspace{-0.4em}
+\hrule
+\vspace{0.5em}
+
+### 15-Minute Active-Learning Mini-Lesson Plan
+
+**MATH 1316 / 2412: Unrolling the Unit Circle to** $\sin(\theta)$\
+*Paired with Interactive R/Plotly Simulation (Module 2 of 7: Local Linearity & Approximation)*
+
+**Course & Pedagogical Alignment**
+
+| TCCN Course | Student Learning Outcome | Instructional Strategy |
+|:-----------------------|:-----------------------|:-----------------------|
+| `MATH 1316` (Trigonometry) / `MATH 2412` (Precalculus) | Connect radian measure $\theta$ and unit-circle coordinates $(\cos\theta, \sin\theta)$ to the periodic graph $y = \sin(\theta)$; explain quadrant signs, symmetry, and small-angle behavior. | Predict–Observe–Explain (POE) cycle using live interactive visualization, reference-angle tables, and low-stakes formative assessment. |
+
+**Minute-by-Minute Pacing Guide (15 Minutes)**
+
+\vspace{0.2em}
+\begin{tabular}{@{} p{1.85in} p{5.35in} @{}}
+\toprule
+\textbf{Phase \& Time} & \textbf{Instructor \& Student Actions} \\
+\midrule
+\textbf{1. Concrete Hook \& Prediction}\newline (0:00--3:00; 3 min) & Present the \textbf{Ferris Wheel Seat} analogy (\textit{tracking one seat's vertical height above the hub over one full rotation}). Have students commit to quadrant signs and period length in \textbf{Part 1} on Page 2 before revealing the animation. \\[6pt]
+\textbf{2. Interactive Plotly Exploration}\newline (3:00--8:00; 5 min) & Project the synchronized Unit Circle to $\sin(\theta)$ R/Plotly demo (\texttt{unit-circle-sine.html}). Click \textbf{Play} so students watch the colored arc ($r = 1$) on the left unroll directly onto the horizontal axis on the right across all 17 special angles $[0, 2\pi]$. \\[6pt]
+\textbf{3. Reference-Angle Analysis \& Hook Resolution}\newline (8:00--13:00; 5 min) & Define arc length $s = \theta$, vertical height $\sin(\theta)$, and horizontal base $\cos(\theta)$ using the worked row (\texttt{Step 02}, $\theta = \pi/6$). Students complete \texttt{Step 08}, \texttt{Step 10}, and \texttt{Step 16}. At 12:00, close the loop on Part 1: connect Quadrant I/II symmetry to the positive arch and Quadrant III/IV to the negative trough. \\[6pt]
+\textbf{4. Formative Exit Check}\newline (13:00--15:00; 2 min) & Students complete the 2-minute \textbf{Diagnostic Exit Check} at the bottom of Page 2. Scrub \texttt{Step 01}--\texttt{Step 03} to highlight $\sin(\pi/6) = 0.500 \approx 0.524 = \pi/6$, foreshadowing local linearity in Calculus I. \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+
+**Anticipated Student Misconceptions & Scaffolding Moves**
+
+- **Misconception 1 ("Degrees and radians are unrelated units on the graph"):** Students often treat $\pi/2$ and $\pi$ as arbitrary labels rather than real-number lengths. *Scaffolding Move:* Point directly to the colored arc $s = \theta$ on the unit circle ($r = 1$) unrolling flat along the right-hand axis so students see $2\pi \approx 6.28$ as one physical circumference.
+- **Misconception 2 (Swapping** $\sin\theta$ and $\cos\theta$ coordinates): Students routinely read the horizontal leg as sine or forget where sine turns negative. *Scaffolding Move:* Reinforce the color-coded vertical leg (**height =** $\sin\theta$) against the dotted gray horizontal base (**base =** $\cos\theta$) at every pause.
+- **Misconception 3 (Memorizing special angles as isolated flashcards):** Students memorize $\frac{1}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{3}}{2}$ without seeing quadrant symmetry. *Scaffolding Move:* Use the slider to jump straight between `Step 02` ($\pi/6$), `Step 08` ($5\pi/6$), `Step 10` ($7\pi/6$), and `Step 16` ($11\pi/6$) so identical reference heights pop visually.
+
+\newpage
+
+\begin{center}
+  {\Large\bfseries MATH 1316 / 2412 Sample Teaching Demo Packet}\\[2pt]
+  {\small\bfseries David A. Hademenos, M.Ed., M.S.}
+\end{center}
+\vspace{-0.4em}
+\hrule
+\vspace{0.5em}
+
+### Student Guided Notes: Unrolling the Unit Circle to $\sin(\theta)$
+
+**Name:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \hfill \*\*Course:\*\* MATH 1316 / 2412 \hfill \*\*Date:\*\* \_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Part 1: Make a Prediction First**\
+Suppose you track the **vertical height** of a single seat on a Ferris wheel (radius $r = 1$) relative to its center hub as it makes one full counterclockwise revolution ($0$ to $2\pi$ radians):
+
+1.  If you unroll one full lap around the unit circle onto a flat horizontal axis, what is the total horizontal length (period) of one complete sine wave? *Prediction:* \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+2.  **Before pressing Play:** Predict whether the vertical height $\sin(\theta)$ is **positive (+)** or **negative (−)** in each quadrant:\
+    **Q I** ($0 < \theta < \frac{\pi}{2}$): \_\_\_\_\_\_\_\_ \quad \*\*Q II\*\* ($\frac{\pi}{2} < \theta < \pi$): \_\_\_\_\_\_\_\_ \quad \*\*Q III\*\* ($\pi < \theta < \frac{3\pi}{2}$): \_\_\_\_\_\_\_\_ \quad \*\*Q IV\*\* ($\frac{3\pi}{2} < \theta < 2\pi$): \_\_\_\_\_\_\_\_
+
+**Part 2: Reference-Angle Patterns Across the Unit Circle**\
+*Review the worked row (`Step 02`), then click **`▶ Play`** (or drag the slider) to complete the remaining rows:*
+
+| Step | Angle $\theta$ (Rad) | Angle (Deg) | Quadrant | Exact $\sin(\theta)$ | Decimal $\sin(\theta)$ | Sign (+ / −) |
+|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
+| **Step 02** | $\pi/6$ | $30^\circ$ | Q I | $1/2$ | $0.500$ | $+$ |
+| **Step 08** | $5\pi/6$ | $150^\circ$ | Q II |  |  |  |
+| **Step 10** | $7\pi/6$ | $210^\circ$ | Q III |  |  |  |
+| **Step 16** | $11\pi/6$ | $330^\circ$ | Q IV |  |  |  |
+
+**Part 3: Visual Observations & Closing the Loop on Part 1**
+
+1.  Why do $\frac{\pi}{6}$ and $\frac{5\pi}{6}$ produce the **exact same** vertical height $\sin(\theta) = \frac{1}{2}$, whereas $\frac{7\pi}{6}$ and $\frac{11\pi}{6}$ drop below the horizontal axis to $-\frac{1}{2}$?\
+    \vspace{0.75cm}
+2.  Watch the **dotted gray horizontal leg** $\cos(\theta)$ along the $x$-axis as $\theta$ moves from $0$ to $2\pi$. At which two angles on $[0, 2\pi)$ is $\cos(\theta) = 0$? \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+3.  **Key Takeaway:** On the unit circle ($r = 1$), $\sin(\theta)$ measures the \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ projection (height), $\cos(\theta)$ measures the \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ projection (base), and the wave repeats every \_\_\_\_\_\_\_\_\_\_\_\_\_ radians.
+4.  **Return to Part 1 (The Verdict):** Explain in one sentence why the arc length formula $s = r\theta$ guarantees that radian angle $\theta$ and horizontal distance along the sine wave are identical numbers.\
+    \vspace{0.75cm}
+
+**Part 4: 2-Minute Diagnostic Exit Check**
+
+1.  An angle $\theta$ lies in **Quadrant III** and has a reference angle of $\frac{\pi}{4}$. What is the exact value of $\sin(\theta)$? **Answer:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+2.  **Preview of Calculus (Local Linearity):** Inspect `Step 02`: $\theta = \frac{\pi}{6} \approx 0.524$ and $\sin\left(\frac{\pi}{6}\right) = 0.500$. Explain in one sentence why the curved graph $y = \sin(\theta)$ looks nearly identical to the straight line $y = \theta$ close to the origin:\
+    \vspace{0.75cm}
