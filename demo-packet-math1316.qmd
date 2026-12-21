@@ -35,7 +35,7 @@ format:
 **Course & Pedagogical Alignment**
 
 | TCCN Course | Student Learning Outcome | Instructional Strategy |
-|:-----------------------|:-----------------------|:-----------------------|
+|:---|:---|:---|
 | `MATH 1316` (Trigonometry) / `MATH 2412` (Precalculus) | Connect radian measure $\theta$ and unit-circle coordinates $(\cos\theta, \sin\theta)$ to the periodic graph $y = \sin(\theta)$; explain quadrant signs, symmetry, and small-angle behavior. | Predict–Observe–Explain (POE) cycle using live interactive visualization, reference-angle tables, and low-stakes formative assessment. |
 
 **Minute-by-Minute Pacing Guide (15 Minutes)**
@@ -84,7 +84,7 @@ Suppose you track the **vertical height** of a single seat on a Ferris wheel (ra
 *Review the worked row (`Step 02`), then click **`▶ Play`** (or drag the slider) to complete the remaining rows:*
 
 | Step | Angle $\theta$ (Rad) | Angle (Deg) | Quadrant | Exact $\sin(\theta)$ | Decimal $\sin(\theta)$ | Sign (+ / −) |
-|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Step 02** | $\pi/6$ | $30^\circ$ | Q I | $1/2$ | $0.500$ | $+$ |
 | **Step 08** | $5\pi/6$ | $150^\circ$ | Q II |  |  |  |
 | **Step 10** | $7\pi/6$ | $210^\circ$ | Q III |  |  |  |
